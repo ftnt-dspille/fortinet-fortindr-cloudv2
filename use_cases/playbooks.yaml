@@ -1,0 +1,228 @@
+version: "1.0"
+playbooks:
+  # ============================================================
+  # UC1 - Contain the offending device at FortiGate
+  # ============================================================
+  - name: "FortiNDR Cloud > Contain Device at FortiGate"
+    collection: "Use Case - FortiNDR Cloud"
+    tags: [FortiNDR, FortiGate, Containment]
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "FortiNDR: Contain at FortiGate"
+        run_mode: per_record
+        next: Set Context
+      - name: Set Context
+        type: set_variable
+        vars:
+          device_ip: "{{ vars.input.records[0].sourceIp }}"
+          rule_name: "{{ vars.input.records[0].name }}"
+          ttl: "12 Hour"
+        next: Have Device IP
+      - name: Have Device IP
+        type: decision
+        conditions:
+          - display: "Device IP present"
+            when: "{{ vars.device_ip != None and vars.device_ip != '' }}"
+            next: Block at FortiGate
+        default: No IP
+      - name: Block at FortiGate
+        type: connector
+        connector: fortigate-firewall
+        operation: block_ip_new
+        config: "FortiGate (fortisoar-config)"
+        params:
+          method: "Quarantine Based"
+          ip_addresses: "{{ vars.device_ip }}"
+          time_to_live: "{{ vars.ttl }}"
+        post_comment: "FortiNDR detection '{{ vars.rule_name }}': quarantined device {{ vars.device_ip }} at FortiGate ({{ vars.ttl }})."
+        next: Done
+      - name: No IP
+        type: set_variable
+        vars: {note: "No device IP on this alert; nothing to contain."}
+        post_comment: "FortiNDR contain: no device IP on the alert; no action taken."
+        next: Done
+      - name: Done
+        type: end
+
+  - name: "FortiNDR Cloud > Release Device at FortiGate"
+    collection: "Use Case - FortiNDR Cloud"
+    tags: [FortiNDR, FortiGate, Containment]
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "FortiNDR: Release at FortiGate"
+        run_mode: per_record
+        next: Set Context
+      - name: Set Context
+        type: set_variable
+        vars:
+          device_ip: "{{ vars.input.records[0].sourceIp }}"
+        next: Unblock at FortiGate
+      - name: Unblock at FortiGate
+        type: connector
+        connector: fortigate-firewall
+        operation: unblock_ip
+        config: "FortiGate (fortisoar-config)"
+        params:
+          method: "Quarantine Based"
+          ip_addresses: "{{ vars.device_ip }}"
+        post_comment: "Released {{ vars.device_ip }} from FortiGate quarantine."
+        next: Done
+      - name: Done
+        type: end
+
+  # ============================================================
+  # UC2 - Isolate the host via FortiEDR
+  # ============================================================
+  - name: "FortiNDR Cloud > Isolate Host via FortiEDR"
+    collection: "Use Case - FortiNDR Cloud"
+    tags: [FortiNDR, FortiEDR, Containment]
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "FortiNDR: Isolate host (FortiEDR)"
+        run_mode: per_record
+        next: Set Context
+      - name: Set Context
+        type: set_variable
+        vars:
+          device_ip: "{{ vars.input.records[0].sourceIp }}"
+          rule_name: "{{ vars.input.records[0].name }}"
+        next: Find Collector
+      - name: Find Collector
+        type: connector
+        connector: fortinet-fortiedr
+        operation: get_collector_list
+        config: "FortiEDR"
+        params:
+          ips: "{{ vars.device_ip }}"
+        next: Collector Found
+      - name: Collector Found
+        type: decision
+        conditions:
+          - display: "A collector matched the device IP"
+            when: "{{ vars.steps['Find Collector'].data | length > 0 }}"
+            next: Isolate Collector
+        default: No Collector
+      - name: Isolate Collector
+        type: connector
+        connector: fortinet-fortiedr
+        operation: isolate_collector
+        config: "FortiEDR"
+        params:
+          type: "Name"
+          devices: "{{ vars.steps['Find Collector'].data[0].name }}"
+        post_comment: "FortiNDR detection '{{ vars.rule_name }}': isolated FortiEDR collector {{ vars.steps['Find Collector'].data[0].name }} ({{ vars.device_ip }})."
+        next: Done
+      - name: No Collector
+        type: set_variable
+        vars: {note: "No FortiEDR collector matched the device IP."}
+        post_comment: "FortiNDR isolate: no FortiEDR collector found for {{ vars.device_ip }}."
+        next: Done
+      - name: Done
+        type: end
+
+  - name: "FortiNDR Cloud > De-isolate Host via FortiEDR"
+    collection: "Use Case - FortiNDR Cloud"
+    tags: [FortiNDR, FortiEDR, Containment]
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "FortiNDR: De-isolate host (FortiEDR)"
+        run_mode: per_record
+        next: Set Context
+      - name: Set Context
+        type: set_variable
+        vars: {device_ip: "{{ vars.input.records[0].sourceIp }}"}
+        next: Find Collector
+      - name: Find Collector
+        type: connector
+        connector: fortinet-fortiedr
+        operation: get_collector_list
+        config: "FortiEDR"
+        params: {ips: "{{ vars.device_ip }}"}
+        next: Collector Found
+      - name: Collector Found
+        type: decision
+        conditions:
+          - display: "A collector matched"
+            when: "{{ vars.steps['Find Collector'].data | length > 0 }}"
+            next: Unisolate Collector
+        default: Done
+      - name: Unisolate Collector
+        type: connector
+        connector: fortinet-fortiedr
+        operation: unisolate_collector
+        config: "FortiEDR"
+        params:
+          type: "Name"
+          devices: "{{ vars.steps['Find Collector'].data[0].name }}"
+        post_comment: "De-isolated FortiEDR collector {{ vars.steps['Find Collector'].data[0].name }} ({{ vars.device_ip }})."
+        next: Done
+      - name: Done
+        type: end
+
+  # ============================================================
+  # UC3 - Hunt from an alert using the FortiNDR Investigation API
+  # ============================================================
+  - name: "FortiNDR Cloud > Hunt from Alert (Investigation)"
+    collection: "Use Case - FortiNDR Cloud"
+    tags: [FortiNDR, Investigation, Hunt]
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "FortiNDR: Hunt from alert"
+        run_mode: per_record
+        inputVariables:
+          - {name: account_uuid}
+          - {name: hunt_indicator}
+        next: Set Context
+      - name: Set Context
+        type: set_variable
+        vars:
+          account_uuid: "{{ vars.input.params.account_uuid }}"
+          device_ip: "{{ vars.input.records[0].sourceIp }}"
+          indicator: "{{ vars.input.params.hunt_indicator or vars.input.records[0].sourceIp }}"
+          rule_name: "{{ vars.input.records[0].name }}"
+        next: Create Investigation
+      - name: Create Investigation
+        type: connector
+        connector: fortinet-fortindr-cloud
+        operation: create_investigation
+        config: "FortiNDR Cloud"
+        params:
+          account_uuid: "{{ vars.account_uuid }}"
+          name: "SOAR hunt: {{ vars.rule_name }}"
+          description: "Auto-created from FortiSOAR alert for indicator {{ vars.indicator }}."
+          query_account_uuids: "{{ vars.account_uuid }}"
+        next: Run Query
+      - name: Run Query
+        type: connector
+        connector: fortinet-fortindr-cloud
+        operation: create_investigation_query
+        config: "FortiNDR Cloud"
+        params:
+          investigation_uuid: "{{ vars.steps['Create Investigation'].data.investigation.uuid }}"
+          name: "Activity for {{ vars.indicator }}"
+          query: "dst.ip = {{ vars.indicator }} OR src.ip = {{ vars.indicator }}"
+          limit: 100
+          sort_order: "desc"
+        post_comment: "Opened FortiNDR investigation {{ vars.steps['Create Investigation'].data.investigation.uuid }} and queried activity for {{ vars.indicator }} (async, up to 15 min)."
+        next: Annotate
+      - name: Annotate
+        type: connector
+        connector: fortinet-fortindr-cloud
+        operation: add_investigation_note
+        config: "FortiNDR Cloud"
+        params:
+          investigation_uuid: "{{ vars.steps['Create Investigation'].data.investigation.uuid }}"
+          note: "Created by FortiSOAR from alert '{{ vars.rule_name }}' for indicator {{ vars.indicator }}."
+        next: Done
+      - name: Done
+        type: end
