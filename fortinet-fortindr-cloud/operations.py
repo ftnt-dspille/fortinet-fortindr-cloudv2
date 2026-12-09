@@ -569,6 +569,375 @@ def _check_health(config):
         raise ConnectorError("{0}".format(str(err)))
 
 
+
+def investigation_cloud_region(config):
+    return US_Investigation if config.get('cloud_region') == "US Region" else EU_Investigation
+
+
+def entity_v2_cloud_region(config):
+    return US_EntityV2 if config.get('cloud_region') == "US Region" else EU_EntityV2
+
+
+def _ndr_call(config, endpoint, method='GET', query=None, body=None):
+    ndr = FortiNDR(config)
+    data = json.dumps(build_payload(body)) if body is not None else None
+    params = build_payload(query) if query else None
+    return ndr.make_rest_call(endpoint, method=method, params=params, data=data)
+
+
+def mute_detection(config, params):
+    detection_uuid = params.get('detection_uuid')
+    endpoint = detection_cloud_region(config) + 'detections/{detection_uuid}/mute'.format(detection_uuid=detection_uuid)
+    body = {k: params.get(k) for k in ['mute_comment']}
+    return _ndr_call(config, endpoint, 'PUT', None, body)
+
+def unmute_detection(config, params):
+    detection_uuid = params.get('detection_uuid')
+    endpoint = detection_cloud_region(config) + 'detections/{detection_uuid}/unmute'.format(detection_uuid=detection_uuid)
+    return _ndr_call(config, endpoint, 'PUT', None, None)
+
+def create_rule(config, params):
+    endpoint = detection_cloud_region(config) + 'rules'
+    body = {k: params.get(k) for k in ['account_uuid', 'name', 'category', 'query_signature', 'description', 'severity', 'confidence', 'device_ip_fields', 'indicator_fields', 'run_account_uuids', 'auto_resolution_minutes']}
+    body.update(params.get('additional_fields') or {})
+    return _ndr_call(config, endpoint, 'POST', None, body)
+
+def update_rule(config, params):
+    rule_uuid = params.get('rule_uuid')
+    endpoint = detection_cloud_region(config) + 'rules/{rule_uuid}'.format(rule_uuid=rule_uuid)
+    body = {k: params.get(k) for k in ['name', 'category', 'query_signature', 'description', 'severity', 'confidence', 'device_ip_fields', 'indicator_fields', 'run_account_uuids', 'auto_resolution_minutes']}
+    body.update(params.get('additional_fields') or {})
+    return _ndr_call(config, endpoint, 'PUT', None, body)
+
+def delete_rule(config, params):
+    rule_uuid = params.get('rule_uuid')
+    endpoint = detection_cloud_region(config) + 'rules/{rule_uuid}'.format(rule_uuid=rule_uuid)
+    return _ndr_call(config, endpoint, 'DELETE', None, None)
+
+def enable_rule(config, params):
+    rule_uuid = params.get('rule_uuid')
+    endpoint = detection_cloud_region(config) + 'rules/{rule_uuid}/enable'.format(rule_uuid=rule_uuid)
+    return _ndr_call(config, endpoint, 'PUT', None, None)
+
+def disable_rule(config, params):
+    rule_uuid = params.get('rule_uuid')
+    endpoint = detection_cloud_region(config) + 'rules/{rule_uuid}/disable'.format(rule_uuid=rule_uuid)
+    return _ndr_call(config, endpoint, 'PUT', None, None)
+
+def share_rule(config, params):
+    rule_uuid = params.get('rule_uuid')
+    endpoint = detection_cloud_region(config) + 'rules/{rule_uuid}/share'.format(rule_uuid=rule_uuid)
+    body = {k: params.get(k) for k in ['shared_account_uuids']}
+    body.update(params.get('additional_fields') or {})
+    return _ndr_call(config, endpoint, 'PUT', None, body)
+
+def get_rules_by_uuid(config, params):
+    endpoint = detection_cloud_region(config) + 'rules/bulk/get/uuid'
+    body = {k: params.get(k) for k in ['rule_uuids']}
+    body.update(params.get('additional_fields') or {})
+    return _ndr_call(config, endpoint, 'POST', None, body)
+
+def mute_rule_for_account(config, params):
+    rule_uuid = params.get('rule_uuid')
+    account_uuid = params.get('account_uuid')
+    endpoint = detection_cloud_region(config) + 'rules/{rule_uuid}/account/{account_uuid}/mute'.format(rule_uuid=rule_uuid, account_uuid=account_uuid)
+    body = {k: params.get(k) for k in ['muted_comment']}
+    return _ndr_call(config, endpoint, 'PUT', None, body)
+
+def unmute_rule_for_account(config, params):
+    rule_uuid = params.get('rule_uuid')
+    account_uuid = params.get('account_uuid')
+    endpoint = detection_cloud_region(config) + 'rules/{rule_uuid}/account/{account_uuid}/unmute'.format(rule_uuid=rule_uuid, account_uuid=account_uuid)
+    return _ndr_call(config, endpoint, 'PUT', None, None)
+
+def get_rule_muted_devices(config, params):
+    rule_uuid = params.get('rule_uuid')
+    endpoint = detection_cloud_region(config) + 'rules/{rule_uuid}/muted_devices'.format(rule_uuid=rule_uuid)
+    return _ndr_call(config, endpoint, 'GET', None, None)
+
+def create_rule_muted_device(config, params):
+    rule_uuid = params.get('rule_uuid')
+    endpoint = detection_cloud_region(config) + 'rules/{rule_uuid}/muted_devices'.format(rule_uuid=rule_uuid)
+    body = {k: params.get(k) for k in ['account_uuid', 'cidr']}
+    body.update(params.get('additional_fields') or {})
+    return _ndr_call(config, endpoint, 'POST', None, body)
+
+def update_rule_muted_device(config, params):
+    rule_uuid = params.get('rule_uuid')
+    rule_muted_device_uuid = params.get('rule_muted_device_uuid')
+    endpoint = detection_cloud_region(config) + 'rules/{rule_uuid}/muted_devices/{rule_muted_device_uuid}'.format(rule_uuid=rule_uuid, rule_muted_device_uuid=rule_muted_device_uuid)
+    body = {k: params.get(k) for k in ['account_uuid', 'cidr']}
+    body.update(params.get('additional_fields') or {})
+    return _ndr_call(config, endpoint, 'PUT', None, body)
+
+def delete_rule_muted_device(config, params):
+    rule_uuid = params.get('rule_uuid')
+    rule_muted_device_uuid = params.get('rule_muted_device_uuid')
+    endpoint = detection_cloud_region(config) + 'rules/{rule_uuid}/muted_devices/{rule_muted_device_uuid}'.format(rule_uuid=rule_uuid, rule_muted_device_uuid=rule_muted_device_uuid)
+    return _ndr_call(config, endpoint, 'DELETE', None, None)
+
+def get_active_detection_counts(config, params):
+    endpoint = detection_cloud_region(config) + 'rules/active_detection_counts'
+    query = {k: params.get(k) for k in ['account_uuid']}
+    return _ndr_call(config, endpoint, 'GET', query, None)
+
+def get_detected_resolved_counts(config, params):
+    endpoint = detection_cloud_region(config) + 'rules/detected_resolved_counts'
+    query = {k: params.get(k) for k in ['account_uuid']}
+    return _ndr_call(config, endpoint, 'GET', query, None)
+
+def get_rule_device_counts(config, params):
+    rule_uuid = params.get('rule_uuid')
+    endpoint = detection_cloud_region(config) + 'rules/{rule_uuid}/device_counts'.format(rule_uuid=rule_uuid)
+    return _ndr_call(config, endpoint, 'GET', None, None)
+
+def get_rule_event_counts(config, params):
+    rule_uuid = params.get('rule_uuid')
+    endpoint = detection_cloud_region(config) + 'rules/{rule_uuid}/event_counts'.format(rule_uuid=rule_uuid)
+    return _ndr_call(config, endpoint, 'GET', None, None)
+
+def list_muted_devices(config, params):
+    endpoint = detection_cloud_region(config) + 'muted_devices'
+    query = {k: params.get(k) for k in ['account_uuid']}
+    return _ndr_call(config, endpoint, 'GET', query, None)
+
+def get_muted_device(config, params):
+    muted_device_uuid = params.get('muted_device_uuid')
+    endpoint = detection_cloud_region(config) + 'muted_devices/{muted_device_uuid}'.format(muted_device_uuid=muted_device_uuid)
+    return _ndr_call(config, endpoint, 'GET', None, None)
+
+def create_muted_device(config, params):
+    endpoint = detection_cloud_region(config) + 'muted_devices'
+    body = {k: params.get(k) for k in ['account_uuid', 'cidr']}
+    body.update(params.get('additional_fields') or {})
+    return _ndr_call(config, endpoint, 'POST', None, body)
+
+def update_muted_device(config, params):
+    muted_device_uuid = params.get('muted_device_uuid')
+    endpoint = detection_cloud_region(config) + 'muted_devices/{muted_device_uuid}'.format(muted_device_uuid=muted_device_uuid)
+    body = {k: params.get(k) for k in ['account_uuid', 'cidr']}
+    body.update(params.get('additional_fields') or {})
+    return _ndr_call(config, endpoint, 'PUT', None, body)
+
+def delete_muted_device(config, params):
+    muted_device_uuid = params.get('muted_device_uuid')
+    endpoint = detection_cloud_region(config) + 'muted_devices/{muted_device_uuid}'.format(muted_device_uuid=muted_device_uuid)
+    return _ndr_call(config, endpoint, 'DELETE', None, None)
+
+def list_excluded_devices(config, params):
+    endpoint = detection_cloud_region(config) + 'excluded_devices'
+    query = {k: params.get(k) for k in ['account_uuid']}
+    return _ndr_call(config, endpoint, 'GET', query, None)
+
+def get_excluded_device(config, params):
+    excluded_device_uuid = params.get('excluded_device_uuid')
+    endpoint = detection_cloud_region(config) + 'excluded_devices/{excluded_device_uuid}'.format(excluded_device_uuid=excluded_device_uuid)
+    return _ndr_call(config, endpoint, 'GET', None, None)
+
+def create_excluded_device(config, params):
+    endpoint = detection_cloud_region(config) + 'excluded_devices'
+    body = {k: params.get(k) for k in ['account_uuid', 'cidr', 'description']}
+    body.update(params.get('additional_fields') or {})
+    return _ndr_call(config, endpoint, 'POST', None, body)
+
+def update_excluded_device(config, params):
+    excluded_device_uuid = params.get('excluded_device_uuid')
+    endpoint = detection_cloud_region(config) + 'excluded_devices/{excluded_device_uuid}'.format(excluded_device_uuid=excluded_device_uuid)
+    body = {k: params.get(k) for k in ['account_uuid', 'cidr', 'description']}
+    body.update(params.get('additional_fields') or {})
+    return _ndr_call(config, endpoint, 'PUT', None, body)
+
+def delete_excluded_device(config, params):
+    excluded_device_uuid = params.get('excluded_device_uuid')
+    endpoint = detection_cloud_region(config) + 'excluded_devices/{excluded_device_uuid}'.format(excluded_device_uuid=excluded_device_uuid)
+    return _ndr_call(config, endpoint, 'DELETE', None, None)
+
+def list_subscriptions(config, params):
+    endpoint = detection_cloud_region(config) + 'subscriptions'
+    query = {k: params.get(k) for k in ['account_uuid']}
+    return _ndr_call(config, endpoint, 'GET', query, None)
+
+def create_subscription(config, params):
+    endpoint = detection_cloud_region(config) + 'subscriptions'
+    body = {k: params.get(k) for k in ['name', 'subscription_types', 'account_uuid']}
+    body.update(params.get('additional_fields') or {})
+    return _ndr_call(config, endpoint, 'POST', None, body)
+
+def update_subscription(config, params):
+    subscription_uuid = params.get('subscription_uuid')
+    endpoint = detection_cloud_region(config) + 'subscriptions/{subscription_uuid}'.format(subscription_uuid=subscription_uuid)
+    body = {k: params.get(k) for k in ['name', 'subscription_types']}
+    body.update(params.get('additional_fields') or {})
+    return _ndr_call(config, endpoint, 'PUT', None, body)
+
+def delete_subscription(config, params):
+    subscription_uuid = params.get('subscription_uuid')
+    endpoint = detection_cloud_region(config) + 'subscriptions/{subscription_uuid}'.format(subscription_uuid=subscription_uuid)
+    return _ndr_call(config, endpoint, 'DELETE', None, None)
+
+def enable_subscription(config, params):
+    subscription_uuid = params.get('subscription_uuid')
+    endpoint = detection_cloud_region(config) + 'subscriptions/{subscription_uuid}/enable'.format(subscription_uuid=subscription_uuid)
+    return _ndr_call(config, endpoint, 'PUT', None, None)
+
+def disable_subscription(config, params):
+    subscription_uuid = params.get('subscription_uuid')
+    endpoint = detection_cloud_region(config) + 'subscriptions/{subscription_uuid}/disable'.format(subscription_uuid=subscription_uuid)
+    return _ndr_call(config, endpoint, 'PUT', None, None)
+
+def get_ip_blacklist(config, params):
+    account_uuid = params.get('account_uuid')
+    endpoint = entity_tracking_cloud_region(config) + 'tracking/ip_blacklist/{account_uuid}'.format(account_uuid=account_uuid)
+    return _ndr_call(config, endpoint, 'GET', None, None)
+
+def add_ip_blacklist(config, params):
+    endpoint = entity_tracking_cloud_region(config) + 'tracking/ip_blacklist'
+    body = {k: params.get(k) for k in ['account_uuid', 'ip']}
+    body.update(params.get('additional_fields') or {})
+    return _ndr_call(config, endpoint, 'POST', None, body)
+
+def update_ip_blacklist(config, params):
+    account_uuid = params.get('account_uuid')
+    endpoint = entity_tracking_cloud_region(config) + 'tracking/ip_blacklist/{account_uuid}'.format(account_uuid=account_uuid)
+    body = {k: params.get(k) for k in ['ip']}
+    body.update(params.get('additional_fields') or {})
+    return _ndr_call(config, endpoint, 'PUT', None, body)
+
+def delete_ip_blacklist(config, params):
+    account_uuid = params.get('account_uuid')
+    ip = params.get('ip')
+    endpoint = entity_tracking_cloud_region(config) + 'tracking/ip_blacklist/{account_uuid}/{ip}'.format(account_uuid=account_uuid, ip=ip)
+    return _ndr_call(config, endpoint, 'DELETE', None, None)
+
+def bulk_get_ip_tracking(config, params):
+    endpoint = entity_tracking_cloud_region(config) + 'tracking/bulk/get/ip'
+    body = {k: params.get(k) for k in ['ip_addresses']}
+    body.update(params.get('additional_fields') or {})
+    return _ndr_call(config, endpoint, 'POST', None, body)
+
+def get_annotated_entities(config, params):
+    endpoint = entity_v2_cloud_region(config) + 'annotated_entities'
+    query = {k: params.get(k) for k in ['account_uuid']}
+    return _ndr_call(config, endpoint, 'GET', query, None)
+
+def get_annotated_values(config, params):
+    endpoint = entity_v2_cloud_region(config) + 'annotated_values'
+    query = {k: params.get(k) for k in ['account_uuid']}
+    return _ndr_call(config, endpoint, 'GET', query, None)
+
+def get_sensor_history(config, params):
+    endpoint = sensor_cloud_region(config) + 'history'
+    query = {k: params.get(k) for k in ['sensor_id', 'account_uuid']}
+    return _ndr_call(config, endpoint, 'GET', query, None)
+
+def update_sensor(config, params):
+    endpoint = sensor_cloud_region(config) + 'sensors/'
+    body = {k: params.get(k) for k in ['sensor_id']}
+    body.update(params.get('additional_fields') or {})
+    return _ndr_call(config, endpoint, 'PUT', None, body)
+
+def add_sensor_tag(config, params):
+    sensor_id = params.get('sensor_id')
+    tag = params.get('tag')
+    endpoint = sensor_cloud_region(config) + 'sensors/{sensor_id}/tags/{tag}'.format(sensor_id=sensor_id, tag=tag)
+    return _ndr_call(config, endpoint, 'PUT', None, None)
+
+def delete_sensor_tag(config, params):
+    sensor_id = params.get('sensor_id')
+    tag = params.get('tag')
+    endpoint = sensor_cloud_region(config) + 'sensors/{sensor_id}/tags/{tag}'.format(sensor_id=sensor_id, tag=tag)
+    return _ndr_call(config, endpoint, 'DELETE', None, None)
+
+def list_investigations(config, params):
+    endpoint = investigation_cloud_region(config) + 'investigations'
+    query = {k: params.get(k) for k in ['account_uuid', 'query_account_uuid', 'status', 'limit', 'offset']}
+    return _ndr_call(config, endpoint, 'GET', query, None)
+
+def get_investigation(config, params):
+    investigation_uuid = params.get('investigation_uuid')
+    endpoint = investigation_cloud_region(config) + 'investigations/{investigation_uuid}'.format(investigation_uuid=investigation_uuid)
+    return _ndr_call(config, endpoint, 'GET', None, None)
+
+def create_investigation(config, params):
+    endpoint = investigation_cloud_region(config) + 'investigations'
+    body = {k: params.get(k) for k in ['account_uuid', 'name', 'description', 'query_account_uuids']}
+    body.update(params.get('additional_fields') or {})
+    return _ndr_call(config, endpoint, 'POST', None, body)
+
+def update_investigation(config, params):
+    investigation_uuid = params.get('investigation_uuid')
+    endpoint = investigation_cloud_region(config) + 'investigations/{investigation_uuid}'.format(investigation_uuid=investigation_uuid)
+    body = {k: params.get(k) for k in ['name', 'description']}
+    body.update(params.get('additional_fields') or {})
+    return _ndr_call(config, endpoint, 'PUT', None, body)
+
+def delete_investigation(config, params):
+    investigation_uuid = params.get('investigation_uuid')
+    endpoint = investigation_cloud_region(config) + 'investigations/{investigation_uuid}'.format(investigation_uuid=investigation_uuid)
+    return _ndr_call(config, endpoint, 'DELETE', None, None)
+
+def update_investigation_status(config, params):
+    investigation_uuid = params.get('investigation_uuid')
+    endpoint = investigation_cloud_region(config) + 'investigations/{investigation_uuid}/status'.format(investigation_uuid=investigation_uuid)
+    body = {k: params.get(k) for k in ['status']}
+    return _ndr_call(config, endpoint, 'PUT', None, body)
+
+def bulk_read_investigations(config, params):
+    endpoint = investigation_cloud_region(config) + 'investigations/bulk/read'
+    query = {k: params.get(k) for k in ['include']}
+    body = {k: params.get(k) for k in ['investigation_uuids']}
+    body.update(params.get('additional_fields') or {})
+    return _ndr_call(config, endpoint, 'POST', query, body)
+
+def create_investigation_query(config, params):
+    investigation_uuid = params.get('investigation_uuid')
+    endpoint = investigation_cloud_region(config) + 'investigations/{investigation_uuid}/queries'.format(investigation_uuid=investigation_uuid)
+    body = {k: params.get(k) for k in ['query', 'name', 'limit', 'sort_order', 'start_date', 'end_date']}
+    body.update(params.get('additional_fields') or {})
+    return _ndr_call(config, endpoint, 'POST', None, body)
+
+def delete_investigation_query(config, params):
+    investigation_uuid = params.get('investigation_uuid')
+    query_uuid = params.get('query_uuid')
+    endpoint = investigation_cloud_region(config) + 'investigations/{investigation_uuid}/queries/{query_uuid}'.format(investigation_uuid=investigation_uuid, query_uuid=query_uuid)
+    return _ndr_call(config, endpoint, 'DELETE', None, None)
+
+def add_investigation_note(config, params):
+    investigation_uuid = params.get('investigation_uuid')
+    endpoint = investigation_cloud_region(config) + 'investigations/{investigation_uuid}/notes'.format(investigation_uuid=investigation_uuid)
+    body = {k: params.get(k) for k in ['note']}
+    body.update(params.get('additional_fields') or {})
+    return _ndr_call(config, endpoint, 'POST', None, body)
+
+def delete_investigation_note(config, params):
+    investigation_uuid = params.get('investigation_uuid')
+    note_uuid = params.get('note_uuid')
+    endpoint = investigation_cloud_region(config) + 'investigations/{investigation_uuid}/notes/{note_uuid}'.format(investigation_uuid=investigation_uuid, note_uuid=note_uuid)
+    return _ndr_call(config, endpoint, 'DELETE', None, None)
+
+def list_playbooks(config, params):
+    endpoint = investigation_cloud_region(config) + 'playbooks'
+    query = {k: params.get(k) for k in ['account_uuid']}
+    return _ndr_call(config, endpoint, 'GET', query, None)
+
+def get_playbook(config, params):
+    playbook_uuid = params.get('playbook_uuid')
+    endpoint = investigation_cloud_region(config) + 'playbooks/{playbook_uuid}'.format(playbook_uuid=playbook_uuid)
+    return _ndr_call(config, endpoint, 'GET', None, None)
+
+def add_investigation_playbook(config, params):
+    investigation_uuid = params.get('investigation_uuid')
+    endpoint = investigation_cloud_region(config) + 'investigations/{investigation_uuid}/playbooks'.format(investigation_uuid=investigation_uuid)
+    body = {k: params.get(k) for k in ['playbook_uuid']}
+    body.update(params.get('additional_fields') or {})
+    return _ndr_call(config, endpoint, 'POST', None, body)
+
+def delete_investigation_playbook(config, params):
+    investigation_uuid = params.get('investigation_uuid')
+    playbook_uuid = params.get('playbook_uuid')
+    endpoint = investigation_cloud_region(config) + 'investigations/{investigation_uuid}/playbooks/{playbook_uuid}'.format(investigation_uuid=investigation_uuid, playbook_uuid=playbook_uuid)
+    return _ndr_call(config, endpoint, 'DELETE', None, None)
+
 operations = {
     'get_detection_events': get_detection_events,
     'get_detection_rule_indicators': get_detection_rule_indicators,
@@ -596,5 +965,66 @@ operations = {
     'delete_annotation': delete_annotation,
     'retrieve_annotation_for_entities': retrieve_annotation_for_entities,
     'add_or_replace_entities_to_annotation': add_or_replace_entities_to_annotation,
-    'execute_an_api_call': execute_an_api_call
+    'execute_an_api_call': execute_an_api_call,
+    'mute_detection': mute_detection,
+    'unmute_detection': unmute_detection,
+    'create_rule': create_rule,
+    'update_rule': update_rule,
+    'delete_rule': delete_rule,
+    'enable_rule': enable_rule,
+    'disable_rule': disable_rule,
+    'share_rule': share_rule,
+    'get_rules_by_uuid': get_rules_by_uuid,
+    'mute_rule_for_account': mute_rule_for_account,
+    'unmute_rule_for_account': unmute_rule_for_account,
+    'get_rule_muted_devices': get_rule_muted_devices,
+    'create_rule_muted_device': create_rule_muted_device,
+    'update_rule_muted_device': update_rule_muted_device,
+    'delete_rule_muted_device': delete_rule_muted_device,
+    'get_active_detection_counts': get_active_detection_counts,
+    'get_detected_resolved_counts': get_detected_resolved_counts,
+    'get_rule_device_counts': get_rule_device_counts,
+    'get_rule_event_counts': get_rule_event_counts,
+    'list_muted_devices': list_muted_devices,
+    'get_muted_device': get_muted_device,
+    'create_muted_device': create_muted_device,
+    'update_muted_device': update_muted_device,
+    'delete_muted_device': delete_muted_device,
+    'list_excluded_devices': list_excluded_devices,
+    'get_excluded_device': get_excluded_device,
+    'create_excluded_device': create_excluded_device,
+    'update_excluded_device': update_excluded_device,
+    'delete_excluded_device': delete_excluded_device,
+    'list_subscriptions': list_subscriptions,
+    'create_subscription': create_subscription,
+    'update_subscription': update_subscription,
+    'delete_subscription': delete_subscription,
+    'enable_subscription': enable_subscription,
+    'disable_subscription': disable_subscription,
+    'get_ip_blacklist': get_ip_blacklist,
+    'add_ip_blacklist': add_ip_blacklist,
+    'update_ip_blacklist': update_ip_blacklist,
+    'delete_ip_blacklist': delete_ip_blacklist,
+    'bulk_get_ip_tracking': bulk_get_ip_tracking,
+    'get_annotated_entities': get_annotated_entities,
+    'get_annotated_values': get_annotated_values,
+    'get_sensor_history': get_sensor_history,
+    'update_sensor': update_sensor,
+    'add_sensor_tag': add_sensor_tag,
+    'delete_sensor_tag': delete_sensor_tag,
+    'list_investigations': list_investigations,
+    'get_investigation': get_investigation,
+    'create_investigation': create_investigation,
+    'update_investigation': update_investigation,
+    'delete_investigation': delete_investigation,
+    'update_investigation_status': update_investigation_status,
+    'bulk_read_investigations': bulk_read_investigations,
+    'create_investigation_query': create_investigation_query,
+    'delete_investigation_query': delete_investigation_query,
+    'add_investigation_note': add_investigation_note,
+    'delete_investigation_note': delete_investigation_note,
+    'list_playbooks': list_playbooks,
+    'get_playbook': get_playbook,
+    'add_investigation_playbook': add_investigation_playbook,
+    'delete_investigation_playbook': delete_investigation_playbook,
 }

@@ -20,10 +20,9 @@ also show a `cookie: IBToken=`). Regions: US `*.icebrg.io`, EU `*.fortindr.forti
 - Annotations: /v2/annotation* (add/retrieve/modify/delete/bulk/by-entity)
 - Generic: `execute_an_api_call` (can reach ANY endpoint below)
 
-## BUG (pre-existing): wrong endpoint
-- `get_detection_rule_indicators` calls `indicators/rule_counts`, which is NOT in the
-  2025 API. Rule counts are GET /v1/rules/active_detection_counts and
-  GET /v1/rules/detected_resolved_counts. This op likely 404s. Fix or repoint.
+## Verified correct
+- `get_detection_rule_indicators` -> GET /v1/indicators/rule_counts is the documented
+  Indicators endpoint (not a bug). The /v1/rules/*_counts endpoints below are additional.
 
 ## GAPS — no typed operation (reachable only via execute_an_api_call)
 

@@ -1,3 +1,18 @@
+#### What's New in 1.2.3
+
+Added 61 typed operations covering the gaps vs the official 2025 FortiNDR Cloud API:
+- Detection response: Mute/Unmute Detection.
+- Rule tuning: Create/Update/Delete Rule, Enable/Disable/Share Rule, Mute/Unmute Rule for Account, rule muted-devices CRUD, Get Rules By UUID.
+- Counts: active-detection, detected/resolved, per-rule device and event counts.
+- Devices: muted-devices and excluded-devices CRUD.
+- Subscriptions: list/create/update/delete/enable/disable.
+- Entity: IP blacklist CRUD, bulk IP tracking, annotated entities/values.
+- Sensor: history, update, add/remove tags.
+- Investigation API: investigations CRUD + status + bulk read, queries (run an NDR hunt), notes, playbooks list/add/remove.
+
+Write operations accept any additional documented field via the `additional_fields` JSON input.
+Note: the Investigations region host (investigations.icebrg.io / investigations.eu.fortindr.forticloud.com) follows the documented per-service host pattern; confirm against the FortiNDR Cloud API Getting Started Guide for your tenant.
+
 #### What's New in 1.2.2
 
 - Added operation **Get Detection Alerts (Enriched for Ingestion)** (`get_detection_alerts`): one paged, windowed pull that joins every detection to its OWN detection rule by `rule_uuid` (never `rules[0]`) and flattens `indicators[]` into `{type, value}`. Returns rule name/category/severity/confidence/description, both MITRE ATT&CK ids, host/user/device, counts and seen-times, ready for a 1:1 Data Ingestion alert mapping.

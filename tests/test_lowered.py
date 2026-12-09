@@ -103,3 +103,64 @@ def test_get_detection_alerts_portal_link(monkeypatch):
     out = ops.get_detection_alerts({"cloud_region": "US Region", "portal_url": "https://portal.example/"}, {})
     a = {x["uuid"]: x for x in out["alerts"]}
     assert a["det-1"]["detection_url"] == "https://portal.example/detections/detection/det-1"
+
+
+def test_every_info_operation_is_registered():
+    import json, pathlib
+    info = json.load(open(pathlib.Path(__file__).resolve().parents[1] / "fortinet-fortindr-cloud" / "info.json"))
+    declared = {o["operation"] for o in info["operations"]}
+    registered = set(ops.operations)
+    missing = declared - registered
+    assert not missing, f"info.json ops with no function: {sorted(missing)}"
+
+
+def _capture(monkeypatch):
+    sent = {}
+    monkeypatch.setattr(ops.FortiNDR, "__init__", lambda self, config: None)
+    def fake(self, url, method="GET", data=None, params=None):
+        sent.update(url=url, method=method, data=data, params=params)
+        return {"ok": True}
+    monkeypatch.setattr(ops.FortiNDR, "make_rest_call", fake)
+    return sent
+
+
+def test_mute_detection_builds_path_and_body(monkeypatch):
+    import json as _j
+    sent = _capture(monkeypatch)
+    ops.mute_detection({"cloud_region": "US Region"}, {"detection_uuid": "d1", "mute_comment": "noise"})
+    assert sent["url"] == "https://detections.icebrg.io/v1/detections/d1/mute"
+    assert sent["method"] == "PUT"
+    assert _j.loads(sent["data"]) == {"mute_comment": "noise"}
+
+
+def test_enable_rule_eu_region_no_body(monkeypatch):
+    sent = _capture(monkeypatch)
+    ops.enable_rule({"cloud_region": "EU"}, {"rule_uuid": "r9"})
+    assert sent["url"] == "https://detections.eu.fortindr.forticloud.com/v1/rules/r9/enable"
+    assert sent["method"] == "PUT" and sent["data"] is None
+
+
+def test_create_investigation_query_merges_additional_fields(monkeypatch):
+    import json as _j
+    sent = _capture(monkeypatch)
+    ops.create_investigation_query({"cloud_region": "US Region"},
+        {"investigation_uuid": "i1", "query": "dst.ip = 8.8.8.8", "limit": 100,
+         "additional_fields": {"include_filters": [{"field": "answers.ip", "values": ["1.0.0.0/8"]}]}})
+    assert sent["url"] == "https://investigations.icebrg.io/v1/investigations/i1/queries"
+    body = _j.loads(sent["data"])
+    assert body["query"] == "dst.ip = 8.8.8.8" and body["limit"] == 100
+    assert body["include_filters"][0]["field"] == "answers.ip"
+
+
+def test_list_investigations_sends_query_not_body(monkeypatch):
+    sent = _capture(monkeypatch)
+    ops.list_investigations({"cloud_region": "US Region"}, {"account_uuid": "a1", "status": "open", "limit": 50})
+    assert sent["method"] == "GET" and sent["data"] is None
+    assert sent["params"] == {"account_uuid": "a1", "status": "open", "limit": 50}
+
+
+def test_add_ip_blacklist_uses_v2_entity_host(monkeypatch):
+    sent = _capture(monkeypatch)
+    ops.add_ip_blacklist({"cloud_region": "US Region"}, {"account_uuid": "a1", "ip": "1.2.3.4"})
+    assert sent["url"] == "https://entity.icebrg.io/v2/entity/tracking/ip_blacklist"
+    assert sent["method"] == "POST"
