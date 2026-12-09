@@ -332,6 +332,89 @@ def get_detections(config, params):
     return response
 
 
+def get_detection_alerts(config, params):
+    """One windowed, enriched pull for Data Ingestion.
+
+    Calls get_detections once per window with the rules and indicators included,
+    pages through the window, joins each detection to its OWN rule by rule_uuid
+    (never rules[0]), and returns a flat list ready for a 1:1 alert mapping.
+    """
+    ndr = FortiNDR(config)
+    endpoint = detection_cloud_region(config) + 'detections'
+    max_results = int(params.get('max_results') or 0) or None
+    page_size = int(params.get('page_size') or 1000)
+    base = {
+        'account_uuid': config.get('account_uuid') or params.get('account_uuid') or '',
+        'status': _lowered(params.get('status')) or ['active'],
+        'include': ['rules', 'indicators'],
+        'created_start_date': params.get('created_start_date') or '',
+        'created_end_date': params.get('created_end_date') or '',
+        'sort_by': 'created',
+        'sort_order': 'asc',
+    }
+    if params.get('rule_uuid'):
+        base['rule_uuid'] = params.get('rule_uuid')
+    if params.get('device_ip'):
+        base['device_ip'] = params.get('device_ip')
+
+    detections, rule_index, offset = [], {}, 0
+    while True:
+        page = dict(base, limit=page_size, offset=offset)
+        resp = ndr.make_rest_call(endpoint, params=build_payload(page)) or {}
+        for rule in (resp.get('rules') or []):
+            if rule.get('uuid'):
+                rule_index[rule['uuid']] = rule
+        batch = resp.get('detections') or []
+        detections.extend(batch)
+        offset += len(batch)
+        if len(batch) < page_size:
+            break
+        if max_results and len(detections) >= max_results:
+            detections = detections[:max_results]
+            break
+
+    portal = (config.get('portal_url') or params.get('portal_url') or '').rstrip('/')
+    alerts = [_enrich_detection(d, rule_index, portal) for d in detections]
+    return {'alerts': alerts, 'count': len(alerts)}
+
+
+def _enrich_detection(det, rule_index, portal):
+    rule = rule_index.get(det.get('rule_uuid'), {}) or {}
+    mitre = [a for a in (rule.get('primary_attack_id'), rule.get('secondary_attack_id')) if a]
+    indicators = []
+    for ind in (det.get('indicators') or []):
+        field = ind.get('field') or ''
+        for value in (ind.get('values') or []):
+            if value is not None and str(value) != '':
+                indicators.append({'type': field, 'value': value})
+    return {
+        'uuid': det.get('uuid'),
+        'status': det.get('status'),
+        'resolution': det.get('resolution'),
+        'created': det.get('created'),
+        'updated': det.get('updated'),
+        'first_seen': det.get('first_seen'),
+        'last_seen': det.get('last_seen'),
+        'event_count': det.get('event_count'),
+        'account_uuid': det.get('account_uuid'),
+        'sensor_id': det.get('sensor_id'),
+        'device_ip': det.get('device_ip'),
+        'hostname': det.get('hostname'),
+        'username': det.get('username'),
+        'muted': det.get('muted'),
+        'rule_uuid': det.get('rule_uuid'),
+        'rule_name': rule.get('name'),
+        'rule_category': rule.get('category'),
+        'rule_severity': rule.get('severity'),
+        'rule_confidence': rule.get('confidence'),
+        'rule_description': rule.get('description'),
+        'rule_signature': rule.get('query_signature'),
+        'mitre_attack_ids': mitre,
+        'indicators': indicators,
+        'detection_url': (portal + '/detections/detection/' + det.get('uuid')) if (portal and det.get('uuid')) else '',
+    }
+
+
 def resolve_detection(config, params):
     ndr = FortiNDR(config)
     detection_uuid = params.pop('detection_uuid')
@@ -502,6 +585,7 @@ operations = {
     'get_entity_summary': get_entity_summary,
     'get_entity_pdns': get_entity_pdns,
     'get_detections': get_detections,
+    'get_detection_alerts': get_detection_alerts,
     'resolve_detection': resolve_detection,
     'get_detection_rules': get_detection_rules,
     'get_detection_rule_details': get_detection_rule_details,

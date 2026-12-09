@@ -1,7 +1,7 @@
 {
   "name": "fortinet-fortindr-cloud",
   "label": "Fortinet FortiNDR Cloud",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Fortinet FortiNDR Cloud is a cloud-native network detection and response solution built for the rapid detection of threat activity, investigation of suspicious behavior, proactive hunting for potential risks, and directing a fast and effective response to active threats. This connector facilitates automated operation related to detection, entity, and sensors.",
   "publisher": "Fortinet",
   "cs_approved": true,
@@ -1147,6 +1147,127 @@
         "total_count": "",
         "result_count": ""
       }
+    },
+    {
+      "operation": "get_detection_alerts",
+      "title": "Get Detection Alerts (Enriched for Ingestion)",
+      "description": "Fetch detections for a time window and return them already joined to their own detection rule (by rule_uuid) with indicators flattened. Built for Data Ingestion so each alert maps 1:1 without a rule fan-out. Includes rules and indicators in one paged call.",
+      "category": "investigation",
+      "annotation": "get_detection_alerts",
+      "output_schema": {
+        "alerts": [
+          {
+            "uuid": "",
+            "status": "",
+            "resolution": "",
+            "created": "",
+            "updated": "",
+            "first_seen": "",
+            "last_seen": "",
+            "event_count": "",
+            "account_uuid": "",
+            "sensor_id": "",
+            "device_ip": "",
+            "hostname": "",
+            "username": "",
+            "muted": "",
+            "rule_uuid": "",
+            "rule_name": "",
+            "rule_category": "",
+            "rule_severity": "",
+            "rule_confidence": "",
+            "rule_description": "",
+            "rule_signature": "",
+            "mitre_attack_ids": [],
+            "indicators": [
+              {
+                "type": "",
+                "value": ""
+              }
+            ],
+            "detection_url": ""
+          }
+        ],
+        "count": ""
+      },
+      "parameters": [
+        {
+          "title": "Created Start Date",
+          "name": "created_start_date",
+          "type": "text",
+          "description": "Window start (ISO-8601). Ingestion passes the last pull time.",
+          "tooltip": "Window start (ISO-8601). Ingestion passes the last pull time.",
+          "required": false
+        },
+        {
+          "title": "Created End Date",
+          "name": "created_end_date",
+          "type": "text",
+          "description": "Window end (ISO-8601). Ingestion passes the current time.",
+          "tooltip": "Window end (ISO-8601). Ingestion passes the current time.",
+          "required": false
+        },
+        {
+          "title": "Status",
+          "name": "status",
+          "type": "multiselect",
+          "description": "Detection status to pull.",
+          "tooltip": "Detection status to pull.",
+          "required": false,
+          "options": [
+            "Active",
+            "Resolved"
+          ]
+        },
+        {
+          "title": "Rule UUID",
+          "name": "rule_uuid",
+          "type": "text",
+          "description": "Optional: only detections for this rule.",
+          "tooltip": "Optional: only detections for this rule.",
+          "required": false
+        },
+        {
+          "title": "Device IP",
+          "name": "device_ip",
+          "type": "text",
+          "description": "Optional: only detections for this device IP.",
+          "tooltip": "Optional: only detections for this device IP.",
+          "required": false
+        },
+        {
+          "title": "Account UUID",
+          "name": "account_uuid",
+          "type": "text",
+          "description": "Optional override of the configuration account UUID.",
+          "tooltip": "Optional override of the configuration account UUID.",
+          "required": false
+        },
+        {
+          "title": "Max Results",
+          "name": "max_results",
+          "type": "integer",
+          "description": "Cap on detections returned (0 = all in window).",
+          "tooltip": "Cap on detections returned (0 = all in window).",
+          "required": false
+        },
+        {
+          "title": "Page Size",
+          "name": "page_size",
+          "type": "integer",
+          "description": "API page size (default 1000).",
+          "tooltip": "API page size (default 1000).",
+          "required": false
+        },
+        {
+          "title": "Portal URL",
+          "name": "portal_url",
+          "type": "text",
+          "description": "Optional portal base URL to build a detection deep link.",
+          "tooltip": "Optional portal base URL to build a detection deep link.",
+          "required": false
+        }
+      ]
     },
     {
       "operation": "resolve_detection",
