@@ -1,0 +1,3520 @@
+{
+  "type": "workflow_collections",
+  "data": [
+    {
+      "@type": "WorkflowCollection",
+      "name": "Sample - Fortinet FortiNDR Cloud - 1.2.0",
+      "description": "Sample playbooks for \"Fortinet FortiNDR Cloud\" connector. If you are planning to use any of the sample playbooks in your environment, ensure that you clone those playbooks and move them to a different collection, since the sample playbook collection gets deleted during connector upgrade and delete.",
+      "visible": true,
+      "image": null,
+      "uuid": "fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+      "id": 250,
+      "deletedAt": null,
+      "importedBy": [],
+      "recordTags": [
+        "Fortinet",
+        "fortinet-fortindr-cloud"
+      ],
+      "workflows": [
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Detection Rule Indicators",
+          "aliasName": null,
+          "tag": null,
+          "description": "Retrieves a list of all indicators from FortiNDR cloud based on the rule UUID and other input parameters you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1679928503,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/7195efec-1abc-44ce-87a1-09cce9b85da9",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Detection Rule Indicators",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "",
+                "params": {
+                  "limit": 100,
+                  "offset": 0,
+                  "sort_by": "count",
+                  "rule_uuid": "",
+                  "sort_order": "Descending",
+                  "detection_muted": false,
+                  "detection_status": ""
+                },
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "get_detection_rule_indicators",
+                "operationTitle": "Get Detection Rule Indicators",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "b7b351d8-55ec-4bc5-8fcf-79f5ba55e3ed"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "742125c9-4af7-4290-9872-72127ccb4bc6",
+                "title": "Fortinet FortiNDR Cloud: Get Detection Rule Indicators",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "7195efec-1abc-44ce-87a1-09cce9b85da9"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Get Detection Rule Indicators",
+              "targetStep": "/api/3/workflow_steps/b7b351d8-55ec-4bc5-8fcf-79f5ba55e3ed",
+              "sourceStep": "/api/3/workflow_steps/7195efec-1abc-44ce-87a1-09cce9b85da9",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "53c7b877-5c46-4117-b7b9-21fc3e2857f4"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "015e74a5-8f2a-4f36-aba3-f382a2d1ba83",
+          "id": 4220,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Retrieve Annotation for Entities",
+          "aliasName": null,
+          "tag": null,
+          "description": "Retrieve annotations for a given list of entities from FortiNDR Cloud based on the entities that you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1773744331,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/37d0395f-21da-404e-8f38-7907acac9991",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Retrieve Annotation for Entities",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "a4af68ed-985f-49cb-a092-62cfaaf0752a",
+                "params": {
+                  "entities": [
+                    {
+                      "entity": "192.0.2.1",
+                      "entity_type": "ip"
+                    }
+                  ],
+                  "account_uuid": ""
+                },
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "retrieve_annotation_for_entities",
+                "operationTitle": "Retrieve Annotation for Entities",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "4c9d9a6c-5094-474d-9780-7d1570cabf8a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "a782b755-a691-4689-82ad-8edffca0f5d8",
+                "title": "Fortinet FortiNDR Cloud: Retrieve Annotation for Entities",
+                "resources": [
+                  "alerts"
+                ],
+                "__triggerLimit": true,
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "triggerOnReplicate": false,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "37d0395f-21da-404e-8f38-7907acac9991"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Retrieve Annotation for Entities",
+              "targetStep": "/api/3/workflow_steps/4c9d9a6c-5094-474d-9780-7d1570cabf8a",
+              "sourceStep": "/api/3/workflow_steps/37d0395f-21da-404e-8f38-7907acac9991",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "676efa2b-a3bf-45b6-9d2e-797d24b8b897"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "04874249-6d80-4e9b-ab58-ca050f7a342e",
+          "id": 4221,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Add or Replace Entities to Annotation",
+          "aliasName": null,
+          "tag": null,
+          "description": "Adds new entities or replace the existent entities to an annotation in FortiNDR Cloud based on the entities and replace parameters that you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1773744156,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/290578e8-43be-4f28-acf2-20d93c088a90",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Add or Replace Entities to Annotation",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "a4af68ed-985f-49cb-a092-62cfaaf0752a",
+                "params": {
+                  "replace": false,
+                  "entities": "[\n  {\n    \"entity\": \"192.0.2.2\",\n    \"entity_type\": \"ip\"\n  }\n]",
+                  "annotation_uuid": "98b91a79-4b47-4406-8c13-fdb555e6606e"
+                },
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "add_or_replace_entities_to_annotation",
+                "operationTitle": "Add or Replace Entities to Annotation",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "e71a2d9d-fae2-4058-bb96-cdfa84569455"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "47e88593-f0aa-439b-b5be-1c839f6b1a18",
+                "title": "Fortinet FortiNDR Cloud: Add or Replace Entities to Annotation",
+                "resources": [
+                  "alerts"
+                ],
+                "__triggerLimit": true,
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "triggerOnReplicate": false,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "290578e8-43be-4f28-acf2-20d93c088a90"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Add or Replace Entities to Annotation",
+              "targetStep": "/api/3/workflow_steps/e71a2d9d-fae2-4058-bb96-cdfa84569455",
+              "sourceStep": "/api/3/workflow_steps/290578e8-43be-4f28-acf2-20d93c088a90",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "87a7acb4-0540-4987-a26e-f0c0896506fe"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "0af94e32-9304-4b07-906c-af4218b98e18",
+          "id": 4222,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Detections List",
+          "aliasName": null,
+          "tag": null,
+          "description": "Retrieves a list of all detections from FortiNDR cloud based on the input parameters you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1775038453,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/5a4006f0-d802-49e9-9647-ba71547de91f",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Detections List",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "cd762a56-b2ae-418f-ae9a-12024d9bbcc9",
+                "params": {
+                  "limit": 100,
+                  "muted": false,
+                  "offset": 0,
+                  "status": "",
+                  "include": [],
+                  "sort_by": "First Seen",
+                  "device_ip": "",
+                  "rule_uuid": "",
+                  "sensor_id": "",
+                  "muted_rule": false,
+                  "sort_order": "Descending",
+                  "muted_device": false,
+                  "indicator_value": "",
+                  "created_end_date": "",
+                  "created_start_date": ""
+                },
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "get_detections",
+                "operationTitle": "Get Detections List",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "1a23f951-6ce6-4498-920d-1600bf1a7ec7"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "9313a0d7-7747-401e-bc1d-2ab9b4c944cf",
+                "title": "Fortinet FortiNDR Cloud: Get Detections List",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "5a4006f0-d802-49e9-9647-ba71547de91f"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Get Detections List",
+              "targetStep": "/api/3/workflow_steps/1a23f951-6ce6-4498-920d-1600bf1a7ec7",
+              "sourceStep": "/api/3/workflow_steps/5a4006f0-d802-49e9-9647-ba71547de91f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ddb04698-63d2-4b42-9645-eb317a418dce"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "13025a16-9033-4fef-9463-57f82a784145",
+          "id": 4223,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Resolve Detection",
+          "aliasName": null,
+          "tag": null,
+          "description": "Resolve a details for specific detection from FortiNDR cloud based on the detection UUID, resolution, and other input parameters you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1679928471,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/fdfca09b-043f-4605-8b7d-a211bc6a2816",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Resolve Detection",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "",
+                "params": [],
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "resolve_detection",
+                "operationTitle": "Resolve Detection",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "22b60222-532f-4db6-83f5-a8c0fd91e076"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "68f15b04-2279-4096-876f-21257147a8ca",
+                "title": "Fortinet FortiNDR Cloud: Resolve Detection",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "fdfca09b-043f-4605-8b7d-a211bc6a2816"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start-> Resolve Detection",
+              "targetStep": "/api/3/workflow_steps/22b60222-532f-4db6-83f5-a8c0fd91e076",
+              "sourceStep": "/api/3/workflow_steps/fdfca09b-043f-4605-8b7d-a211bc6a2816",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "03e4c054-f43f-4540-ad1f-fc43b252cbe4"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "15b9e23c-80f1-4114-b20e-816d7ecad115",
+          "id": 4224,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Telemetry Bandwidth",
+          "aliasName": null,
+          "tag": null,
+          "description": "Retrieves details for network telemetry from FortiNDR cloud based on the input parameters you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1679928458,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/a89c3aa2-c69f-488b-beae-9f4a52c44c74",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Telemetry Bandwidth",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "",
+                "params": {
+                  "limit": 1000,
+                  "offset": 0,
+                  "end_date": "",
+                  "interval": "",
+                  "sort_order": "Descending",
+                  "start_date": "",
+                  "account_code": "",
+                  "latest_each_month": ""
+                },
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "get_telemetry_bandwidth",
+                "operationTitle": "Get Telemetry Bandwidth",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "daf2b521-5504-4724-b6cf-159e5f1de915"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "40599761-234c-41df-af8f-2adff940b860",
+                "title": "Fortinet FortiNDR Cloud: Get Telemetry Bandwidth",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "a89c3aa2-c69f-488b-beae-9f4a52c44c74"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Get Telemetry Bandwidth",
+              "targetStep": "/api/3/workflow_steps/daf2b521-5504-4724-b6cf-159e5f1de915",
+              "sourceStep": "/api/3/workflow_steps/a89c3aa2-c69f-488b-beae-9f4a52c44c74",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "9b387228-4e2d-49e3-937b-e10255ae9cca"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "19a892ff-5d76-497a-800d-c1e99a61f939",
+          "id": 4225,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "> Fortinet FortiNDR Cloud > Fetch Detections by Rules",
+          "aliasName": null,
+          "tag": null,
+          "description": "Fetch all detections by rules from FortiNDR Cloud.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [
+            "rule_uuid",
+            "status",
+            "nuted",
+            "curr_timestamp",
+            "last_pull_time",
+            "sort_by",
+            "limit"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1679994562,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/313d7f40-c20e-4cdd-ba24-32c0ea607f68",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Detections List",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "",
+                "params": {
+                  "limit": "{{vars.input.params.limit}}",
+                  "muted": "{{vars.input.params.nuted}}",
+                  "offset": "",
+                  "status": "{{vars.input.params.status}}",
+                  "include": [
+                    "Rules",
+                    "Indicators"
+                  ],
+                  "sort_by": "{{vars.input.params['sort_by']}}",
+                  "device_ip": "",
+                  "rule_uuid": "{{vars.input.params['rule_uuid']}}",
+                  "sensor_id": "",
+                  "muted_rule": false,
+                  "sort_order": "",
+                  "muted_device": false,
+                  "indicator_value": "",
+                  "created_end_date": "{{vars.input.params['curr_timestamp']}}",
+                  "created_start_date": "{{vars.input.params['last_pull_time']}}"
+                },
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "get_detections",
+                "operationTitle": "Get Detections List",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "d724f919-dd3d-4083-b640-6da1db6c994f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "acba32fe-393f-430a-8425-66569248d315",
+                "title": "Fortinet FortiNDR Cloud: Fetch Detections by Rules",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "313d7f40-c20e-4cdd-ba24-32c0ea607f68"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Get Detections List",
+              "targetStep": "/api/3/workflow_steps/d724f919-dd3d-4083-b640-6da1db6c994f",
+              "sourceStep": "/api/3/workflow_steps/313d7f40-c20e-4cdd-ba24-32c0ea607f68",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "8d4488a3-99f1-4a8b-93c4-d02175a06891"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "1e33e297-2c2c-4a5f-b587-bdcd5bda9c79",
+          "id": 4226,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "dataingestion",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Modify Annotation",
+          "aliasName": null,
+          "tag": null,
+          "description": "Modify a existing annotation in FortiNDR Cloud based on the annotation uuid and annotation that you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1773743611,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/d21b26bb-2e77-4c1e-b7ac-8ce7e353f5c6",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Modify Annotation",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "a4af68ed-985f-49cb-a092-62cfaaf0752a",
+                "params": {
+                  "annotation": "{\n    \"value\": \"HQ\",\n    \"description\": \"My Annotation\"\n}",
+                  "annotation_uuid": "98b91a79-4b47-4406-8c13-fdb555e6606e"
+                },
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "modify_annotation",
+                "operationTitle": "Modify Annotation",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "e19aff0d-5e3b-49e7-93b1-4d21f00e19c3"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "1d94f8cd-1385-4f71-adb0-ff71dd56ed75",
+                "title": "Fortinet FortiNDR Cloud: Modify Annotation",
+                "resources": [
+                  "alerts"
+                ],
+                "__triggerLimit": true,
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "triggerOnReplicate": false,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "d21b26bb-2e77-4c1e-b7ac-8ce7e353f5c6"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Modify Annotation",
+              "targetStep": "/api/3/workflow_steps/e19aff0d-5e3b-49e7-93b1-4d21f00e19c3",
+              "sourceStep": "/api/3/workflow_steps/d21b26bb-2e77-4c1e-b7ac-8ce7e353f5c6",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "104192fc-fa4f-40fe-aa46-ad8bd6c8eb01"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "21737a2b-c0c5-4c8d-b6ab-e2075097e6e9",
+          "id": 4227,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Delete Annotation",
+          "aliasName": null,
+          "tag": null,
+          "description": "Deletes a existing annotation in FortiNDR Cloud based on the annotation uuid you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1773745487,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/6613cddc-5390-4006-82af-26580d1e955a",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Delete Annotation",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "a4af68ed-985f-49cb-a092-62cfaaf0752a",
+                "params": {
+                  "annotation_uuid": "98b91a79-4b47-4406-8c13-fdb555e6606e"
+                },
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "delete_annotation",
+                "operationTitle": "Delete Annotation",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "d73fba96-41c9-4d92-8a2b-4055ef80f44a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "f73131f6-227a-4cb4-a246-76d31fb8722f",
+                "title": "Fortinet FortiNDR Cloud: Delete Annotation",
+                "resources": [
+                  "alerts"
+                ],
+                "__triggerLimit": true,
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "triggerOnReplicate": false,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "6613cddc-5390-4006-82af-26580d1e955a"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Delete Annotation",
+              "targetStep": "/api/3/workflow_steps/d73fba96-41c9-4d92-8a2b-4055ef80f44a",
+              "sourceStep": "/api/3/workflow_steps/6613cddc-5390-4006-82af-26580d1e955a",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f7e39ef6-3c2f-4191-b1b4-3756a103946f"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "4c9a44a9-a75b-427b-8a66-15023bb06623",
+          "id": 4228,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Sensors List",
+          "aliasName": null,
+          "tag": null,
+          "description": "Retrieves a list of all sensors or specific sensor from FortiNDR cloud based on the input parameters that you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1752835953,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/928f6693-91d0-495f-baba-03e975ed0b1c",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Sensors List",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "",
+                "params": [],
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "get_sensors",
+                "operationTitle": "Get Sensors List",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "00b8bc87-648a-4de8-8685-5e2081e7261a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "2b09cd8a-5156-4da4-a46a-c4da16078175",
+                "title": "Fortinet FortiNDR Cloud: Get Sensors List",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "928f6693-91d0-495f-baba-03e975ed0b1c"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start-> Get Sensors List",
+              "targetStep": "/api/3/workflow_steps/00b8bc87-648a-4de8-8685-5e2081e7261a",
+              "sourceStep": "/api/3/workflow_steps/928f6693-91d0-495f-baba-03e975ed0b1c",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "603d539f-2e51-4357-b3ab-de74df5813be"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "58687344-f12c-486b-b12f-794da54e541b",
+          "id": 4229,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Entity Tracking",
+          "aliasName": null,
+          "tag": null,
+          "description": "Retrieves a summary information about an IP address, MAC address, or Host name from FortiNDR cloud based on the entity type, entity value, input parameters you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1752836013,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/9e4a4952-7eac-4d0b-bed3-fd83887d5c07",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Entity Tracking",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "c897eb1f-b038-44e6-ba6a-e0e424f64b10",
+                "params": {
+                  "limit": 100,
+                  "offset": 0,
+                  "end_time": "",
+                  "start_time": "",
+                  "entity_type": "IP Address",
+                  "entity_value": "1.1.1.1"
+                },
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "get_entity_tracking",
+                "operationTitle": "Get Entity Tracking",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "756497fe-59a4-49bf-98ab-e34a1bcdb861"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "032c0871-2421-4065-b627-0beb11c5f3ac",
+                "title": "Fortinet FortiNDR Cloud: Get Entity Tracking",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "9e4a4952-7eac-4d0b-bed3-fd83887d5c07"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start-> Get Entity Tracking",
+              "targetStep": "/api/3/workflow_steps/756497fe-59a4-49bf-98ab-e34a1bcdb861",
+              "sourceStep": "/api/3/workflow_steps/9e4a4952-7eac-4d0b-bed3-fd83887d5c07",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b5ed9085-05c6-41d0-86db-1d6f896993cd"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "5af9f2fa-46ab-4595-b4f4-51d17017b0e5",
+          "id": 4230,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Add Annotation",
+          "aliasName": null,
+          "tag": null,
+          "description": "Adds new annotation(s) in FortiNDR Cloud based on the account uuid and annotations that you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1773734728,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/e01a6a1f-2e9c-4438-a722-0d2f2e758c9e",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Add Annotation",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "a4af68ed-985f-49cb-a092-62cfaaf0752a",
+                "params": {
+                  "annotations": [
+                    {
+                      "name": "location",
+                      "value": "HQ",
+                      "description": "My Annotation"
+                    }
+                  ],
+                  "account_uuid": "b745c821-fd49-4858-bc53-a112c631ce55"
+                },
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "add_annotation",
+                "operationTitle": "Add Annotation",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "c9c6f7db-7668-4aa7-9a29-9d595ce0d6c4"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "83295eb1-66ae-487e-9f5a-d3bc9c05eded",
+                "title": "Fortinet FortiNDR Cloud: Add Annotation",
+                "resources": [
+                  "alerts"
+                ],
+                "__triggerLimit": true,
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "triggerOnReplicate": false,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "e01a6a1f-2e9c-4438-a722-0d2f2e758c9e"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Add Annotation",
+              "targetStep": "/api/3/workflow_steps/c9c6f7db-7668-4aa7-9a29-9d595ce0d6c4",
+              "sourceStep": "/api/3/workflow_steps/e01a6a1f-2e9c-4438-a722-0d2f2e758c9e",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "9acb6d8b-a3c9-44a7-9f5d-0d2cba224767"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "6163c65f-a8c6-418b-afdc-25dee9670215",
+          "id": 4231,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "> Fortinet FortiNDR Cloud > Create Detections",
+          "aliasName": null,
+          "tag": null,
+          "description": "Create all detections in FortiSOAR Alert module.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [
+            "detections"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1680080674,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/b6f3088f-98d7-49e9-8237-5fe75bfd80a0",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Configuration",
+              "description": null,
+              "arguments": {
+                "alerts_status_map": "{'active': {{\"AlertStatus\"| picklist(\"Open\")}}, 'resolved': {{\"AlertStatus\"| picklist(\"Closed\")}}}",
+                "alerts_severity_map": "{'low': {{'Severity'| picklist('Low') }}, 'moderate': {{'Severity'| picklist('Medium') }}, 'high': {{'Severity'| picklist('High') }}}"
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "29e93a96-4f43-47aa-bb0e-5401fe252654"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Create Record",
+              "description": null,
+              "arguments": {
+                "for_each": {
+                  "item": "{{vars.input.params.detections.data.detections}}",
+                  "__bulk": true,
+                  "parallel": false,
+                  "condition": "",
+                  "batch_size": 100
+                },
+                "resource": {
+                  "name": "{{vars.item.device_ip}} : {{vars.input.params.detections.data.rules[0].name}}",
+                  "type": "/api/3/picklists/574a6ee2-7265-4701-815e-cff83b053bce",
+                  "state": "/api/3/picklists/a1bac09b-1441-45aa-ad1b-c88744e48e72",
+                  "source": "FortiNDR Cloud",
+                  "status": "{{vars.item.status | resolveRange(vars.alerts_status_map)}}",
+                  "severity": "{{vars.input.params.detections.data.rules[0].severity | resolveRange(vars.alerts_severity_map)}}",
+                  "sourceId": "{{vars.item.uuid}}",
+                  "sourceIp": "{{vars.item.device_ip}}",
+                  "__replace": "true",
+                  "sourcedata": "{% set x = vars.item.update({'rules': vars.input.params.detections.data.rules}) %}{{vars.item | toJSON}}",
+                  "description": "{{vars.input.params.detections.data.rules[0].description}}\n\n\n<table border=\\\"1\\\"><thead><tr><th width=\\\"250\\\"> Fields</th><th width=\\\"250\\\"> Values</th></tr></thead>\n<tbody>\n<tr><td>Confidence</td>\n<td>{{vars.input.params.detections.data.rules[0].confidence}}</td></tr>\n<td>Category</td>\n<td>{{vars.input.params.detections.data.rules[0].category}}</td></tr>\n<td>Specificity</td>\n<td>{{vars.input.params.detections.data.rules[0].specificity}}</td></tr>\n</tbody>\n</table>",
+                  "ackSlaStatus": "/api/3/picklists/72979f64-e8b9-4888-a965-957e0ec24818",
+                  "mitreattackid": "{{vars.input.params.detections.data.rules[0].primary_attack_id}}",
+                  "respSlaStatus": "/api/3/picklists/72979f64-e8b9-4888-a965-957e0ec24818",
+                  "priorityWeight": 1,
+                  "escalatedtoincident": "/api/3/picklists/2128a09c-153d-4db3-985d-de6be33deae5",
+                  "resolvedAutomatedly": false,
+                  "alertRemainingAckSLA": 0
+                },
+                "operation": "Overwrite",
+                "collection": "/api/3/upsert/alerts",
+                "__recommend": [],
+                "fieldOperation": [],
+                "step_variables": []
+              },
+              "status": null,
+              "top": "300",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/2597053c-e718-44b4-8394-4d40fe26d357",
+              "group": null,
+              "uuid": "8389c1cb-9dd9-4464-a250-82fe89e605df"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "c0aa8127-df3d-4468-b9b4-9773495b4fbe",
+                "title": "Fortinet FortiNDR Cloud: > Create Detections",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "b6f3088f-98d7-49e9-8237-5fe75bfd80a0"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Configuration -> Create Record",
+              "targetStep": "/api/3/workflow_steps/8389c1cb-9dd9-4464-a250-82fe89e605df",
+              "sourceStep": "/api/3/workflow_steps/29e93a96-4f43-47aa-bb0e-5401fe252654",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "b3817634-3718-4880-b594-1a8e6d40d32f"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Configuration",
+              "targetStep": "/api/3/workflow_steps/29e93a96-4f43-47aa-bb0e-5401fe252654",
+              "sourceStep": "/api/3/workflow_steps/b6f3088f-98d7-49e9-8237-5fe75bfd80a0",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ec526be7-c01c-455a-aac4-1aa88babe434"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "64d57160-cffc-44ad-91d0-3f7d43bca728",
+          "id": 4232,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "create",
+            "dataingestion",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Detection Rules List",
+          "aliasName": null,
+          "tag": null,
+          "description": "Retrieves a list of all the detection rules from FortiNDR cloud based on the input parameters you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1751983512,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/3a35f9e3-9aad-49d2-bb58-a2351604ba3a",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Detection Rules List",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "946b0614-b312-4732-9d7a-2e08be2555e5",
+                "params": {
+                  "limit": 100,
+                  "offset": 0,
+                  "search": "",
+                  "enabled": true,
+                  "sort_by": "Updated",
+                  "category": "",
+                  "severity": "",
+                  "confidence": "",
+                  "sort_order": "Descending",
+                  "has_detections": true,
+                  "indicator_value": "",
+                  "rule_account_uuid": "",
+                  "rule_account_muted": true,
+                  "detection_device_ip": ""
+                },
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "get_detection_rules",
+                "operationTitle": "Get Detection Rules List",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "30b94f54-b234-40ec-9a7c-5e95ba64db24"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "de5a9b24-a716-4acb-b4a6-1f018ae6c660",
+                "title": "Fortinet FortiNDR Cloud: Get Detection Rules List",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "3a35f9e3-9aad-49d2-bb58-a2351604ba3a"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Get Detection Rules List",
+              "targetStep": "/api/3/workflow_steps/30b94f54-b234-40ec-9a7c-5e95ba64db24",
+              "sourceStep": "/api/3/workflow_steps/3a35f9e3-9aad-49d2-bb58-a2351604ba3a",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "bdcce147-3b80-42b4-bc5f-cc0d7cee7a87"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "656b6cb7-9882-4da9-8714-733fc0b2cd51",
+          "id": 4233,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Fortinet FortiNDR Cloud > Fetch Detections",
+          "aliasName": null,
+          "tag": null,
+          "description": "Fetches all detection from FortiNDR Cloud based on the input parameters you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1753168765,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/3cd86ade-728b-4ecc-a296-cf23fbb3e912",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Configuration",
+              "description": null,
+              "arguments": {
+                "limit": "100",
+                "muted": "false",
+                "status": "[]",
+                "sort_by": "First Seen",
+                "severity": "[]",
+                "confidence": "[]",
+                "Pull_Sample_Events_in_Past_X_Minutes": "10"
+              },
+              "status": null,
+              "top": "165",
+              "left": "300",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "fc2968de-3de4-4011-9780-7ec32c829cc4"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Create Detections",
+              "description": null,
+              "arguments": {
+                "for_each": {
+                  "item": "{{vars.steps.Fetch_Detection_by_Rules}}",
+                  "parallel": false,
+                  "condition": ""
+                },
+                "arguments": {
+                  "detections": "{{vars.item}}"
+                },
+                "apply_async": false,
+                "step_variables": [],
+                "pass_parent_env": false,
+                "pass_input_record": false,
+                "workflowReference": "/api/3/workflows/64d57160-cffc-44ad-91d0-3f7d43bca728"
+              },
+              "status": null,
+              "top": "975",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/74932bdc-b8b6-4d24-88c4-1a4dfbc524f3",
+              "group": null,
+              "uuid": "4d260105-20b8-46d0-b628-4b8ead315e89"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Fetch Detection by Rules",
+              "description": null,
+              "arguments": {
+                "for_each": {
+                  "item": "{{vars.steps.Fetch_Detection_Rules.data.rules}}",
+                  "parallel": false,
+                  "condition": ""
+                },
+                "arguments": {
+                  "limit": "{{vars.limit}}",
+                  "nuted": "{{vars.muted}}",
+                  "status": "{{vars.status}}",
+                  "sort_by": "{{vars.sort_by}}",
+                  "rule_uuid": "{{vars.item.uuid}}",
+                  "curr_timestamp": "{{vars.curr_timestamp}}",
+                  "last_pull_time": "{{vars.last_pull_time}}"
+                },
+                "apply_async": false,
+                "step_variables": [],
+                "pass_parent_env": false,
+                "pass_input_record": false,
+                "workflowReference": "/api/3/workflows/1e33e297-2c2c-4a5f-b587-bdcd5bda9c79"
+              },
+              "status": null,
+              "top": "840",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/74932bdc-b8b6-4d24-88c4-1a4dfbc524f3",
+              "group": null,
+              "uuid": "ce6d064e-7883-4d8a-8787-6c67de925a82"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Fetch Detection Rules",
+              "description": null,
+              "arguments": {
+                "arguments": {
+                  "limit": "{{vars.limit}}",
+                  "severity": "{{vars.severity}}",
+                  "confidence": "{{vars.confidence}}"
+                },
+                "apply_async": false,
+                "step_variables": [],
+                "pass_parent_env": false,
+                "pass_input_record": false,
+                "workflowReference": "/api/3/workflows/90ab5839-c690-40ac-a61d-24ba220f4b18"
+              },
+              "status": null,
+              "top": "705",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/74932bdc-b8b6-4d24-88c4-1a4dfbc524f3",
+              "group": null,
+              "uuid": "33a4e640-7cf2-44e2-8b27-6e2798fb5b09"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Fetch Sample Detection by Rules",
+              "description": null,
+              "arguments": {
+                "for_each": {
+                  "item": "{{vars.steps.Fetch_Sample_Detection_Rules.data.rules}}",
+                  "parallel": false,
+                  "condition": ""
+                },
+                "arguments": {
+                  "limit": "1",
+                  "nuted": "{{vars.muted}}",
+                  "status": "{{vars.status}}",
+                  "sort_by": "{{vars.sort_by}}",
+                  "rule_uuid": "{{vars.item.uuid}}",
+                  "curr_timestamp": "{{vars.curr_timestamp}}",
+                  "last_pull_time": "{{vars.last_pull_time}}"
+                },
+                "apply_async": false,
+                "step_variables": [],
+                "pass_parent_env": false,
+                "pass_input_record": false,
+                "workflowReference": "/api/3/workflows/1e33e297-2c2c-4a5f-b587-bdcd5bda9c79"
+              },
+              "status": null,
+              "top": "840",
+              "left": "475",
+              "stepType": "/api/3/workflow_step_types/74932bdc-b8b6-4d24-88c4-1a4dfbc524f3",
+              "group": null,
+              "uuid": "d42caf10-ad67-4c68-bde1-efa650e8dbe6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Fetch Sample Detection Rules",
+              "description": null,
+              "arguments": {
+                "arguments": {
+                  "limit": "1",
+                  "severity": "{{vars.severity}}",
+                  "confidence": "{{vars.confidence}}"
+                },
+                "apply_async": false,
+                "step_variables": [],
+                "pass_parent_env": false,
+                "pass_input_record": false,
+                "workflowReference": "/api/3/workflows/90ab5839-c690-40ac-a61d-24ba220f4b18"
+              },
+              "status": null,
+              "top": "705",
+              "left": "475",
+              "stepType": "/api/3/workflow_step_types/74932bdc-b8b6-4d24-88c4-1a4dfbc524f3",
+              "group": null,
+              "uuid": "b7807c8c-1dae-43f7-b384-7a225beebdfb"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Macro Value",
+              "description": null,
+              "arguments": {
+                "params": {
+                  "iri": "/api/wf/api/dynamic-variable/?format=json&name={{vars.FortiNDRCloudLastDetectionPullTime}}",
+                  "body": "",
+                  "method": "GET"
+                },
+                "version": "3.2.2",
+                "connector": "cyops_utilities",
+                "operation": "make_cyops_request",
+                "operationTitle": "FSR: Make FortiSOAR API Call",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "300",
+              "left": "300",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "74a768cc-35be-4eb0-b14b-a7e5e6391ba6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Is data only for mapping",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "Yes, for Mapping",
+                    "step_iri": "/api/3/workflow_steps/b7807c8c-1dae-43f7-b384-7a225beebdfb",
+                    "condition": "{{ vars.request.env_setup == true }}",
+                    "step_name": "Fetch Sample Detection Rules"
+                  },
+                  {
+                    "option": "No, For Ingestion",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/33a4e640-7cf2-44e2-8b27-6e2798fb5b09",
+                    "step_name": "Fetch Detection Rules"
+                  }
+                ],
+                "step_variables": []
+              },
+              "status": null,
+              "top": "570",
+              "left": "300",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "1c28bc00-dd2b-4e83-97a9-70686cd0a9dd"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Return Sample Data",
+              "description": null,
+              "arguments": {
+                "data": "[{{vars.steps.Fetch_Sample_Detection_by_Rules[0]}}]"
+              },
+              "status": null,
+              "top": "975",
+              "left": "475",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "23bbb5e9-df15-46ad-983f-f027d64457a8"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Set Time Configuration",
+              "description": null,
+              "arguments": {
+                "curr_timestamp": "{{arrow.get(arrow.utcnow().int_timestamp).strftime('%Y-%m-%dT%H:%M:%S.%fZ')}}",
+                "last_pull_time": "{% if (vars.steps.Get_Macro_Value.data[\"hydra:member\"] | length) < 1%}{{arrow.utcnow().shift(minutes=-vars.Pull_Sample_Events_in_Past_X_Minutes).format('YYYY-MM-DDTHH:mm:ss.SSS')}}Z{% else %}{{vars.steps.Get_Macro_Value.data['hydra:member'][0]['value']}}{% endif %}"
+              },
+              "status": null,
+              "top": "435",
+              "left": "300",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "5f601a2c-617f-471f-a65a-d3403c220641"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "step_variables": {
+                  "input": {
+                    "params": []
+                  },
+                  "_configuration_schema": "[\n  {\n    \"title\": \"Pull Detections from Last X Minutes\",\n    \"name\": \"Pull_Sample_Events_in_Past_X_Minutes\",\n    \"type\": \"text\",\n    \"tooltip\": \"Fetch detections from last X minutes. e.g 10\",\n    \"required\": true,\n    \"editable\": true,\n    \"visible\": true,\n    \"value\": 10\n  },\n  {\n    \"title\": \"Status\",\n    \"required\": false,\n    \"editable\": true,\n    \"visible\": true,\n    \"type\": \"multiselect\",\n    \"name\": \"status\",\n    \"tooltip\": \"Specify the status of the detection based on which you want to retrieve detections from FortiNDR cloud. Possible values are Active or Resolved. By default, this option is set as Active\",\n    \"options\": [\n      \"Active\",\n      \"Resolved\"\n    ]\n  },\n  {\n    \"title\": \"Severity\",\n    \"required\": false,\n    \"editable\": true,\n    \"visible\": true,\n    \"type\": \"multiselect\",\n    \"name\": \"severity\",\n    \"description\": \"Specify the severity based on which you want to retrieve detection rules from FortiNDR cloud. Possible values are Low, Moderate, or High\",\n    \"options\": [\n      \"Low\",\n      \"Moderate\",\n      \"High\"\n    ],\n    \"tooltip\": \"List of severities to filter by: Low, Moderate, High.\"\n  },\n  {\n    \"title\": \"Confidence\",\n    \"required\": false,\n    \"editable\": true,\n    \"visible\": true,\n    \"type\": \"multiselect\",\n    \"name\": \"confidence\",\n    \"description\": \"Specify the confidence based on which you want to retrieve detection rules from FortiNDR cloud. Possible values are Low, Moderate, or High\",\n    \"options\": [\n      \"Low\",\n      \"Moderate\",\n      \"High\"\n    ],\n    \"tooltip\": \"List of confidences to filter by: Low, Moderate, High.\"\n  },\n  {\n    \"title\": \"Muted\",\n    \"required\": false,\n    \"editable\": true,\n    \"visible\": true,\n    \"type\": \"checkbox\",\n    \"name\": \"muted\",\n    \"description\": \"Filter detections by whether or not the detection is muted. By default, this option is set as false\",\n    \"value\": false,\n    \"tooltip\": \"Filter detections by whether or not the detection is muted. By default, this option is set as false\"\n  },\n  {\n    \"title\": \"Sort By\",\n    \"tooltip\": \"Name of the field on which you want to sort the result (detections). Possible values are First Seen, Last Seen, Status, Device IP, or Indicator Count. By default, this option is set as First Seen.\",\n    \"required\": false,\n    \"editable\": true,\n    \"visible\": true,\n    \"type\": \"select\",\n    \"name\": \"sort_by\",\n    \"options\": [\n      \"First Seen\",\n      \"Last Seen\",\n      \"Status\",\n      \"Device IP\",\n      \"Indicator Count\"\n    ],\n    \"value\": \"First Seen\"\n  },\n  {\n    \"title\": \"Number of Detections to Fetch\",\n    \"required\": false,\n    \"editable\": true,\n    \"visible\": true,\n    \"type\": \"integer\",\n    \"value\": 100,\n    \"name\": \"limit\",\n    \"tooltip\": \"Note: If field is not provided ,then it pull only 100 detections.\"\n  }\n]",
+                  "FortiNDRCloudLastDetectionPullTime": "FortiNDRCloudLastDetectionPullTime_{{vars['audit_info']['cyops_playbook_iri'].split('/')[-1].replace('-','_')}}"
+                }
+              },
+              "status": null,
+              "top": "30",
+              "left": "300",
+              "stepType": "/api/3/workflow_step_types/b348f017-9a94-471f-87f8-ce88b6a7ad62",
+              "group": null,
+              "uuid": "3cd86ade-728b-4ecc-a296-cf23fbb3e912"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Update Last Detection Pull Time",
+              "description": null,
+              "arguments": {
+                "params": {
+                  "macro": "{{vars.FortiNDRCloudLastDetectionPullTime}}",
+                  "value": "{{vars.curr_timestamp}}"
+                },
+                "version": "3.2.2",
+                "connector": "cyops_utilities",
+                "operation": "updatemacro",
+                "operationTitle": "FSR: Create/Update Global Variables",
+                "step_variables": []
+              },
+              "status": null,
+              "top": "1110",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0109f35d-090b-4a2b-bd8a-94cbc3508562",
+              "group": null,
+              "uuid": "62a0407a-a5a9-421e-9928-b028d71d9ada"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Configuration -> Get Macro Value",
+              "targetStep": "/api/3/workflow_steps/74a768cc-35be-4eb0-b14b-a7e5e6391ba6",
+              "sourceStep": "/api/3/workflow_steps/fc2968de-3de4-4011-9780-7ec32c829cc4",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "8b4b17a0-55e4-442b-a255-a13ab8facf4d"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Create Detections -> Update Last Detection Pull Time",
+              "targetStep": "/api/3/workflow_steps/62a0407a-a5a9-421e-9928-b028d71d9ada",
+              "sourceStep": "/api/3/workflow_steps/4d260105-20b8-46d0-b628-4b8ead315e89",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "982dbeb0-91eb-497e-b92e-1292514270c5"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Fetch Detection by Rules -> Create Detections",
+              "targetStep": "/api/3/workflow_steps/4d260105-20b8-46d0-b628-4b8ead315e89",
+              "sourceStep": "/api/3/workflow_steps/ce6d064e-7883-4d8a-8787-6c67de925a82",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "902f0997-d64e-489a-8a78-332820d811a2"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Fetch Detection Rules -> Fetch Detection by Rules",
+              "targetStep": "/api/3/workflow_steps/ce6d064e-7883-4d8a-8787-6c67de925a82",
+              "sourceStep": "/api/3/workflow_steps/33a4e640-7cf2-44e2-8b27-6e2798fb5b09",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "23bfde21-3836-4965-9a07-27895f0079dc"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Fetch Sample Detection by Rules -> Return Sample Data",
+              "targetStep": "/api/3/workflow_steps/23bbb5e9-df15-46ad-983f-f027d64457a8",
+              "sourceStep": "/api/3/workflow_steps/d42caf10-ad67-4c68-bde1-efa650e8dbe6",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "3b5f83ce-5781-4b44-926a-9ec38228c4c6"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Fetch Sample Detection Rules -> Fetch Sample Detection by Rules",
+              "targetStep": "/api/3/workflow_steps/d42caf10-ad67-4c68-bde1-efa650e8dbe6",
+              "sourceStep": "/api/3/workflow_steps/b7807c8c-1dae-43f7-b384-7a225beebdfb",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "bc9ce8ef-a64e-4825-9934-43a737eec49e"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get Macro Value -> Set Time Configuration",
+              "targetStep": "/api/3/workflow_steps/5f601a2c-617f-471f-a65a-d3403c220641",
+              "sourceStep": "/api/3/workflow_steps/74a768cc-35be-4eb0-b14b-a7e5e6391ba6",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7935535a-407c-4086-bb3d-e3426e6e90f3"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Is data only for mapping -> Fetch Detection Rules",
+              "targetStep": "/api/3/workflow_steps/33a4e640-7cf2-44e2-8b27-6e2798fb5b09",
+              "sourceStep": "/api/3/workflow_steps/1c28bc00-dd2b-4e83-97a9-70686cd0a9dd",
+              "label": "No, For Ingestion",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6987df2d-5554-4db4-b6ab-f10219d091bb"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Is data only for mapping -> Fetch Sample Detection Rules",
+              "targetStep": "/api/3/workflow_steps/b7807c8c-1dae-43f7-b384-7a225beebdfb",
+              "sourceStep": "/api/3/workflow_steps/1c28bc00-dd2b-4e83-97a9-70686cd0a9dd",
+              "label": "Yes, for Mapping",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a4fc9013-4576-4871-acc0-1434503e6b6d"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set Time Configuration -> Is data only for mapping",
+              "targetStep": "/api/3/workflow_steps/1c28bc00-dd2b-4e83-97a9-70686cd0a9dd",
+              "sourceStep": "/api/3/workflow_steps/5f601a2c-617f-471f-a65a-d3403c220641",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a582b0ff-e2bc-4eb5-855e-6c28822ad8dc"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Configuration",
+              "targetStep": "/api/3/workflow_steps/fc2968de-3de4-4011-9780-7ec32c829cc4",
+              "sourceStep": "/api/3/workflow_steps/3cd86ade-728b-4ecc-a296-cf23fbb3e912",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "24710eb2-8255-429a-9734-be23c965d75c"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "73c48b2a-039f-40f0-b5d2-bbe587d6cc14",
+          "id": 4234,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "dataingestion",
+            "fetch",
+            "fortinet-fortindr-cloud",
+            "ingest"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Detection Rule Events List",
+          "aliasName": null,
+          "tag": null,
+          "description": "Retrieves a list of all events for a specific detection rule from FortiNDR cloud based on the rule UUID and other input parameters you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1679928389,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/8f58a383-bc12-4cab-b564-6e3e2da9a57b",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Detection Rule Events List",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "",
+                "params": {
+                  "limit": 100,
+                  "offset": 0
+                },
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "get_detection_rule_events",
+                "operationTitle": "Get Detection Rule Events List",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "d332cb63-d1b7-4a8c-9579-d7ea77537089"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "236e19b8-d057-4701-930d-9bcd078d1671",
+                "title": "Fortinet FortiNDR Cloud: Get Detection Rule Events List",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "8f58a383-bc12-4cab-b564-6e3e2da9a57b"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start-> Get Detection Rule Events List",
+              "targetStep": "/api/3/workflow_steps/d332cb63-d1b7-4a8c-9579-d7ea77537089",
+              "sourceStep": "/api/3/workflow_steps/8f58a383-bc12-4cab-b564-6e3e2da9a57b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "9f167513-142b-4285-abc9-29d2dc2d41db"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "7b80e92f-a05d-4f24-965f-254cc58984eb",
+          "id": 4235,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Terminate PCAP Task",
+          "aliasName": null,
+          "tag": null,
+          "description": "Stops a specific, currently running PCAP task from FortiNDR cloud based on the task UUID that you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1679928377,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/454c6feb-b577-4f36-80dc-264ea808d009",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "4f2fc616-6bcc-458f-9eac-12e50ab910cf",
+                "title": "Fortinet FortiNDR Cloud: Terminate PCAP Task",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "454c6feb-b577-4f36-80dc-264ea808d009"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Terminate PCAP Task",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "",
+                "params": [],
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "terminate_pcap_task",
+                "operationTitle": "Terminate PCAP Task",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "2608ebcd-639b-43d9-a3d1-a989a37e1cd1"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start-> Terminate PCAP Task",
+              "targetStep": "/api/3/workflow_steps/2608ebcd-639b-43d9-a3d1-a989a37e1cd1",
+              "sourceStep": "/api/3/workflow_steps/454c6feb-b577-4f36-80dc-264ea808d009",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "24b5ae6e-7a31-4526-aca0-7f1dd9dd89fe"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "84943d97-9f39-4adb-8bd5-d0c0b8ab0b9a",
+          "id": 4236,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Detection Events",
+          "aliasName": null,
+          "tag": null,
+          "description": "Retrieves a list of all events from FortiNDR cloud based on the detection UUID and other input parameters you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1680101573,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/afa467ed-6378-45b0-af41-09ded46b329b",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Detection Events",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "",
+                "params": {
+                  "limit": 100,
+                  "offset": 0,
+                  "detection_uuid": "779b3c11-a3ac-4301-8eb9-ba6f566cde3b"
+                },
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "get_detection_events",
+                "operationTitle": "Get Detection Events",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "7da059fe-8317-4fd4-a1f0-3c1a3f30fcee"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "5d51dc62-cd01-4368-b001-5cbea31d380a",
+                "title": "Fortinet FortiNDR Cloud: Get Detection Events",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  },
+                  "indicators": "[]"
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "afa467ed-6378-45b0-af41-09ded46b329b"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Get Detection Events",
+              "targetStep": "/api/3/workflow_steps/7da059fe-8317-4fd4-a1f0-3c1a3f30fcee",
+              "sourceStep": "/api/3/workflow_steps/afa467ed-6378-45b0-af41-09ded46b329b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f677d145-0815-4de1-b882-85b8bac29204"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "8bd13990-2c5f-4241-9af7-58ad452e2871",
+          "id": 4237,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "> Fortinet FortiNDR Cloud > Fetch Detection Rules",
+          "aliasName": null,
+          "tag": null,
+          "description": "Fetch all detection rules from FortiNDR Cloud",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [
+            "severity",
+            "confidence",
+            "limit"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1679995271,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/8ee2e452-ec7a-47de-b680-a7d78beb35cf",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Detection Rules List",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "",
+                "params": {
+                  "limit": "{{vars.input.params.limit}}",
+                  "offset": "",
+                  "search": "",
+                  "enabled": true,
+                  "sort_by": "Updated",
+                  "category": "",
+                  "severity": "{{vars.input.params.severity}}",
+                  "confidence": "{{vars.input.params.confidence}}",
+                  "sort_order": "Descending",
+                  "has_detections": true,
+                  "indicator_value": "",
+                  "rule_account_uuid": "",
+                  "rule_account_muted": true,
+                  "detection_device_ip": ""
+                },
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "get_detection_rules",
+                "operationTitle": "Get Detection Rules List",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "891b12e6-3be2-4015-8ad8-5ad66e126df4"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "c501eefb-a045-45e4-9e94-33707c13c72a",
+                "title": "Fortinet FortiNDR Cloud: Fetch Detection Rules",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "8ee2e452-ec7a-47de-b680-a7d78beb35cf"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Get Detection Rules List",
+              "targetStep": "/api/3/workflow_steps/891b12e6-3be2-4015-8ad8-5ad66e126df4",
+              "sourceStep": "/api/3/workflow_steps/8ee2e452-ec7a-47de-b680-a7d78beb35cf",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "ceca9a1f-f960-4dc5-be8f-57655d2ce68e"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "90ab5839-c690-40ac-a61d-24ba220f4b18",
+          "id": 4238,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "dataingestion",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Devices with Detection",
+          "aliasName": null,
+          "tag": null,
+          "description": "Retrieves a list of all devices from FortiNDR cloud based on the input parameters you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1679928303,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/0def363a-84c3-4f6c-8590-a614cb26d7a5",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Devices with Detection",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "",
+                "params": {
+                  "limit": 100,
+                  "muted": false,
+                  "offset": 0,
+                  "search": "",
+                  "status": "",
+                  "sort_by": "Last Seen",
+                  "muted_rule": false,
+                  "sort_order": "Descending",
+                  "account_uuid": "dc9ab97f-9cdf-46af-8ca2-e71e8e8243c8",
+                  "muted_device": false
+                },
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "get_devices_with_detection",
+                "operationTitle": "Get Devices with Detection",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "ce8361e9-7bc5-420a-9a57-d76ea69573b7"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "9c9e4dea-ef37-497f-85c2-28a5dbd7326d",
+                "title": "Fortinet FortiNDR Cloud: Get Devices with Detection",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "0def363a-84c3-4f6c-8590-a614cb26d7a5"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Get Devices with Detection",
+              "targetStep": "/api/3/workflow_steps/ce8361e9-7bc5-420a-9a57-d76ea69573b7",
+              "sourceStep": "/api/3/workflow_steps/0def363a-84c3-4f6c-8590-a614cb26d7a5",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f5943780-bf52-4395-bf0d-0caa0f54fc37"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "9851d293-1086-4df5-bb7e-e6c4dea2ea7b",
+          "id": 4239,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get PCAP Tasks",
+          "aliasName": null,
+          "tag": null,
+          "description": "Retrieves a list of all the PCAP tasks or a specific PCAP task from FortiNDR cloud based on the input parameters you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1679928235,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/44a22d6d-4d31-4e64-913b-c950b0441d18",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get PCAP Tasks",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "",
+                "params": {
+                  "page_num": 1,
+                  "page_size": 100,
+                  "has_files_only": true
+                },
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "get_pcap_tasks",
+                "operationTitle": "Get PCAP Tasks",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "75894c23-e61f-47f2-aff2-87b009e2d950"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "f895035a-2dae-4000-a025-d5ca6ae2faed",
+                "title": "Fortinet FortiNDR Cloud: Get PCAP Tasks",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "44a22d6d-4d31-4e64-913b-c950b0441d18"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start-> Get PCAP Tasks",
+              "targetStep": "/api/3/workflow_steps/75894c23-e61f-47f2-aff2-87b009e2d950",
+              "sourceStep": "/api/3/workflow_steps/44a22d6d-4d31-4e64-913b-c950b0441d18",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1e5e7a14-c8d7-4432-a127-894d8b873c13"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "acc53d20-45fc-4684-b099-c0df6fc17490",
+          "id": 4240,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Detection Rule Details",
+          "aliasName": null,
+          "tag": null,
+          "description": "Retrieves a specific detection rule information from FortiNDR cloud based on the rule uuid you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1680074698,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/3d5ac9a1-5d84-4225-aec4-79d3fda62589",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Detection Rule Details",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "803bae1d-c833-43f6-ac8c-65bde18edc3a",
+                "params": {
+                  "rule_uuid": "caab7261-ee92-4b78-aa29-4e47e89d72",
+                  "rule_account_uuid": ""
+                },
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "get_detection_rule_details",
+                "operationTitle": "Get Detection Rule Details",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "0eb4a47d-0d95-4a73-907f-33a668b0b5e1"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "482997fe-1c3e-4279-93c1-a20e0f6a6c7f",
+                "title": "Fortinet FortiNDR Cloud: Get Detection Rule Details",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "3d5ac9a1-5d84-4225-aec4-79d3fda62589"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Get Detection Rule Details",
+              "targetStep": "/api/3/workflow_steps/0eb4a47d-0d95-4a73-907f-33a668b0b5e1",
+              "sourceStep": "/api/3/workflow_steps/3d5ac9a1-5d84-4225-aec4-79d3fda62589",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a5c47c19-0d8a-4df7-a3ce-89fc9a2551c6"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "b6de07f9-c01c-4ae2-91ab-b5ce9c21aa5f",
+          "id": 4241,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Delete PCAP Task",
+          "aliasName": null,
+          "tag": null,
+          "description": "Permanently removes a specific PCAP task and all its associated files from FortiNDR Cloud based on the task UUID that you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1680173058,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/851d7c60-3c0c-45ae-909d-bb669c23d706",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Delete PCAP Task",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "803bae1d-c833-43f6-ac8c-65bde18edc3a",
+                "params": {
+                  "task_uuid": "00c6b7fc-a07e-11ed-8957-02bd6afdaa6d"
+                },
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "delete_pcap_task",
+                "operationTitle": "Delete PCAP Task",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "ac9427d8-ef7e-4120-b490-21829fa76672"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "676942d4-40bd-4972-a691-2855a83121f3",
+                "title": "Fortinet FortiNDR Cloud: Delete PCAP Task",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "851d7c60-3c0c-45ae-909d-bb669c23d706"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Delete PCAP Task",
+              "targetStep": "/api/3/workflow_steps/ac9427d8-ef7e-4120-b490-21829fa76672",
+              "sourceStep": "/api/3/workflow_steps/851d7c60-3c0c-45ae-909d-bb669c23d706",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "2ca2b6b2-6ad6-4057-bbc6-2498491b776a"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "b7613149-d39b-4cc6-ad0a-0744f27308e5",
+          "id": 4242,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Passive DNS Details",
+          "aliasName": null,
+          "tag": null,
+          "description": "Retrieves a passive DNS information about an IP address or domain from FortiNDR cloud based on the IP/Domain and other input parameters you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1679928215,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/7396085c-d673-4f03-9433-7f94ec4ff80d",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Passive DNS Details",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "",
+                "params": {
+                  "limit": 1000
+                },
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "get_entity_pdns",
+                "operationTitle": "Get Passive DNS Details",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "da5b0c54-d322-4376-8eab-6c0f5d2def92"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "f110053f-1f6a-4061-93d4-e6957a2503d0",
+                "title": "Fortinet FortiNDR Cloud: Get Passive DNS Details",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "7396085c-d673-4f03-9433-7f94ec4ff80d"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start-> Get Passive DNS Details",
+              "targetStep": "/api/3/workflow_steps/da5b0c54-d322-4376-8eab-6c0f5d2def92",
+              "sourceStep": "/api/3/workflow_steps/7396085c-d673-4f03-9433-7f94ec4ff80d",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e553c1ef-24ff-4e33-922e-0687acd8bce3"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "cafae410-eefc-4e03-a0ea-f099785d5626",
+          "id": 4243,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Telemetry Events",
+          "aliasName": null,
+          "tag": null,
+          "description": "Retrieves details for events telemetry from FortiNDR cloud based on the input parameters you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1679928191,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/3156ba2b-c10f-44f9-a0ec-bbabe7929587",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Telemetry Events",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "",
+                "params": {
+                  "end_date": "",
+                  "group_by": "",
+                  "interval": "Hour",
+                  "sensor_id": "",
+                  "event_type": "",
+                  "start_date": "",
+                  "account_code": ""
+                },
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "get_telemetry_events",
+                "operationTitle": "Get Telemetry Events",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "b7c9dded-c30c-42b3-8998-4a3a4615232a"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "d9bba0e8-5a07-4480-a9ad-62f16c6829cf",
+                "title": "Fortinet FortiNDR Cloud: Get Telemetry Events",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "3156ba2b-c10f-44f9-a0ec-bbabe7929587"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Get Telemetry Events",
+              "targetStep": "/api/3/workflow_steps/b7c9dded-c30c-42b3-8998-4a3a4615232a",
+              "sourceStep": "/api/3/workflow_steps/3156ba2b-c10f-44f9-a0ec-bbabe7929587",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e5fbfc3c-60f8-4c5c-b7bb-bbbc8c52b9a6"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "d48c5aea-cc66-4434-b42d-b6c8c99c60ee",
+          "id": 4244,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Download PCAP Task File",
+          "aliasName": null,
+          "tag": null,
+          "description": "Download a specific PCAP task file generated by the specified task from FortiNDR cloud based on the task UUID, and other input parameters you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1679928203,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/72f22e93-ea74-4907-a873-7fbacd1cf5a8",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Download PCAP Task File",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "",
+                "params": {
+                  "file_name": "",
+                  "task_uuid": "373c9861-16cd-44cb-b768-e53ce3a9fc"
+                },
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "download_pcap_task_file",
+                "operationTitle": "Download PCAP Task File",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "addc19c3-b7ae-4851-b99a-4fcc55fca194"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "76ca8a85-4961-4345-bdb0-173ce09c744d",
+                "title": "Fortinet FortiNDR Cloud: Download PCAP Task File",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "72f22e93-ea74-4907-a873-7fbacd1cf5a8"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start-> Download PCAP Task File",
+              "targetStep": "/api/3/workflow_steps/addc19c3-b7ae-4851-b99a-4fcc55fca194",
+              "sourceStep": "/api/3/workflow_steps/72f22e93-ea74-4907-a873-7fbacd1cf5a8",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "f0c3805f-b914-438f-a21f-078535897aa7"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "e8d382d3-5715-484b-854b-b9b36792e502",
+          "id": 4245,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Entity Summary",
+          "aliasName": null,
+          "tag": null,
+          "description": "Retrieves a summary information about an IP address or domain from FortiNDR cloud based on the IP/Domain that you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1679928197,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/bd12cc46-e548-4926-9a18-d8b0490489ca",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Entity Summary",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "",
+                "params": [],
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "get_entity_summary",
+                "operationTitle": "Get Entity Summary",
+                "step_variables": {
+                  "output_data": "{{vars.result}}"
+                }
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "654976b7-4284-48fb-bfb8-56d92dfa46f4"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "20ef3687-1f98-40c1-aeed-7e9b83c78d07",
+                "title": "Fortinet FortiNDR Cloud: Get Entity Summary",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "records": "{{vars.input.records[0]}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "bd12cc46-e548-4926-9a18-d8b0490489ca"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start-> Get Entity Summary",
+              "targetStep": "/api/3/workflow_steps/654976b7-4284-48fb-bfb8-56d92dfa46f4",
+              "sourceStep": "/api/3/workflow_steps/bd12cc46-e548-4926-9a18-d8b0490489ca",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "1ee6bcbb-419a-45a9-9b91-6deb5742d580"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "f179a67b-7966-40e2-a9f4-4e1c391637e0",
+          "id": 4246,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Get Telemetry Packetstats",
+          "aliasName": null,
+          "tag": null,
+          "description": "Retrieves details for packetstats telemetry from FortiNDR cloud based on the input parameters you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1679928132,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/bfb1c50c-ad93-4d48-aec1-a1528b081159",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Telemetry Packetstats",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "",
+                "params": {
+                  "end_date": "",
+                  "group_by": "",
+                  "interval": "Hour",
+                  "sensor_id": "",
+                  "start_date": ""
+                },
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "get_telemetry_packetstats",
+                "operationTitle": "Get Telemetry Packetstats",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "9ddfdc08-d6c9-4b0d-bc93-049ba557dd44"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "75b51df0-61a1-4967-9264-4b306a3d0db1",
+                "title": "Fortinet FortiNDR Cloud: Get Telemetry Packetstats",
+                "resources": [
+                  "alerts"
+                ],
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "bfb1c50c-ad93-4d48-aec1-a1528b081159"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Get Telemetry Packetstats",
+              "targetStep": "/api/3/workflow_steps/9ddfdc08-d6c9-4b0d-bc93-049ba557dd44",
+              "sourceStep": "/api/3/workflow_steps/bfb1c50c-ad93-4d48-aec1-a1528b081159",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "73a9070f-ae73-4410-8705-87fb109d6763"
+            }
+          ],
+          "groups": [],
+          "priority": null,
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "f3b68dcf-cbc8-493d-b94f-89db1a6b521c",
+          "id": 4247,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Retrieve Annotations",
+          "aliasName": null,
+          "tag": null,
+          "description": "Retrieve a list of annotations based on the filter parameters that you have specified.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1773734915,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/596eb10b-99dd-472a-8e8c-6a8722742b56",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Retrieve Annotations",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "a4af68ed-985f-49cb-a092-62cfaaf0752a",
+                "params": {
+                  "limit": 100,
+                  "value": "",
+                  "entity": "",
+                  "offset": 0,
+                  "entity_type": "",
+                  "account_uuid": ""
+                },
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "retrieve_annotations",
+                "operationTitle": "Retrieve Annotations",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "784ccc7f-bde1-49ae-be06-c75338f6efc1"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "3e5b86ae-2f9c-4d00-b47e-53d4470bff67",
+                "title": "Fortinet FortiNDR Cloud: Retrieve Annotations",
+                "resources": [
+                  "alerts"
+                ],
+                "__triggerLimit": true,
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "triggerOnReplicate": false,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "596eb10b-99dd-472a-8e8c-6a8722742b56"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Retrieve Annotations",
+              "targetStep": "/api/3/workflow_steps/784ccc7f-bde1-49ae-be06-c75338f6efc1",
+              "sourceStep": "/api/3/workflow_steps/596eb10b-99dd-472a-8e8c-6a8722742b56",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "94af3b30-1458-4226-9eca-5f869f181810"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "f4c5d6a6-d5a4-4c3e-8fb2-5f20c4be7f58",
+          "id": 4248,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        },
+        {
+          "@type": "Workflow",
+          "triggerLimit": null,
+          "name": "Execute an API Request",
+          "aliasName": null,
+          "tag": null,
+          "description": "Sends an API request to an API endpoint based on specified HTTP method, endpoint, and other input parameters that you have specified, enabling flexible API interactions tailored to user needs.",
+          "isActive": false,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": false,
+          "parameters": [],
+          "synchronous": false,
+          "lastModifyDate": 1775038796,
+          "collection": "/api/3/workflow_collections/fa5be0c8-06fe-45fc-a519-75c383bcbaed",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/d9bd4f8b-29ef-4a6f-9d64-4355872015aa",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Execute an API Request",
+              "description": null,
+              "arguments": {
+                "name": "Fortinet FortiNDR Cloud",
+                "config": "cd762a56-b2ae-418f-ae9a-12024d9bbcc9",
+                "params": {
+                  "method": "GET",
+                  "payload": "",
+                  "endpoint": "https://sensor.icebrg.io/v1/sensors",
+                  "query_params": ""
+                },
+                "version": "1.2.0",
+                "connector": "fortinet-fortindr-cloud",
+                "operation": "execute_an_api_call",
+                "operationTitle": "Execute an API Request",
+                "pickFromTenant": false,
+                "step_variables": []
+              },
+              "status": null,
+              "top": "165",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "9e58702d-de40-4093-a155-c49b356df0a4"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "route": "b0ef600c-e546-4af5-b96c-61b0371a5b1e",
+                "title": "Fortinet FortiNDR Cloud: Execute an API Request",
+                "resources": [
+                  "alerts"
+                ],
+                "__triggerLimit": true,
+                "inputVariables": [],
+                "step_variables": {
+                  "input": {
+                    "params": [],
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "executeButtonText": "Execute",
+                "noRecordExecution": true,
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "triggerOnReplicate": false,
+                "singleRecordExecution": false
+              },
+              "status": null,
+              "top": "30",
+              "left": "125",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "d9bd4f8b-29ef-4a6f-9d64-4355872015aa"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Execute an API Request",
+              "targetStep": "/api/3/workflow_steps/9e58702d-de40-4093-a155-c49b356df0a4",
+              "sourceStep": "/api/3/workflow_steps/d9bd4f8b-29ef-4a6f-9d64-4355872015aa",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "d0ae182e-96a6-4bcc-882f-85c23eb26855"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/2b563c61-ae2c-41c0-a85a-c9709585e3f2",
+          "playbookOrigin": "/api/3/picklists/15c1e8c9-22bf-4e66-8fbb-0a502d4a4a3f",
+          "isEditable": true,
+          "uuid": "fa28abbb-1295-43d6-ae84-1799f646340e",
+          "id": 4249,
+          "owners": [],
+          "isPrivate": false,
+          "deletedAt": null,
+          "importedBy": [],
+          "recordTags": [
+            "Fortinet",
+            "fortinet-fortindr-cloud"
+          ]
+        }
+      ]
+    }
+  ],
+  "exported_tags": [
+    "Fortinet",
+    "fortinet-fortindr-cloud",
+    "dataingestion",
+    "create",
+    "fetch",
+    "ingest"
+  ]
+}
