@@ -59,6 +59,35 @@ class FortiNDR(object):
             raise ConnectorError(str(err))
 
 
+
+def _lowered(value):
+    """Lower-case a select/multiselect value however the playbook passed it.
+
+    Accepts a string (also comma-separated), a list, or a nested list (what an
+    ingestion multiselect setting produces). Returns a flat list of non-empty
+    lower-case strings.
+    """
+    out = []
+    stack = [value]
+    while stack:
+        item = stack.pop(0)
+        if item is None:
+            continue
+        if isinstance(item, (list, tuple, set)):
+            stack[0:0] = list(item)
+        else:
+            out.extend(part.strip().lower() for part in str(item).split(',') if part.strip())
+    return out
+
+
+def _lowered_one(value):
+    """A single-value filter: one item -> that string; several -> the list; none -> ''."""
+    values = _lowered(value)
+    if not values:
+        return ''
+    return values[0] if len(values) == 1 else values
+
+
 def build_payload(payload):
     payload = {k: v for k, v in payload.items() if v is not None and v != ''}
     return payload
@@ -177,7 +206,7 @@ def get_sensors(config, params):
     endpoint = cloud_region + 'sensors'
     include = params.get('include')
     params.update({'account_uuid': config.get('account_uuid') if config.get('account_uuid') else ''})
-    params.update({'include': [include[i].lower() for i in range(len(include))] if include else ''})
+    params.update({'include': _lowered(include) or ''})
     params = build_payload(params)
     response = ndr.make_rest_call(endpoint, params=params)
     return response
@@ -190,7 +219,7 @@ def get_devices_with_detection(config, params):
     status = params.get('status')
     params.update(
         {'account_uuid': params.get('account_uuid') or config.get('account_uuid') or ''})
-    params.update({'status': [status[i].lower() for i in range(len(status))] if status else ''})
+    params.update({'status': _lowered(status) or ''})
     params.update({'sort_by': SORT_BY.get(params.get('sort_by')) if params.get('sort_by') else ''})
     params.update({'sort_order': SORT_ORDER.get(params.get('sort_order')) if params.get('sort_order') else ''})
     params = build_payload(params)
@@ -203,7 +232,7 @@ def get_telemetry_events(config, params):
     cloud_region = sensor_cloud_region(config)
     endpoint = cloud_region + 'telemetry/events'
     params.update({'account_uuid': config.get('account_uuid') if config.get('account_uuid') else ''})
-    params.update({'interval': params.get('interval').lower() if params.get('interval') else ''})
+    params.update({'interval': _lowered_one(params.get('interval'))})
     params.update({'event_type': EVENT_TYPE.get(params.get('event_type')) if params.get('event_type') else ''})
     params.update({'group_by': GROUP_BY.get(params.get('group_by')) if params.get('group_by') else ''})
     params = build_payload(params)
@@ -226,7 +255,7 @@ def get_telemetry_packetstats(config, params):
     ndr = FortiNDR(config)
     cloud_region = sensor_cloud_region(config)
     endpoint = cloud_region + 'telemetry/packetstats'
-    params.update({'interval': params.get('interval').lower() if params.get('interval') else ''})
+    params.update({'interval': _lowered_one(params.get('interval'))})
     params.update({'group_by': GROUP_BY.get(params.get('group_by')) if params.get('group_by') else ''})
     params = build_payload(params)
     response = ndr.make_rest_call(endpoint, params=params)
@@ -281,8 +310,7 @@ def get_detection_rule_indicators(config, params):
     cloud_region = detection_cloud_region(config)
     endpoint = cloud_region + 'indicators/rule_counts'
     detection_status = params.get('detection_status')
-    params.update({'detection_status': [detection_status[i].lower() for i in
-                                        range(len(detection_status))] if detection_status else ['active']})
+    params.update({'detection_status': _lowered(detection_status) or ['active']})
     params.update({'sort_order': SORT_ORDER.get(params.get('sort_order')) if params.get('sort_order') else ''})
     params = build_payload(params)
     response = ndr.make_rest_call(endpoint, params=params)
@@ -295,8 +323,8 @@ def get_detections(config, params):
     endpoint = cloud_region + 'detections'
     status, include = params.get('status'), params.get('include')
     params.update({'account_uuid': config.get('account_uuid') if config.get('account_uuid') else ''})
-    params.update({'status': [status[i].lower() for i in range(len(status))] if status else ['active']})
-    params.update({'include': [include[i].lower() for i in range(len(include))] if include else ''})
+    params.update({'status': _lowered(status) or ['active']})
+    params.update({'include': _lowered(include) or ''})
     params.update({'sort_by': SORT_BY.get(params.get('sort_by')) if params.get('sort_by') else ''})
     params.update({'sort_order': SORT_ORDER.get(params.get('sort_order')) if params.get('sort_order') else ''})
     params = build_payload(params)
@@ -326,8 +354,8 @@ def get_detection_rules(config, params):
     params.update({'account_uuid': config.get('account_uuid') if config.get('account_uuid') else ''})
     params.update({'sort_by': SORT_BY.get(params.get('sort_by')) if params.get('sort_by') else ''})
     params.update({'sort_order': SORT_ORDER.get(params.get('sort_order')) if params.get('sort_order') else ''})
-    params.update({'severity': severity.lower() if severity else ''})
-    params.update({'confidence': confidence.lower() if confidence else ''})
+    params.update({'severity': _lowered_one(severity)})
+    params.update({'confidence': _lowered_one(confidence)})
     params.update({'category': category if category else ''})
     params = build_payload(params)
     response = ndr.make_rest_call(endpoint, params=params)

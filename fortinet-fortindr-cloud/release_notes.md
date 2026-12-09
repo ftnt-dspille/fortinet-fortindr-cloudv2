@@ -1,3 +1,7 @@
+#### What's Fixed
+
+- Get Detection Rules List, Get Detections List, Get Detection Rule Indicators and the event/sensor operations no longer fail with `'list' object has no attribute 'lower'` when Severity, Confidence, Status, Include or Interval arrive as a list (the Data Ingestion settings pass multiselect lists). Strings, lists and nested lists are all accepted.
+
 #### The following enhancements have been made to the Fortinet FortiNDR Cloud connector in version 1.2.0:
 
 - Added the following new actions:
