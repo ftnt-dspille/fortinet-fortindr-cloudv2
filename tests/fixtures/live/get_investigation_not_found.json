@@ -1,0 +1,17 @@
+{
+  "error": null,
+  "operation": "get_investigation",
+  "params": {
+    "investigation_uuid": "00000000-0000-4000-8000-000000000157"
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": null,
+    "url": "https://investigation.icebrg.io/v1/investigations/00000000-0000-4000-8000-000000000157"
+  },
+  "response": {
+    "message": "Not Found"
+  },
+  "status": 404
+}

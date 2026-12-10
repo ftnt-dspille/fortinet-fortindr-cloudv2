@@ -1,0 +1,321 @@
+{
+  "error": null,
+  "operation": "list_playbooks",
+  "params": {
+    "limit": 5
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": {
+      "limit": 5
+    },
+    "url": "https://investigation.icebrg.io/v1/playbooks"
+  },
+  "response": {
+    "limit": 5,
+    "offset": 0,
+    "playbooks": [
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000041",
+        "attack_ids": null,
+        "categories": [],
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000088",
+        "description": "Analyze overall network traffic to help improve monitoring, anomaly detection, and overall network visibility.",
+        "from_interval": {
+          "relative_to_event": false,
+          "type": "hour",
+          "value": -25
+        },
+        "name": "Network Traffic Usage",
+        "queries": [
+          {
+            "description": "Source IPs that have sent the most bytes in each day",
+            "limit": null,
+            "name": "Source IPs that have sent the most bytes in each day",
+            "query": "event_type = 'flow' group by day(timestamp), src.ip, sum(src.ip_bytes)",
+            "query_language": "iql",
+            "sort_by": null,
+            "sort_order": null
+          },
+          {
+            "description": "Destination IPs that have received the most bytes each day",
+            "limit": null,
+            "name": "Destination IPs that have received the most bytes each day",
+            "query": "event_type = 'flow' group by day(timestamp), dst.ip, sum(dst.ip_bytes)",
+            "query_language": "iql",
+            "sort_by": null,
+            "sort_order": null
+          },
+          {
+            "description": "IPs that have communicated the greatest amount of traffic",
+            "limit": null,
+            "name": "Top Talkers: combinations of source and destination IP addresses that exchange the highest volume of traffic.",
+            "query": "event_type = 'flow' group by src.ip, dst.ip, sum(total_ip_bytes)",
+            "query_language": "iql",
+            "sort_by": null,
+            "sort_order": null
+          },
+          {
+            "description": "Destination ports that have received the greatest amount of traffic by day",
+            "limit": null,
+            "name": "Destination ports that have received the greatest amount of traffic by day",
+            "query": "event_type = 'flow' group by day(timestamp), dst.port, sum(dst.ip_bytes)",
+            "query_language": "iql",
+            "sort_by": null,
+            "sort_order": null
+          },
+          {
+            "description": "Top destination ports with no identified protocol by day and by bytes",
+            "limit": null,
+            "name": "Top destination ports with no identified protocol by day and by bytes",
+            "query": "flow:service = null group by day(timestamp), dst.port, sum(dst.ip_bytes)",
+            "query_language": "iql",
+            "sort_by": null,
+            "sort_order": null
+          }
+        ],
+        "shared": true,
+        "tags": [
+          "flow",
+          "sensor"
+        ],
+        "to_interval": {
+          "relative_to_event": false,
+          "type": "hour",
+          "value": 1
+        },
+        "updated": "Z",
+        "updated_user_uuid": "00000000-0000-4000-8000-000000000088",
+        "uuid": "00000000-0000-4000-8000-000000000087",
+        "variables": []
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000041",
+        "attack_ids": null,
+        "categories": [],
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000088",
+        "description": "Analyze overall network traffic on an individual sensor to help improve monitoring, anomaly detection, and overall network visibility.",
+        "from_interval": {
+          "relative_to_event": false,
+          "type": "hour",
+          "value": -25
+        },
+        "name": "Network Traffic Usage of a Sensor",
+        "queries": [
+          {
+            "description": "Source IPs that have sent the most bytes in each day",
+            "limit": null,
+            "name": "Source IPs that have sent the most bytes in each day",
+            "query": "flow:sensor_id = #{sensor_id} group by day(timestamp), src.ip, sum(src.ip_bytes)",
+            "query_language": "iql",
+            "sort_by": null,
+            "sort_order": null
+          },
+          {
+            "description": "Destination IPs that have received the most bytes each day",
+            "limit": null,
+            "name": "Destination IPs that have received the most bytes each day",
+            "query": "flow:sensor_id = #{sensor_id} group by day(timestamp), dst.ip, sum(dst.ip_bytes)",
+            "query_language": "iql",
+            "sort_by": null,
+            "sort_order": null
+          },
+          {
+            "description": "IPs that have communicated the greatest amount of traffic",
+            "limit": null,
+            "name": "Top Talkers: combinations of source and destination IP addresses that exchange the highest volume of traffic",
+            "query": "flow:sensor_id = #{sensor_id} group by src.ip, dst.ip, sum(total_ip_bytes)",
+            "query_language": "iql",
+            "sort_by": null,
+            "sort_order": null
+          },
+          {
+            "description": "Destination ports that have received the greatest amount of traffic by day",
+            "limit": null,
+            "name": "Destination ports that have received the greatest amount of traffic by day",
+            "query": "flow:sensor_id = #{sensor_id} group by day(timestamp), dst.port, sum(dst.ip_bytes)",
+            "query_language": "iql",
+            "sort_by": null,
+            "sort_order": null
+          },
+          {
+            "description": "Top destination ports with no identified protocol by day and by bytes",
+            "limit": null,
+            "name": "Top destination ports with no identified protocol by day and by bytes",
+            "query": "flow:service = null and sensor_id = #{sensor_id} group by day(timestamp), dst.port, sum(dst.ip_bytes)",
+            "query_language": "iql",
+            "sort_by": null,
+            "sort_order": null
+          }
+        ],
+        "shared": true,
+        "tags": [
+          "flow",
+          "sensor"
+        ],
+        "to_interval": {
+          "relative_to_event": false,
+          "type": "hour",
+          "value": 1
+        },
+        "updated": "Z",
+        "updated_user_uuid": "00000000-0000-4000-8000-000000000088",
+        "uuid": "00000000-0000-4000-8000-000000000089",
+        "variables": [
+          {
+            "array_join": null,
+            "is_array": false,
+            "is_quoted": true,
+            "name": "sensor_id",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000041",
+        "attack_ids": null,
+        "categories": [],
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000088",
+        "description": "This Suricata rule identifies a successful SMB version 1 protocol negotiation response, indicating the server accepted an SMBv1 connection, which lacks encryption and uses weak authentication.",
+        "from_interval": {
+          "relative_to_event": true,
+          "type": "hour",
+          "value": -24
+        },
+        "name": "Hunting: SMB Usage",
+        "queries": [
+          {
+            "description": "This Suricata rule identifies a successful SMB version 1 protocol negotiation response, indicating the server accepted an SMBv1 connection, which lacks encryption and uses weak authentication.",
+            "limit": 10000,
+            "name": "SMB Version 1 Usage",
+            "query": "suricata:sig_id = 2900650 \nGROUP BY src.ip",
+            "query_language": "iql",
+            "sort_by": null,
+            "sort_order": null
+          },
+          {
+            "description": "This search is intended to detect files being read from SMB file shares on external servers. This could be evidence of a malicious actor including in a document a reference by UNC path (Universal Naming Convention). This will cause the host opening the document to attempt to retrieve the external resource, and in consequence attempt to authenticate to it.",
+            "limit": 10000,
+            "name": "File Read from Remote SMB Share",
+            "query": "smb_file:src.internal = true \nAND dst.internal = false",
+            "query_language": "iql",
+            "sort_by": null,
+            "sort_order": null
+          }
+        ],
+        "shared": true,
+        "tags": [],
+        "to_interval": {
+          "relative_to_event": true,
+          "type": "minute",
+          "value": 1
+        },
+        "updated": "Z",
+        "updated_user_uuid": "00000000-0000-4000-8000-000000000088",
+        "uuid": "00000000-0000-4000-8000-000000000090",
+        "variables": []
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000041",
+        "attack_ids": null,
+        "categories": [
+          "Discovery"
+        ],
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000088",
+        "description": "This query identifies SNMP traffic from IPs using versions earlier than SNMPv3. SNMPv3 is recommended due to its enhanced security features, including authentication and encryption.",
+        "from_interval": {
+          "relative_to_event": true,
+          "type": "hour",
+          "value": -24
+        },
+        "name": "Insecure SNMP Version Usage",
+        "queries": [
+          {
+            "description": "This query identifies SNMP traffic from IPs using versions earlier than SNMPv3. SNMPv3 is recommended due to its enhanced security features, including authentication and encryption.",
+            "limit": 10000,
+            "name": "Insecure SNMP version usage aggregated by src.ip and version",
+            "query": "snmp:src.internal = true \nAND snmp:snmp_version != '3' \nGROUP BY src.ip, snmp_version",
+            "query_language": "iql",
+            "sort_by": null,
+            "sort_order": null
+          }
+        ],
+        "shared": true,
+        "tags": [],
+        "to_interval": {
+          "relative_to_event": true,
+          "type": "minute",
+          "value": 1
+        },
+        "updated": "Z",
+        "updated_user_uuid": "00000000-0000-4000-8000-000000000088",
+        "uuid": "00000000-0000-4000-8000-000000000091",
+        "variables": []
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000041",
+        "attack_ids": null,
+        "categories": [],
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000088",
+        "description": "Possible queries to use as a starting point for hunting.",
+        "from_interval": {
+          "relative_to_event": false,
+          "type": "day",
+          "value": -7
+        },
+        "name": "Example Hunt",
+        "queries": [
+          {
+            "description": null,
+            "limit": 100,
+            "name": "New X.509 Certificates From VPS",
+            "query": "x509:dst.internal = false \n// blacklist\nAND dst.asn.asn_org  in ('DigitalOcean, LLC','Linode, LLC','Hetzner Online GmbH','OVH SAS','XFERNET','Automattic, Inc','Host Virtual Inc','Hostinger International Limited','Leaseweb USA, Inc.','DataPipe, Inc.','Oceanet Technology SAS','Voxel Dot Net, Inc.','SoftLayer Technologies Inc.','Kamatera, Inc.','Internap Network Services Corporation')\nAND valid_start > t'Z'\nAND subject not matches \"(.*\\.)?ubm\\..*\"\ngroup by subject, min(x509:valid_start)",
+            "query_language": "iql",
+            "sort_by": null,
+            "sort_order": null
+          },
+          {
+            "description": null,
+            "limit": 100,
+            "name": "SMB Over Time",
+            "query": "event_type = 'smb_mapping' group by hour(timestamp), smb_mapping:share_type",
+            "query_language": "iql",
+            "sort_by": null,
+            "sort_order": null
+          },
+          {
+            "description": null,
+            "limit": 100,
+            "name": "DCE/RPC Over Time",
+            "query": "event_type = 'dce_rpc' group by dce_rpc:dce_rpc_operation, hour(timestamp)",
+            "query_language": "iql",
+            "sort_by": null,
+            "sort_order": null
+          }
+        ],
+        "shared": true,
+        "tags": [],
+        "to_interval": {
+          "relative_to_event": false,
+          "type": "hour",
+          "value": 1
+        },
+        "updated": "Z",
+        "updated_user_uuid": "00000000-0000-4000-8000-000000000088",
+        "uuid": "00000000-0000-4000-8000-000000000092",
+        "variables": []
+      }
+    ],
+    "result_count": 5,
+    "sort_by": "created",
+    "sort_order": "desc",
+    "total_count": 43
+  },
+  "status": 200
+}

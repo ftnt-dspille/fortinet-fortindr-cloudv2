@@ -1,0 +1,95 @@
+{
+  "error": null,
+  "operation": "retrieve_annotations",
+  "params": {
+    "account_uuid": "00000000-0000-4000-8000-000000000001",
+    "limit": 5
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": {
+      "account_uuid": "00000000-0000-4000-8000-000000000001",
+      "limit": 5
+    },
+    "url": "https://entity.icebrg.io/v2/annotation/"
+  },
+  "response": {
+    "annotation_details": [
+      {
+        "account_code": "example-account",
+        "annotation": {
+          "name": "tag",
+          "values": [
+            "OT"
+          ]
+        },
+        "annotation_uuid": "00000000-0000-4000-8000-000000000070",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000071",
+        "description": "",
+        "updated": "Z"
+      },
+      {
+        "account_code": "example-account",
+        "annotation": {
+          "name": "tag",
+          "values": [
+            "NESSUS SCANNER"
+          ]
+        },
+        "annotation_uuid": "00000000-0000-4000-8000-000000000067",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000068",
+        "description": "This is a Nessus Scanner",
+        "updated": "Z"
+      },
+      {
+        "account_code": "example-account",
+        "annotation": {
+          "name": "tag",
+          "values": [
+            "internal IP"
+          ]
+        },
+        "annotation_uuid": "00000000-0000-4000-8000-000000000065",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000066",
+        "description": "",
+        "updated": "Z"
+      },
+      {
+        "account_code": "example-account",
+        "annotation": {
+          "name": "tag",
+          "values": [
+            "fabriclab"
+          ]
+        },
+        "annotation_uuid": "00000000-0000-4000-8000-000000000061",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000059",
+        "description": "",
+        "updated": "Z"
+      },
+      {
+        "account_code": "example-account",
+        "annotation": {
+          "name": "environment",
+          "values": [
+            "Prod"
+          ]
+        },
+        "annotation_uuid": "00000000-0000-4000-8000-000000000048",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000049",
+        "description": "Production",
+        "updated": "Z"
+      }
+    ],
+    "limit": 5,
+    "offset": 0,
+    "total": 18
+  },
+  "status": 200
+}

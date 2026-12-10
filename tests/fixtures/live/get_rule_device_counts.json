@@ -1,0 +1,123 @@
+{
+  "error": null,
+  "operation": "get_rule_device_counts",
+  "params": {
+    "rule_uuid": "00000000-0000-4000-8000-000000000003"
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": null,
+    "url": "https://detections.icebrg.io/v1/rules/00000000-0000-4000-8000-000000000003/device_counts"
+  },
+  "response": {
+    "device_counts": [
+      {
+        "count": 1,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1,
+        "timestamp": "Z"
+      },
+      {
+        "count": 2,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1,
+        "timestamp": "Z"
+      },
+      {
+        "count": 2,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1,
+        "timestamp": "Z"
+      },
+      {
+        "count": 2,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1,
+        "timestamp": "Z"
+      },
+      {
+        "count": 2,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1,
+        "timestamp": "Z"
+      },
+      {
+        "count": 2,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1,
+        "timestamp": "Z"
+      },
+      {
+        "count": 2,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1,
+        "timestamp": "Z"
+      }
+    ],
+    "result_count": 26
+  },
+  "status": 200
+}

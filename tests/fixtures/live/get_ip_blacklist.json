@@ -1,0 +1,20 @@
+{
+  "error": null,
+  "operation": "get_ip_blacklist",
+  "params": {
+    "account_uuid": "00000000-0000-4000-8000-000000000001"
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": null,
+    "url": "https://entity.icebrg.io/v2/entity/tracking/ip_blacklist/00000000-0000-4000-8000-000000000001"
+  },
+  "response": {
+    "ip_blacklist": {
+      "account_uuid": "00000000-0000-4000-8000-000000000001",
+      "ip_blacklist_entries": []
+    }
+  },
+  "status": 200
+}

@@ -1,0 +1,23 @@
+{
+  "error": null,
+  "operation": "get_entity_summary",
+  "params": {
+    "entity": "198.51.100.25"
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": {},
+    "url": "https://entity.icebrg.io/v1/entity/198.51.100.25/summary"
+  },
+  "response": {
+    "query_type": "ip_address",
+    "summary": {
+      "entity": "198.51.100.25",
+      "first_seen": null,
+      "last_seen": null,
+      "tags": []
+    }
+  },
+  "status": 200
+}

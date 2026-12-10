@@ -146,7 +146,7 @@ def test_create_investigation_query_merges_additional_fields(monkeypatch):
     ops.create_investigation_query({"cloud_region": "US Region"},
         {"investigation_uuid": "i1", "query": "dst.ip = 8.8.8.8", "limit": 100,
          "additional_fields": {"include_filters": [{"field": "answers.ip", "values": ["1.0.0.0/8"]}]}})
-    assert sent["url"] == "https://investigations.icebrg.io/v1/investigations/i1/queries"
+    assert sent["url"] == "https://investigation.icebrg.io/v1/investigations/i1/queries"
     body = _j.loads(sent["data"])
     assert body["query"] == "dst.ip = 8.8.8.8" and body["limit"] == 100
     assert body["include_filters"][0]["field"] == "answers.ip"

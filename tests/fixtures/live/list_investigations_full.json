@@ -1,0 +1,138 @@
+{
+  "error": null,
+  "operation": "list_investigations",
+  "params": {
+    "account_uuid": "00000000-0000-4000-8000-000000000001",
+    "limit": 5
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": {
+      "account_uuid": "00000000-0000-4000-8000-000000000001",
+      "limit": 5
+    },
+    "url": "https://investigation.icebrg.io/v1/investigations"
+  },
+  "response": {
+    "investigations": [
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "complete_query_count": 1,
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000080",
+        "description": "",
+        "elements": [],
+        "error_query_count": 0,
+        "name": "FortiDeceptor Decoy Activity Example User",
+        "private": false,
+        "query_account_uuids": [
+          "00000000-0000-4000-8000-000000000001"
+        ],
+        "queued_query_count": 0,
+        "running_query_count": 0,
+        "status": "open",
+        "total_query_count": 1,
+        "type": "standard",
+        "updated": "Z",
+        "updated_user_uuid": "00000000-0000-4000-8000-000000000080",
+        "uuid": "00000000-0000-4000-8000-000000000079"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "complete_query_count": 10,
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000071",
+        "description": "Query block for dashboard: TLS | Weak Ciphers",
+        "elements": [],
+        "error_query_count": 0,
+        "name": "TLS | Weak Ciphers example-id",
+        "private": false,
+        "query_account_uuids": [
+          "00000000-0000-4000-8000-000000000001"
+        ],
+        "queued_query_count": 0,
+        "running_query_count": 0,
+        "status": "open",
+        "total_query_count": 10,
+        "type": "report",
+        "updated": "Z",
+        "updated_user_uuid": "00000000-0000-4000-8000-000000000082",
+        "uuid": "00000000-0000-4000-8000-000000000081"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "complete_query_count": 36,
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000084",
+        "description": "",
+        "elements": [],
+        "error_query_count": 0,
+        "name": "Network Security Posture Report (window to window)",
+        "private": false,
+        "query_account_uuids": [
+          "00000000-0000-4000-8000-000000000001"
+        ],
+        "queued_query_count": 0,
+        "running_query_count": 0,
+        "status": "open",
+        "total_query_count": 36,
+        "type": "report",
+        "updated": "Z",
+        "updated_user_uuid": "00000000-0000-4000-8000-000000000084",
+        "uuid": "00000000-0000-4000-8000-000000000083"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "complete_query_count": 36,
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000073",
+        "description": "",
+        "elements": [],
+        "error_query_count": 0,
+        "name": "Network Security Posture Report (window to window)",
+        "private": false,
+        "query_account_uuids": [
+          "00000000-0000-4000-8000-000000000001"
+        ],
+        "queued_query_count": 0,
+        "running_query_count": 0,
+        "status": "open",
+        "total_query_count": 36,
+        "type": "report",
+        "updated": "Z",
+        "updated_user_uuid": "00000000-0000-4000-8000-000000000073",
+        "uuid": "00000000-0000-4000-8000-000000000085"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "complete_query_count": 4,
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000071",
+        "description": "Query block for dashboard: PQC Communications by Client and Server Key Share groups",
+        "elements": [],
+        "error_query_count": 0,
+        "name": "PQC Communications by Client and Server Key Share groups example-id",
+        "private": false,
+        "query_account_uuids": [
+          "00000000-0000-4000-8000-000000000001"
+        ],
+        "queued_query_count": 0,
+        "running_query_count": 0,
+        "status": "open",
+        "total_query_count": 4,
+        "type": "report",
+        "updated": "Z",
+        "updated_user_uuid": "00000000-0000-4000-8000-000000000082",
+        "uuid": "00000000-0000-4000-8000-000000000086"
+      }
+    ],
+    "limit": 5,
+    "offset": 0,
+    "result_count": 5,
+    "sort_by": "updated",
+    "sort_order": "desc",
+    "total_count": 405
+  },
+  "status": 200
+}

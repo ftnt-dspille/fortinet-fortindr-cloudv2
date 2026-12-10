@@ -1,0 +1,23 @@
+{
+  "error": null,
+  "operation": "retrieve_annotation_for_entities",
+  "params": {
+    "account_uuid": "00000000-0000-4000-8000-000000000001",
+    "entities": [
+      {
+        "entity": "198.51.100.25",
+        "entity_type": "ip"
+      }
+    ]
+  },
+  "request": {
+    "data": "{\"account_uuid\": \"00000000-0000-4000-8000-000000000001\", \"entities\": [{\"entity\": \"198.51.100.25\", \"entity_type\": \"ip\"}]}",
+    "method": "POST",
+    "params": {},
+    "url": "https://entity.icebrg.io/v2/annotation_bulk/annotation_by_entity"
+  },
+  "response": {
+    "entity_annotations": []
+  },
+  "status": 200
+}

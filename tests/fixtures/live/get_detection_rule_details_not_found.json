@@ -1,0 +1,17 @@
+{
+  "error": null,
+  "operation": "get_detection_rule_details",
+  "params": {
+    "rule_uuid": "00000000-0000-4000-8000-000000000157"
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": {},
+    "url": "https://detections.icebrg.io/v1/rules/00000000-0000-4000-8000-000000000157"
+  },
+  "response": {
+    "message": "Not Found"
+  },
+  "status": 404
+}

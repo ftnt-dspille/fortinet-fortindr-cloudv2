@@ -1,0 +1,42 @@
+{
+  "error": null,
+  "operation": "list_subscriptions",
+  "params": {
+    "account_uuid": "00000000-0000-4000-8000-000000000001"
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": {
+      "account_uuid": "00000000-0000-4000-8000-000000000001"
+    },
+    "url": "https://detections.icebrg.io/v1/subscriptions"
+  },
+  "response": {
+    "result_count": 1,
+    "subscriptions": [
+      {
+        "account_uuids": [
+          "00000000-0000-4000-8000-000000000001"
+        ],
+        "categories": [],
+        "confidences": [],
+        "created": "Z",
+        "digest_time": "08:00:00",
+        "digest_time_zone": "America/New_York",
+        "enabled": true,
+        "include_resolved_detections": false,
+        "name": "Default Notification",
+        "severities": [],
+        "subscription_types": [
+          "digest",
+          "notification"
+        ],
+        "updated": "Z",
+        "uuid": "00000000-0000-4000-8000-000000000076"
+      }
+    ],
+    "total_count": 1
+  },
+  "status": 200
+}

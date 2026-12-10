@@ -1,0 +1,252 @@
+{
+  "error": null,
+  "operation": "get_telemetry_events",
+  "params": {
+    "end_date": "Z",
+    "interval": "day",
+    "sensor_id": "sensor-1",
+    "start_date": "Z"
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": {
+      "account_uuid": "00000000-0000-4000-8000-000000000001",
+      "end_date": "Z",
+      "interval": "day",
+      "sensor_id": "sensor-1",
+      "start_date": "Z"
+    },
+    "url": "https://sensor.icebrg.io/v1/telemetry/events"
+  },
+  "response": {
+    "columns": [
+      "timestamp",
+      "event_count",
+      "sensor_id",
+      "event_type",
+      "account_code"
+    ],
+    "data": [
+      [
+        "Z",
+        63048,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        62256,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        64360,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        62045,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        62296,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        62767,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        63137,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        77740,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        69560,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        33333,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        30998,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        30453,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        30501,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        38374,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        40031,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        44870,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        42196,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        42531,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        43346,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        44746,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        49885,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        43353,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        47247,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        48413,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        49044,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        48043,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        51250,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        49599,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        51751,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        51304,
+        null,
+        null,
+        null
+      ],
+      [
+        "Z",
+        32902,
+        null,
+        null,
+        null
+      ]
+    ],
+    "result_count": 31
+  },
+  "status": 200
+}

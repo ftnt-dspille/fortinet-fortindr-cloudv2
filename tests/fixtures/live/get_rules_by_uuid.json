@@ -1,0 +1,78 @@
+{
+  "error": null,
+  "operation": "get_rules_by_uuid",
+  "params": {
+    "rule_uuids": "00000000-0000-4000-8000-000000000003"
+  },
+  "request": {
+    "data": "[\"00000000-0000-4000-8000-000000000003\"]",
+    "method": "POST",
+    "params": null,
+    "url": "https://detections.icebrg.io/v1/rules/bulk/get/uuid"
+  },
+  "response": {
+    "accounts": [
+      {
+        "name": "Fortinet",
+        "uuid": "00000000-0000-4000-8000-000000000041"
+      }
+    ],
+    "rules": [
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000041",
+        "auto_resolution_minutes": 10080,
+        "category": "Attack:Installation",
+        "confidence": "low",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000088",
+        "critical_updated": "Z",
+        "description": "This logic is intended to detect downloads of executable files with very few HTTP header fields set. This is common among first stage malware downloaders or shellcode, where size is important and many header fields will not be included automatically by an API being used for HTTP requests.\r\n\r\nFortiGuard ATR considers any code execution to be high severity. FortiGuard ATR considers this rule to be low confidence, as installers or updaters will often make similar HTTP requests (see the whitelist included in the detection logic).\r\n\r\n## Next Steps\r\n1. Determine if this detection is a true positive by:\r\n    1. Verifying the dst is not a reputable software distributor.\r\n    2. Examining the downloaded file to verify its maliciousness.\r\n2. Quarantine the impacted device. \r\n3. Begin incident response procedures on the impacted device.\r\n4. Block traffic to attacker infrastructure. \r\n5. Search for other impacted devices. ",
+        "device_ip_fields": [
+          "src.ip"
+        ],
+        "enabled": true,
+        "indicator_fields": [
+          "dst.ip",
+          "dst.asn.asn_org",
+          "http:host",
+          "http:uri.uri",
+          "http:response_mimes"
+        ],
+        "mitre_classification": "enterprise",
+        "name": "Executable Retrieved with Minimal HTTP Headers",
+        "primary_attack_id": "T1105",
+        "query_signature": "// Most malware downloaded via macro or downloader uses short URI's\r\nhttp:uri.path MATCHES \"/.{0,32}\"\r\n\r\n// No referrer\r\nAND referrer.uri = null\r\n\r\nAND response_mimes IN (\"application/x-dosexec\", \"application/x-mach-o-executable\", \"application/x-executable\")\r\nAND status_code = 200\r\n\r\n// Majority of downloaders use only GET\r\nAND method = \"GET\"\r\n\r\n// No user agent, uncommon\r\nAND user_agent = null\r\n\r\nAND headers.accept = null\r\nAND headers.refresh = null\r\nAND headers.cookie_length IN (0, null)\r\n\r\n// Most malicious downloads are small, < 2MB\r\nAND response_len < 2MB\r\n\r\nAND dst.internal = false\r\n\r\n// Common distribution / update sites\r\nAND host NOT MATCHES \".{0,50}(\\.beyondtrust\\.com|\\.microsoft\\.com|audiochannel\\.net|\\.autodesk\\.com|\\.dell\\.com|\\,windowsupdate.com|\\.hp\\.com|\\.cloudfront\\.net|\\.mozilla\\.org|\\.windows\\.net|\\.dellsupportcenter\\.com|\\.lavasoft\\.com|\\.bytefence\\.com|\\.techsmith\\.com|\\.solidworks.com)\" \r\n\r\n// Various akamai / cdn / hoster / legit software distribution ASNs \r\nAND dst.asn.asn NOT IN (22611, 9891, 4249, 20940, 15133, 6461, 9498, 209, 31976)",
+        "rule_accounts": [
+          {
+            "account_uuid": "00000000-0000-4000-8000-000000000001",
+            "auto_resolution_minutes": null,
+            "detection_count": 5,
+            "detection_muted_count": 0,
+            "detection_resolved_count": 657,
+            "first_seen": "Z",
+            "last_seen": "Z",
+            "muted": false,
+            "muted_comment": null,
+            "muted_timestamp": null,
+            "muted_user_uuid": null,
+            "query_filter": null,
+            "tags": []
+          }
+        ],
+        "run_account_uuids": null,
+        "secondary_attack_id": "T1059.001",
+        "severity": "high",
+        "shared_account_uuids": null,
+        "source_excludes": [
+          "Zscaler"
+        ],
+        "specificity": "procedure",
+        "tags": [],
+        "updated": "Z",
+        "updated_user_uuid": "00000000-0000-4000-8000-000000000088",
+        "uuid": "00000000-0000-4000-8000-000000000003"
+      }
+    ]
+  },
+  "status": 200
+}

@@ -1,0 +1,21 @@
+{
+  "error": null,
+  "operation": "list_excluded_devices",
+  "params": {
+    "account_uuid": "00000000-0000-4000-8000-000000000001"
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": {
+      "account_uuid": "00000000-0000-4000-8000-000000000001"
+    },
+    "url": "https://detections.icebrg.io/v1/excluded_devices"
+  },
+  "response": {
+    "excluded_devices": [],
+    "result_count": 0,
+    "total_count": 0
+  },
+  "status": 200
+}

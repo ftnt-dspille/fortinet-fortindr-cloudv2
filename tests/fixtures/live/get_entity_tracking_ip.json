@@ -1,0 +1,27 @@
+{
+  "error": null,
+  "operation": "get_entity_tracking",
+  "params": {
+    "entity_type": "ip",
+    "entity_value": "198.51.100.25",
+    "limit": 5
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": {
+      "account_uuid": "00000000-0000-4000-8000-000000000001",
+      "limit": 5
+    },
+    "url": "https://entity.icebrg.io/v2/entity/tracking/hostname/198.51.100.25"
+  },
+  "response": {
+    "entity_tracking_response": {
+      "dhcp_mac_ip_intervals": [],
+      "limit": 5,
+      "offset": 0,
+      "total": 0
+    }
+  },
+  "status": 200
+}

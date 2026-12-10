@@ -1,0 +1,31 @@
+{
+  "error": null,
+  "operation": "get_telemetry_bandwidth",
+  "params": {
+    "account_code": "example-account",
+    "end_date": "Z",
+    "interval": "day",
+    "limit": 5,
+    "start_date": "Z"
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": {
+      "account_code": "example-account",
+      "end_date": "Z",
+      "limit": 5,
+      "start_date": "Z"
+    },
+    "url": "https://sensor.icebrg.io/v1/telemetry/network_usage"
+  },
+  "response": {
+    "limit": 5,
+    "network_usage": [],
+    "offset": 0,
+    "result_count": 0,
+    "sort_order": "desc",
+    "total_count": 0
+  },
+  "status": 200
+}

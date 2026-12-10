@@ -1,0 +1,74 @@
+{
+  "error": null,
+  "operation": "get_rules_by_uuid",
+  "params": {
+    "rule_uuids": "00000000-0000-4000-8000-000000000150"
+  },
+  "request": {
+    "data": "[\"00000000-0000-4000-8000-000000000150\"]",
+    "method": "POST",
+    "params": null,
+    "url": "https://detections.icebrg.io/v1/rules/bulk/get/uuid"
+  },
+  "response": {
+    "accounts": [
+      {
+        "name": "Example Account ",
+        "uuid": "00000000-0000-4000-8000-000000000001"
+      }
+    ],
+    "rules": [
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "auto_resolution_minutes": 10080,
+        "category": "Attack:Command and Control",
+        "confidence": "moderate",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000075",
+        "critical_updated": "Z",
+        "description": "https://us-cert.cisa.gov/ncas/alerts/aa20-302a\n\nCISA MALWARE IOCs for Hospitals 28 OCT 2020",
+        "device_ip_fields": [
+          "DEFAULT"
+        ],
+        "enabled": true,
+        "indicator_fields": null,
+        "mitre_classification": "enterprise",
+        "name": "Custom: CISA Malware IOCs",
+        "primary_attack_id": null,
+        "query_signature": "ip in ('198.51.100.49', // 13 October 2020\n'198.51.100.50/24',       //August - September 2020\n'198.51.100.51',        //12 September 2020\n'198.51.100.52',        //6 September 2020\n'198.51.100.53',       //20 October 2020\n'198.51.100.54',          //21 October 2020\n'198.51.100.55',          //12 September  2020\n'198.51.100.56',       //21 October 2020\n'198.51.100.57',        //16 October 2020 \u2013 17 October 2020\n'198.51.100.58/24',      //October 2020\n'198.51.100.59',        //21 October 2020\n'198.51.100.60',        // 12 October 2020\n'198.51.100.61/24',     // February - September 2020\n'198.51.100.62',      //19 September 2020\n'198.51.100.63',       //17 October 2020 - 19 October 2020\n'198.51.100.64/24',       //October 2020\n'198.51.100.65/24',      //October 2020\n'198.51.100.66',       //15 October 2020\n'198.51.100.67/24',      // October 2020\n'198.51.100.68',        //20 October 2020\n'198.51.100.69',        //18 October 2020\n'198.51.100.70',         //16 October 2020 -21 October 2020\n'198.51.100.71',      //20 October 2020\n'198.51.100.72',      //13 October 2020 \u2013 19 October 2020\n'198.51.100.73/24',     //October 2020\n'198.51.100.74',       //October 2020\n'198.51.100.75',        //19 August 2020 -25 August 2020\n'198.51.100.76',        //26 August 2020\n'198.51.100.77',        //26 August 2020\n'198.51.100.78',        //24 August 2020\n'198.51.100.79',      // 29 July 2020\n'198.51.100.80',        // 23 June 2020\n'198.51.100.81',        //23 August 2020\n'198.51.100.82',       // 23 April 2019\n'198.51.100.83',       // 10 March 2020\n'198.51.100.84',       // 22 February 2020\n'198.51.100.85',        //24 February 2020\n'198.51.100.86',        // 24 February 2020\n'198.51.100.87',        //3 May 2020\n'198.51.100.88',       //  17 September 2019\n'198.51.100.89',      //18 February 2020\n'198.51.100.90',        //31 May 2020\n'198.51.100.91',       //11 March 2020\n'198.51.100.92'      //10 March 2020 \n) OR\nserver_name_indication matches '.*([Kk][Oo][Ss][Tt][Uu][Nn][Ii][Vv][Oo].[Cc][Oo][Mm]|[Cc][Hh][Ii][Ss][Hh][Ii][Rr].[Cc][Oo][Mm]|[Mm][Aa][Nn][Gg][Oo][Cc][Ll][Oo][Nn][Ee].[Cc][Oo][Mm]|[Oo][Nn][Ii][Xx][Cc][Ee][Ll][Ll][Ee][Nn][Tt].[Cc][Oo][Mm]).*'\n// anchdorDNS c2 domain 28 OCT 2020\nOR\nip IN ('198.51.100.93','198.51.100.94','198.51.100.95','198.51.100.96','198.51.100.97')\n //anchdorDNS c2 IP 28 OCT 2020\nOR\nip IN ('198.51.100.98','198.51.100.99','198.51.100.100','198.51.100.101','198.51.100.102','198.51.100.103','198.51.100.104','198.51.100.105','198.51.100.106','198.51.100.107','198.51.100.108','198.51.100.109','198.51.100.110','198.51.100.111','198.51.100.112','198.51.100.113','198.51.100.114','198.51.100.115','198.51.100.116','198.51.100.117','198.51.100.118','198.51.100.119','198.51.100.120','198.51.100.121','198.51.100.122','198.51.100.123','198.51.100.124','198.51.100.125','198.51.100.126','198.51.100.127','198.51.100.128')\n//trickbot 28 OCT 2020",
+        "rule_accounts": [
+          {
+            "account_uuid": "00000000-0000-4000-8000-000000000001",
+            "auto_resolution_minutes": null,
+            "detection_count": 2,
+            "detection_muted_count": 0,
+            "detection_resolved_count": 148,
+            "first_seen": "Z",
+            "last_seen": "Z",
+            "muted": false,
+            "muted_comment": null,
+            "muted_timestamp": null,
+            "muted_user_uuid": null,
+            "query_filter": null,
+            "tags": []
+          }
+        ],
+        "run_account_uuids": [
+          "00000000-0000-4000-8000-000000000001"
+        ],
+        "secondary_attack_id": null,
+        "severity": "high",
+        "shared_account_uuids": null,
+        "source_excludes": [
+          "Zscaler"
+        ],
+        "specificity": null,
+        "tags": [],
+        "updated": "Z",
+        "updated_user_uuid": "00000000-0000-4000-8000-000000000151",
+        "uuid": "00000000-0000-4000-8000-000000000150"
+      }
+    ]
+  },
+  "status": 200
+}

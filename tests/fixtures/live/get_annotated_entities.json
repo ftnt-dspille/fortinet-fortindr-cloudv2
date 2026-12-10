@@ -1,0 +1,412 @@
+{
+  "error": null,
+  "operation": "get_annotated_entities",
+  "params": {
+    "account_uuid": "00000000-0000-4000-8000-000000000001"
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": {
+      "account_uuid": "00000000-0000-4000-8000-000000000001"
+    },
+    "url": "https://entity.icebrg.io/v2/annotated_entities"
+  },
+  "response": {
+    "account_entity_annotations": [
+      {
+        "account_code": "example-account",
+        "annotations": [
+          {
+            "name": "tag",
+            "values": [
+              "NESSUS SCANNER"
+            ]
+          }
+        ],
+        "entity": {
+          "entity": "198.51.100.2",
+          "entity_type": "ip"
+        }
+      },
+      {
+        "account_code": "example-account",
+        "annotations": [
+          {
+            "name": "identified_assets",
+            "values": [
+              "Example_Tag_A"
+            ]
+          },
+          {
+            "name": "tag",
+            "values": [
+              "fabriclab"
+            ]
+          }
+        ],
+        "entity": {
+          "entity": "198.51.100.27",
+          "entity_type": "ip"
+        }
+      },
+      {
+        "account_code": "example-account",
+        "annotations": [
+          {
+            "name": "environment",
+            "values": [
+              "Prod"
+            ]
+          },
+          {
+            "name": "location",
+            "values": [
+              "HQ"
+            ]
+          },
+          {
+            "name": "owner",
+            "values": [
+              "IT"
+            ]
+          },
+          {
+            "name": "tag",
+            "values": [
+              "Online"
+            ]
+          }
+        ],
+        "entity": {
+          "entity": "198.51.100.28/8",
+          "entity_type": "ip"
+        }
+      },
+      {
+        "account_code": "example-account",
+        "annotations": [
+          {
+            "name": "tag",
+            "values": [
+              "FortiDeceptor_Domain_Joined_Decoy",
+              "OT"
+            ]
+          }
+        ],
+        "entity": {
+          "entity": "198.51.100.29/32",
+          "entity_type": "ip"
+        }
+      },
+      {
+        "account_code": "example-account",
+        "annotations": [
+          {
+            "name": "tag",
+            "values": [
+              "FortiDeceptor_Decoy"
+            ]
+          }
+        ],
+        "entity": {
+          "entity": "198.51.100.7/27",
+          "entity_type": "ip"
+        }
+      },
+      {
+        "account_code": "example-account",
+        "annotations": [
+          {
+            "name": "tag",
+            "values": [
+              "FortiDeceptor_Decoy"
+            ]
+          }
+        ],
+        "entity": {
+          "entity": "198.51.100.30/29",
+          "entity_type": "ip"
+        }
+      },
+      {
+        "account_code": "example-account",
+        "annotations": [
+          {
+            "name": "tag",
+            "values": [
+              "FortiDeceptor_Decoy"
+            ]
+          }
+        ],
+        "entity": {
+          "entity": "198.51.100.6/32",
+          "entity_type": "ip"
+        }
+      },
+      {
+        "account_code": "example-account",
+        "annotations": [
+          {
+            "name": "identified_assets",
+            "values": [
+              "High_Priority_DNS_Server",
+              "Example_Tag_A",
+              "dns_server"
+            ]
+          }
+        ],
+        "entity": {
+          "entity": "198.51.100.31",
+          "entity_type": "ip"
+        }
+      },
+      {
+        "account_code": "example-account",
+        "annotations": [
+          {
+            "name": "identified_assets",
+            "values": [
+              "High_Priority_DNS_Server",
+              "Example_Tag_A",
+              "dns_server"
+            ]
+          }
+        ],
+        "entity": {
+          "entity": "198.51.100.13",
+          "entity_type": "ip"
+        }
+      },
+      {
+        "account_code": "example-account",
+        "annotations": [
+          {
+            "name": "identified_assets",
+            "values": [
+              "High_Priority_DNS_Server"
+            ]
+          }
+        ],
+        "entity": {
+          "entity": "198.51.100.32",
+          "entity_type": "ip"
+        }
+      },
+      {
+        "account_code": "example-account",
+        "annotations": [
+          {
+            "name": "identified_assets",
+            "values": [
+              "High_Priority_DNS_Server"
+            ]
+          }
+        ],
+        "entity": {
+          "entity": "198.51.100.33",
+          "entity_type": "ip"
+        }
+      },
+      {
+        "account_code": "example-account",
+        "annotations": [
+          {
+            "name": "identified_assets",
+            "values": [
+              "High_Priority_SMTP_Servers"
+            ]
+          }
+        ],
+        "entity": {
+          "entity": "198.51.100.34",
+          "entity_type": "ip"
+        }
+      },
+      {
+        "account_code": "example-account",
+        "annotations": [
+          {
+            "name": "identified_assets",
+            "values": [
+              "Example_Tag_A"
+            ]
+          }
+        ],
+        "entity": {
+          "entity": "198.51.100.35",
+          "entity_type": "ip"
+        }
+      },
+      {
+        "account_code": "example-account",
+        "annotations": [
+          {
+            "name": "identified_assets",
+            "values": [
+              "High_Priority_SMTP_Servers"
+            ]
+          }
+        ],
+        "entity": {
+          "entity": "198.51.100.36",
+          "entity_type": "ip"
+        }
+      },
+      {
+        "account_code": "example-account",
+        "annotations": [
+          {
+            "name": "identified_assets",
+            "values": [
+              "Example_Tag_A"
+            ]
+          }
+        ],
+        "entity": {
+          "entity": "198.51.100.37",
+          "entity_type": "ip"
+        }
+      },
+      {
+        "account_code": "example-account",
+        "annotations": [
+          {
+            "name": "identified_assets",
+            "values": [
+              "Example_Tag_A"
+            ]
+          }
+        ],
+        "entity": {
+          "entity": "198.51.100.38",
+          "entity_type": "ip"
+        }
+      },
+      {
+        "account_code": "example-account",
+        "annotations": [
+          {
+            "name": "identified_assets",
+            "values": [
+              "Example_Tag_A"
+            ]
+          }
+        ],
+        "entity": {
+          "entity": "198.51.100.39",
+          "entity_type": "ip"
+        }
+      },
+      {
+        "account_code": "example-account",
+        "annotations": [
+          {
+            "name": "identified_assets",
+            "values": [
+              "Example_Tag_A"
+            ]
+          }
+        ],
+        "entity": {
+          "entity": "198.51.100.1",
+          "entity_type": "ip"
+        }
+      },
+      {
+        "account_code": "example-account",
+        "annotations": [
+          {
+            "name": "identified_assets",
+            "values": [
+              "High_Priority_SMTP_Servers"
+            ]
+          }
+        ],
+        "entity": {
+          "entity": "198.51.100.17",
+          "entity_type": "ip"
+        }
+      },
+      {
+        "account_code": "example-account",
+        "annotations": [
+          {
+            "name": "identified_assets",
+            "values": [
+              "Example_Tag_A"
+            ]
+          }
+        ],
+        "entity": {
+          "entity": "198.51.100.40",
+          "entity_type": "ip"
+        }
+      },
+      {
+        "account_code": "example-account",
+        "annotations": [
+          {
+            "name": "identified_assets",
+            "values": [
+              "Example_Tag_A"
+            ]
+          }
+        ],
+        "entity": {
+          "entity": "198.51.100.12",
+          "entity_type": "ip"
+        }
+      },
+      {
+        "account_code": "example-account",
+        "annotations": [
+          {
+            "name": "identified_assets",
+            "values": [
+              "Example_Tag_A"
+            ]
+          }
+        ],
+        "entity": {
+          "entity": "198.51.100.41",
+          "entity_type": "ip"
+        }
+      },
+      {
+        "account_code": "example-account",
+        "annotations": [
+          {
+            "name": "identified_assets",
+            "values": [
+              "Example_Tag_A"
+            ]
+          }
+        ],
+        "entity": {
+          "entity": "198.51.100.42",
+          "entity_type": "ip"
+        }
+      },
+      {
+        "account_code": "example-account",
+        "annotations": [
+          {
+            "name": "identified_assets",
+            "values": [
+              "High_Priority_SSH_Servers"
+            ]
+          }
+        ],
+        "entity": {
+          "entity": "198.51.100.43",
+          "entity_type": "ip"
+        }
+      }
+    ],
+    "limit": 100,
+    "offset": 0,
+    "total": 24
+  },
+  "status": 200
+}

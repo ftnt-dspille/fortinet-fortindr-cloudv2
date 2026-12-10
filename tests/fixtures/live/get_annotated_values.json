@@ -1,0 +1,203 @@
+{
+  "error": null,
+  "operation": "get_annotated_values",
+  "params": {
+    "account_uuid": "00000000-0000-4000-8000-000000000001"
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": {
+      "account_uuid": "00000000-0000-4000-8000-000000000001"
+    },
+    "url": "https://entity.icebrg.io/v2/annotated_values"
+  },
+  "response": {
+    "limit": 100,
+    "offset": 0,
+    "total": 18,
+    "values": [
+      {
+        "account_code": "example-account",
+        "annotation_uuid": "00000000-0000-4000-8000-000000000048",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000049",
+        "description": "Production",
+        "name": "environment",
+        "updated": "Z",
+        "value": "Prod"
+      },
+      {
+        "account_code": "example-account",
+        "annotation_uuid": "00000000-0000-4000-8000-000000000050",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000051",
+        "description": "DNS server identified",
+        "name": "identified_assets",
+        "updated": "Z",
+        "value": "dns_server"
+      },
+      {
+        "account_code": "example-account",
+        "annotation_uuid": "00000000-0000-4000-8000-000000000052",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000051",
+        "description": "High Priority DNS server identified",
+        "name": "identified_assets",
+        "updated": "Z",
+        "value": "High_Priority_DNS_Server"
+      },
+      {
+        "account_code": "example-account",
+        "annotation_uuid": "00000000-0000-4000-8000-000000000053",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000051",
+        "description": "Domain Controllers identified",
+        "name": "identified_assets",
+        "updated": "Z",
+        "value": "Example_Tag_A"
+      },
+      {
+        "account_code": "example-account",
+        "annotation_uuid": "00000000-0000-4000-8000-000000000054",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000055",
+        "description": "SMTP Servers identified",
+        "name": "identified_assets",
+        "updated": "Z",
+        "value": "High_Priority_SMTP_Servers"
+      },
+      {
+        "account_code": "example-account",
+        "annotation_uuid": "00000000-0000-4000-8000-000000000056",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000055",
+        "description": "SSH Servers identified",
+        "name": "identified_assets",
+        "updated": "Z",
+        "value": "High_Priority_SSH_Servers"
+      },
+      {
+        "account_code": "example-account",
+        "annotation_uuid": "00000000-0000-4000-8000-000000000057",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000049",
+        "description": "",
+        "name": "location",
+        "updated": "Z",
+        "value": "HQ"
+      },
+      {
+        "account_code": "example-account",
+        "annotation_uuid": "00000000-0000-4000-8000-000000000058",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000059",
+        "description": "",
+        "name": "owner",
+        "updated": "Z",
+        "value": "bbuonassera"
+      },
+      {
+        "account_code": "example-account",
+        "annotation_uuid": "00000000-0000-4000-8000-000000000060",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000049",
+        "description": "",
+        "name": "owner",
+        "updated": "Z",
+        "value": "IT"
+      },
+      {
+        "account_code": "example-account",
+        "annotation_uuid": "00000000-0000-4000-8000-000000000061",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000059",
+        "description": "",
+        "name": "tag",
+        "updated": "Z",
+        "value": "fabriclab"
+      },
+      {
+        "account_code": "example-account",
+        "annotation_uuid": "00000000-0000-4000-8000-000000000062",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000063",
+        "description": "FortiDeceptor_Decoys",
+        "name": "tag",
+        "updated": "Z",
+        "value": "FortiDeceptor_Decoy"
+      },
+      {
+        "account_code": "example-account",
+        "annotation_uuid": "00000000-0000-4000-8000-000000000064",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000063",
+        "description": "FortiDeceptor Domain Joined Window Decoy",
+        "name": "tag",
+        "updated": "Z",
+        "value": "FortiDeceptor_Domain_Joined_Decoy"
+      },
+      {
+        "account_code": "example-account",
+        "annotation_uuid": "00000000-0000-4000-8000-000000000065",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000066",
+        "description": "",
+        "name": "tag",
+        "updated": "Z",
+        "value": "internal IP"
+      },
+      {
+        "account_code": "example-account",
+        "annotation_uuid": "00000000-0000-4000-8000-000000000067",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000068",
+        "description": "This is a Nessus Scanner",
+        "name": "tag",
+        "updated": "Z",
+        "value": "NESSUS SCANNER"
+      },
+      {
+        "account_code": "example-account",
+        "annotation_uuid": "00000000-0000-4000-8000-000000000069",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000049",
+        "description": "",
+        "name": "tag",
+        "updated": "Z",
+        "value": "Online"
+      },
+      {
+        "account_code": "example-account",
+        "annotation_uuid": "00000000-0000-4000-8000-000000000070",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000071",
+        "description": "",
+        "name": "tag",
+        "updated": "Z",
+        "value": "OT"
+      },
+      {
+        "account_code": "example-account",
+        "annotation_uuid": "00000000-0000-4000-8000-000000000072",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000073",
+        "description": "ALTO",
+        "name": "tag",
+        "updated": "Z",
+        "value": "Riesgo"
+      },
+      {
+        "account_code": "example-account",
+        "annotation_uuid": "00000000-0000-4000-8000-000000000074",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000075",
+        "description": "high servers",
+        "name": "tag",
+        "updated": "Z",
+        "value": "servers"
+      }
+    ]
+  },
+  "status": 200
+}

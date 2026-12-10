@@ -1,0 +1,32 @@
+{
+  "error": null,
+  "operation": "list_muted_devices",
+  "params": {
+    "account_uuid": "00000000-0000-4000-8000-000000000001"
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": {
+      "account_uuid": "00000000-0000-4000-8000-000000000001"
+    },
+    "url": "https://detections.icebrg.io/v1/muted_devices"
+  },
+  "response": {
+    "muted_devices": [
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "cidr": "198.51.100.44/32",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000078",
+        "description": "",
+        "updated": "Z",
+        "updated_user_uuid": "00000000-0000-4000-8000-000000000078",
+        "uuid": "00000000-0000-4000-8000-000000000077"
+      }
+    ],
+    "result_count": 1,
+    "total_count": 1
+  },
+  "status": 200
+}

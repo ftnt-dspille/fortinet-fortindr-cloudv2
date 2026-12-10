@@ -1,0 +1,36 @@
+{
+  "error": null,
+  "operation": "get_sensor_history",
+  "params": {
+    "account_uuid": "00000000-0000-4000-8000-000000000001",
+    "sensor_id": "sensor-1"
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": {
+      "sensor_id": "sensor-1"
+    },
+    "url": "https://sensor.icebrg.io/v1/history"
+  },
+  "response": {
+    "histories": [
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "action": "provision",
+        "comment": "<redacted comment>",
+        "sensor_id": "sensor-1",
+        "timestamp": "Z",
+        "user_account_uuid": "00000000-0000-4000-8000-000000000041",
+        "user_uuid": "00000000-0000-4000-8000-000000000040"
+      }
+    ],
+    "limit": 100,
+    "offset": 0,
+    "result_count": 1,
+    "sort_by": "timestamp",
+    "sort_order": "desc",
+    "total_count": 1
+  },
+  "status": 200
+}

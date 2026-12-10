@@ -1,0 +1,173 @@
+{
+  "error": null,
+  "operation": "get_detection_events",
+  "params": {
+    "detection_uuid": "00000000-0000-4000-8000-000000000002",
+    "limit": 5
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": {
+      "detection_uuid": "00000000-0000-4000-8000-000000000002",
+      "limit": 5
+    },
+    "url": "https://detections.icebrg.io/v1/events"
+  },
+  "response": {
+    "events": [
+      {
+        "event": {
+          "application": null,
+          "cookie_vars": null,
+          "customer_id": "gdm",
+          "dst": {
+            "asn": {
+              "asn": 20473,
+              "asn_org": "The Constant Company, LLC",
+              "isp": null,
+              "org": null
+            },
+            "device_data_timestamp": null,
+            "device_enrichment_source": null,
+            "device_hostnames": null,
+            "device_last_logoff": null,
+            "device_last_logon": null,
+            "device_mac_from_edr": null,
+            "device_os_name": null,
+            "device_os_name_with_version": null,
+            "device_os_version": null,
+            "device_os_version_major": null,
+            "device_os_version_minor": null,
+            "geo": {
+              "city": "Example City",
+              "country": "XX",
+              "location": null,
+              "subdivision": null
+            },
+            "internal": false,
+            "ip": "198.51.100.14",
+            "ip_bytes": null,
+            "pkts": null,
+            "port": 8080
+          },
+          "event_type": "http",
+          "files": [
+            {
+              "bytes": 135168,
+              "md5": "83af340778e7c353b9a2d2a788c3a13a",
+              "mime_type": null,
+              "name": null,
+              "sha1": "55c5a72010291fca2275ccfb5b497dd0bac11a60",
+              "sha256": "e9929598c98359773b7c51e3c4461d0f99b1703790ff775aee3c63a9a9a74ca8"
+            }
+          ],
+          "flow_id": "C8wCbS2b3O8wM47LLi",
+          "geo_distance": null,
+          "headers": {
+            "accept": null,
+            "client_header_names": [
+              "Host",
+              "Connection"
+            ],
+            "content_md5": null,
+            "content_type": "application/x-msdos-program",
+            "cookie_length": null,
+            "location": null,
+            "origin": null,
+            "proxied_client_ips": null,
+            "refresh": null,
+            "server": "SimpleHTTP/0.6 Python/2.7.12",
+            "server_header_names": [
+              "Server",
+              "Date",
+              "Content-type",
+              "Content-Length",
+              "Last-Modified"
+            ],
+            "x_powered_by": null
+          },
+          "host": {
+            "domain": "host-1.example.com",
+            "domain_entropy": 2.94504
+          },
+          "http_zscaler_action": null,
+          "info_msg": null,
+          "intel": null,
+          "method": "GET",
+          "proxied": null,
+          "referrer": null,
+          "request_len": 0,
+          "request_mime": null,
+          "request_mimes": null,
+          "response_len": 135168,
+          "response_mime": "application/x-dosexec",
+          "response_mimes": [
+            "application/x-dosexec"
+          ],
+          "sensor_id": "sensor-3",
+          "source": "Zeek",
+          "src": {
+            "annotations": {
+              "applications": null,
+              "environments": [
+                "Prod"
+              ],
+              "identified_assets": [
+                "Example_Tag_A"
+              ],
+              "locations": [
+                "HQ"
+              ],
+              "owners": [
+                "IT"
+              ],
+              "roles": null,
+              "tags": [
+                "Online"
+              ]
+            },
+            "asn": null,
+            "device_data_timestamp": null,
+            "device_enrichment_source": null,
+            "device_hostnames": null,
+            "device_last_logoff": null,
+            "device_last_logon": null,
+            "device_mac_from_edr": null,
+            "device_os_name": null,
+            "device_os_name_with_version": null,
+            "device_os_version": null,
+            "device_os_version_major": null,
+            "device_os_version_minor": null,
+            "geo": null,
+            "internal": true,
+            "ip": "198.51.100.1",
+            "ip_bytes": null,
+            "pkts": null,
+            "port": 50278
+          },
+          "status_code": 200,
+          "status_msg": "OK",
+          "timestamp": "Z",
+          "trans_depth": 1,
+          "uri": {
+            "fragment": null,
+            "host": null,
+            "path": "/zip.exe",
+            "port": -1,
+            "query": null,
+            "scheme": null,
+            "uri": "/zip.exe"
+          },
+          "user_agent": null,
+          "username": null,
+          "uuid": "00000000-0000-4000-8000-000000000145"
+        },
+        "rule_uuid": "00000000-0000-4000-8000-000000000003"
+      }
+    ],
+    "result_count": 1,
+    "total_count": 1
+  },
+  "status": 200
+}

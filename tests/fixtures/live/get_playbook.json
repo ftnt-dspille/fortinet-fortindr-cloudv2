@@ -1,0 +1,91 @@
+{
+  "error": null,
+  "operation": "get_playbook",
+  "params": {
+    "playbook_uuid": "00000000-0000-4000-8000-000000000087"
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": null,
+    "url": "https://investigation.icebrg.io/v1/playbooks/00000000-0000-4000-8000-000000000087"
+  },
+  "response": {
+    "playbook": {
+      "account_uuid": "00000000-0000-4000-8000-000000000041",
+      "attack_ids": null,
+      "categories": [],
+      "created": "Z",
+      "created_user_uuid": "00000000-0000-4000-8000-000000000088",
+      "description": "Analyze overall network traffic to help improve monitoring, anomaly detection, and overall network visibility.",
+      "from_interval": {
+        "relative_to_event": false,
+        "type": "hour",
+        "value": -25
+      },
+      "name": "Network Traffic Usage",
+      "queries": [
+        {
+          "description": "Source IPs that have sent the most bytes in each day",
+          "limit": null,
+          "name": "Source IPs that have sent the most bytes in each day",
+          "query": "event_type = 'flow' group by day(timestamp), src.ip, sum(src.ip_bytes)",
+          "query_language": "iql",
+          "sort_by": null,
+          "sort_order": null
+        },
+        {
+          "description": "Destination IPs that have received the most bytes each day",
+          "limit": null,
+          "name": "Destination IPs that have received the most bytes each day",
+          "query": "event_type = 'flow' group by day(timestamp), dst.ip, sum(dst.ip_bytes)",
+          "query_language": "iql",
+          "sort_by": null,
+          "sort_order": null
+        },
+        {
+          "description": "IPs that have communicated the greatest amount of traffic",
+          "limit": null,
+          "name": "Top Talkers: combinations of source and destination IP addresses that exchange the highest volume of traffic.",
+          "query": "event_type = 'flow' group by src.ip, dst.ip, sum(total_ip_bytes)",
+          "query_language": "iql",
+          "sort_by": null,
+          "sort_order": null
+        },
+        {
+          "description": "Destination ports that have received the greatest amount of traffic by day",
+          "limit": null,
+          "name": "Destination ports that have received the greatest amount of traffic by day",
+          "query": "event_type = 'flow' group by day(timestamp), dst.port, sum(dst.ip_bytes)",
+          "query_language": "iql",
+          "sort_by": null,
+          "sort_order": null
+        },
+        {
+          "description": "Top destination ports with no identified protocol by day and by bytes",
+          "limit": null,
+          "name": "Top destination ports with no identified protocol by day and by bytes",
+          "query": "flow:service = null group by day(timestamp), dst.port, sum(dst.ip_bytes)",
+          "query_language": "iql",
+          "sort_by": null,
+          "sort_order": null
+        }
+      ],
+      "shared": true,
+      "tags": [
+        "flow",
+        "sensor"
+      ],
+      "to_interval": {
+        "relative_to_event": false,
+        "type": "hour",
+        "value": 1
+      },
+      "updated": "Z",
+      "updated_user_uuid": "00000000-0000-4000-8000-000000000088",
+      "uuid": "00000000-0000-4000-8000-000000000087",
+      "variables": []
+    }
+  },
+  "status": 200
+}

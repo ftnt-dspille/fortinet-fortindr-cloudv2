@@ -1,0 +1,61 @@
+{
+  "error": null,
+  "operation": "get_detection_rule_indicators",
+  "params": {
+    "limit": 5,
+    "rule_uuid": "00000000-0000-4000-8000-000000000003"
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": {
+      "detection_status": [
+        "active"
+      ],
+      "limit": 5,
+      "rule_uuid": "00000000-0000-4000-8000-000000000003"
+    },
+    "url": "https://detections.icebrg.io/v1/indicators/rule_counts"
+  },
+  "response": {
+    "limit": 5,
+    "offset": 0,
+    "result_count": 5,
+    "rule_counts": [
+      {
+        "count": 5,
+        "field": "http:response_mimes",
+        "rule_uuid": "00000000-0000-4000-8000-000000000003",
+        "value": "application/x-dosexec"
+      },
+      {
+        "count": 3,
+        "field": "dst.asn.asn_org",
+        "rule_uuid": "00000000-0000-4000-8000-000000000003",
+        "value": "The Constant Company, LLC"
+      },
+      {
+        "count": 2,
+        "field": "dst.asn.asn_org",
+        "rule_uuid": "00000000-0000-4000-8000-000000000003",
+        "value": "Performive LLC"
+      },
+      {
+        "count": 2,
+        "field": "dst.ip",
+        "rule_uuid": "00000000-0000-4000-8000-000000000003",
+        "value": "198.51.100.48"
+      },
+      {
+        "count": 2,
+        "field": "dst.ip",
+        "rule_uuid": "00000000-0000-4000-8000-000000000003",
+        "value": "198.51.100.14"
+      }
+    ],
+    "sort_by": "count",
+    "sort_order": "desc",
+    "total_count": 21
+  },
+  "status": 200
+}

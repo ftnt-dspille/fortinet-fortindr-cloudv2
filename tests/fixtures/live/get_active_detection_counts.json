@@ -1,0 +1,145 @@
+{
+  "error": null,
+  "operation": "get_active_detection_counts",
+  "params": {
+    "account_uuid": "00000000-0000-4000-8000-000000000001"
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": {
+      "account_uuid": "00000000-0000-4000-8000-000000000001"
+    },
+    "url": "https://detections.icebrg.io/v1/rules/active_detection_counts"
+  },
+  "response": {
+    "active_detection_counts": [
+      {
+        "count": 1057,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1057,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1061,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1061,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1061,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1061,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1061,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1065,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1066,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1066,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1065,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1065,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1065,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1066,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1066,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1063,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1062,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1062,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1062,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1062,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1062,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1062,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1062,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1062,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1062,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1062,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1062,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1062,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1062,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1062,
+        "timestamp": "Z"
+      },
+      {
+        "count": 1062,
+        "timestamp": "Z"
+      }
+    ],
+    "result_count": 31
+  },
+  "status": 200
+}

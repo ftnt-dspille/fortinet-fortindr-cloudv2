@@ -1,0 +1,289 @@
+{
+  "error": null,
+  "operation": "get_detection_rules",
+  "params": {
+    "limit": 5,
+    "severity": [
+      "High"
+    ]
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": {
+      "account_uuid": "00000000-0000-4000-8000-000000000001",
+      "limit": 5,
+      "severity": "high"
+    },
+    "url": "https://detections.icebrg.io/v1/rules"
+  },
+  "response": {
+    "accounts": [
+      {
+        "name": "Example Account ",
+        "uuid": "00000000-0000-4000-8000-000000000001"
+      }
+    ],
+    "active_rule_count": 16,
+    "enabled_rule_count": 17,
+    "limit": 5,
+    "offset": 0,
+    "result_count": 5,
+    "rules": [
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "auto_resolution_minutes": 10080,
+        "category": "Attack:Command and Control",
+        "confidence": "moderate",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000075",
+        "critical_updated": "Z",
+        "description": "https://us-cert.cisa.gov/ncas/alerts/aa20-302a\n\nCISA MALWARE IOCs for Hospitals 28 OCT 2020",
+        "device_ip_fields": [
+          "DEFAULT"
+        ],
+        "enabled": true,
+        "indicator_fields": null,
+        "mitre_classification": "enterprise",
+        "name": "Custom: CISA Malware IOCs",
+        "primary_attack_id": null,
+        "query_signature": "ip in ('198.51.100.49', // 13 October 2020\n'198.51.100.50/24',       //August - September 2020\n'198.51.100.51',        //12 September 2020\n'198.51.100.52',        //6 September 2020\n'198.51.100.53',       //20 October 2020\n'198.51.100.54',          //21 October 2020\n'198.51.100.55',          //12 September  2020\n'198.51.100.56',       //21 October 2020\n'198.51.100.57',        //16 October 2020 \u2013 17 October 2020\n'198.51.100.58/24',      //October 2020\n'198.51.100.59',        //21 October 2020\n'198.51.100.60',        // 12 October 2020\n'198.51.100.61/24',     // February - September 2020\n'198.51.100.62',      //19 September 2020\n'198.51.100.63',       //17 October 2020 - 19 October 2020\n'198.51.100.64/24',       //October 2020\n'198.51.100.65/24',      //October 2020\n'198.51.100.66',       //15 October 2020\n'198.51.100.67/24',      // October 2020\n'198.51.100.68',        //20 October 2020\n'198.51.100.69',        //18 October 2020\n'198.51.100.70',         //16 October 2020 -21 October 2020\n'198.51.100.71',      //20 October 2020\n'198.51.100.72',      //13 October 2020 \u2013 19 October 2020\n'198.51.100.73/24',     //October 2020\n'198.51.100.74',       //October 2020\n'198.51.100.75',        //19 August 2020 -25 August 2020\n'198.51.100.76',        //26 August 2020\n'198.51.100.77',        //26 August 2020\n'198.51.100.78',        //24 August 2020\n'198.51.100.79',      // 29 July 2020\n'198.51.100.80',        // 23 June 2020\n'198.51.100.81',        //23 August 2020\n'198.51.100.82',       // 23 April 2019\n'198.51.100.83',       // 10 March 2020\n'198.51.100.84',       // 22 February 2020\n'198.51.100.85',        //24 February 2020\n'198.51.100.86',        // 24 February 2020\n'198.51.100.87',        //3 May 2020\n'198.51.100.88',       //  17 September 2019\n'198.51.100.89',      //18 February 2020\n'198.51.100.90',        //31 May 2020\n'198.51.100.91',       //11 March 2020\n'198.51.100.92'      //10 March 2020 \n) OR\nserver_name_indication matches '.*([Kk][Oo][Ss][Tt][Uu][Nn][Ii][Vv][Oo].[Cc][Oo][Mm]|[Cc][Hh][Ii][Ss][Hh][Ii][Rr].[Cc][Oo][Mm]|[Mm][Aa][Nn][Gg][Oo][Cc][Ll][Oo][Nn][Ee].[Cc][Oo][Mm]|[Oo][Nn][Ii][Xx][Cc][Ee][Ll][Ll][Ee][Nn][Tt].[Cc][Oo][Mm]).*'\n// anchdorDNS c2 domain 28 OCT 2020\nOR\nip IN ('198.51.100.93','198.51.100.94','198.51.100.95','198.51.100.96','198.51.100.97')\n //anchdorDNS c2 IP 28 OCT 2020\nOR\nip IN ('198.51.100.98','198.51.100.99','198.51.100.100','198.51.100.101','198.51.100.102','198.51.100.103','198.51.100.104','198.51.100.105','198.51.100.106','198.51.100.107','198.51.100.108','198.51.100.109','198.51.100.110','198.51.100.111','198.51.100.112','198.51.100.113','198.51.100.114','198.51.100.115','198.51.100.116','198.51.100.117','198.51.100.118','198.51.100.119','198.51.100.120','198.51.100.121','198.51.100.122','198.51.100.123','198.51.100.124','198.51.100.125','198.51.100.126','198.51.100.127','198.51.100.128')\n//trickbot 28 OCT 2020",
+        "rule_accounts": [
+          {
+            "account_uuid": "00000000-0000-4000-8000-000000000001",
+            "auto_resolution_minutes": null,
+            "detection_count": 2,
+            "detection_muted_count": 0,
+            "detection_resolved_count": 148,
+            "first_seen": "Z",
+            "last_seen": "Z",
+            "muted": false,
+            "muted_comment": null,
+            "muted_timestamp": null,
+            "muted_user_uuid": null,
+            "query_filter": null,
+            "tags": []
+          }
+        ],
+        "run_account_uuids": [
+          "00000000-0000-4000-8000-000000000001"
+        ],
+        "secondary_attack_id": null,
+        "severity": "high",
+        "shared_account_uuids": null,
+        "source_excludes": [
+          "Zscaler"
+        ],
+        "specificity": null,
+        "tags": [],
+        "updated": "Z",
+        "updated_user_uuid": "00000000-0000-4000-8000-000000000151",
+        "uuid": "00000000-0000-4000-8000-000000000150"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "auto_resolution_minutes": null,
+        "category": "Attack:Discovery",
+        "confidence": "moderate",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000063",
+        "critical_updated": "Z",
+        "description": "This logic is intended to detect devices enumerating a network for Windows share information. This is indicated by one-to-many DCE/RPC `NetrShareEnum` requests from devices that do not normally perform this action. Attackers may enumerate shares on a network in search of files which are of value to an organization or to identify hosts to which they may want to move laterally.\n\nThe observation that backs this detection attempts to create a baseline of `NetrShareEnum` requests within a network and then identify hosts which exceed said baseline.\n\nFortiGuard ATR considers this activity high severity as it may be indicative of active compromise. FortiGuard ATR considers this detection moderate confidence because this behavior may be the result of legitimate admin or service activity.\n\n## Next Steps\n1. Determine if this detection is a true positive by investigating the cause of the `NetrShareEnum` calls.\n2. Quarantine the impacted device.\n3. Begin incident response procedures on the impacted device.\n4. Search enumerated hosts for signs of compromise. ",
+        "device_ip_fields": [
+          "DEFAULT"
+        ],
+        "enabled": true,
+        "indicator_fields": null,
+        "mitre_classification": "enterprise",
+        "name": "NetShare Enumeration",
+        "primary_attack_id": "T1135",
+        "query_signature": "// High Count of NetShareEnum Destinations\r\nobservation_uuid = \"00000000-0000-4000-8000-000000000153\"",
+        "rule_accounts": [
+          {
+            "account_uuid": "00000000-0000-4000-8000-000000000001",
+            "auto_resolution_minutes": null,
+            "detection_count": 2,
+            "detection_muted_count": 0,
+            "detection_resolved_count": 0,
+            "first_seen": "Z",
+            "last_seen": "Z",
+            "muted": false,
+            "muted_comment": null,
+            "muted_timestamp": null,
+            "muted_user_uuid": null,
+            "query_filter": null,
+            "tags": []
+          }
+        ],
+        "run_account_uuids": [
+          "00000000-0000-4000-8000-000000000001"
+        ],
+        "secondary_attack_id": "T1595",
+        "severity": "high",
+        "shared_account_uuids": null,
+        "source_excludes": [
+          "Zscaler"
+        ],
+        "specificity": "procedure",
+        "tags": [],
+        "updated": "Z",
+        "updated_user_uuid": "00000000-0000-4000-8000-000000000063",
+        "uuid": "00000000-0000-4000-8000-000000000152"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "auto_resolution_minutes": 10080,
+        "category": "Attack:Lateral Movement",
+        "confidence": "high",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000155",
+        "critical_updated": "Z",
+        "description": "This detection identifies unusual DNP3 communication between internal OT systems, where one device begins interacting with multiple industrial controllers or new peer devices within a short period. In operational environments, communication patterns are typically stable and predictable. Sudden changes in east-west traffic may indicate unauthorized access, network discovery, or an attacker attempting to move laterally toward critical industrial assets. If successful, such activity could disrupt operations, manipulate control processes, or enable broader compromise of the OT environment.",
+        "device_ip_fields": [
+          "dst.ip"
+        ],
+        "enabled": true,
+        "indicator_fields": null,
+        "mitre_classification": "enterprise",
+        "name": " Suspicious East-West DNP3 Activity Indicative of OT Lateral Movement",
+        "primary_attack_id": "T1570",
+        "query_signature": "dst.ip = '198.51.100.129'",
+        "rule_accounts": [
+          {
+            "account_uuid": "00000000-0000-4000-8000-000000000001",
+            "auto_resolution_minutes": null,
+            "detection_count": 0,
+            "detection_muted_count": 0,
+            "detection_resolved_count": 34,
+            "first_seen": "Z",
+            "last_seen": "Z",
+            "muted": false,
+            "muted_comment": null,
+            "muted_timestamp": null,
+            "muted_user_uuid": null,
+            "query_filter": null,
+            "tags": []
+          }
+        ],
+        "run_account_uuids": [
+          "00000000-0000-4000-8000-000000000001"
+        ],
+        "secondary_attack_id": null,
+        "severity": "high",
+        "shared_account_uuids": null,
+        "source_excludes": [
+          "Zscaler"
+        ],
+        "specificity": "technique",
+        "tags": [],
+        "updated": "Z",
+        "updated_user_uuid": "00000000-0000-4000-8000-000000000155",
+        "uuid": "00000000-0000-4000-8000-000000000154"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "auto_resolution_minutes": 10080,
+        "category": "Attack:Lateral Movement",
+        "confidence": "high",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000155",
+        "critical_updated": "Z",
+        "description": "This detection identifies unusual DNP3 communication between internal OT systems, where one device begins interacting with multiple industrial controllers or new peer devices within a short period. In operational environments, communication patterns are typically stable and predictable. Sudden changes in east-west traffic may indicate unauthorized access, network discovery, or an attacker attempting to move laterally toward critical industrial assets. If successful, such activity could disrupt operations, manipulate control processes, or enable broader compromise of the OT environment.",
+        "device_ip_fields": [
+          "dst.ip"
+        ],
+        "enabled": false,
+        "indicator_fields": null,
+        "mitre_classification": "enterprise",
+        "name": "Suspicious East-West DNP3 Activity Indicative of OT Lateral Movement",
+        "primary_attack_id": "T1570",
+        "query_signature": "event_type = 'dnp3' and dnp3:dst.ip  = '198.51.100.130'",
+        "rule_accounts": [
+          {
+            "account_uuid": "00000000-0000-4000-8000-000000000001",
+            "auto_resolution_minutes": null,
+            "detection_count": 0,
+            "detection_muted_count": 0,
+            "detection_resolved_count": 1,
+            "first_seen": "Z",
+            "last_seen": "Z",
+            "muted": false,
+            "muted_comment": null,
+            "muted_timestamp": null,
+            "muted_user_uuid": null,
+            "query_filter": null,
+            "tags": []
+          }
+        ],
+        "run_account_uuids": [
+          "00000000-0000-4000-8000-000000000001"
+        ],
+        "secondary_attack_id": null,
+        "severity": "high",
+        "shared_account_uuids": null,
+        "source_excludes": [
+          "Zscaler"
+        ],
+        "specificity": "technique",
+        "tags": [],
+        "updated": "Z",
+        "updated_user_uuid": "00000000-0000-4000-8000-000000000155",
+        "uuid": "00000000-0000-4000-8000-000000000156"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "auto_resolution_minutes": 10080,
+        "category": "Attack:Exfiltration",
+        "confidence": "moderate",
+        "created": "Z",
+        "created_user_uuid": "00000000-0000-4000-8000-000000000075",
+        "critical_updated": "Z",
+        "description": "This logic is intended to detect data exfiltration by the Trickbot banking trojan. Trickbot attempts to harvest credentials for web sites, primarily for financial institutions. Trickbot typically exfiltrates data to its C2 servers using a self-signed certificate and communicates over non-standard ports such as 447 or 449.\n\nSuch activity may also be indicative of ransomware operations, where attackers exfiltrate data prior to encryption as part of a double-extortion strategy.\n\nFortinet ATR considers this detection to be high severity, as it is indicative of successful malicious code execution and potential compromise of user credentials. Fortinet ATR considers this detection to be moderate confidence because, while it has not been seen to have false positives, certificate subjects are easy to change and impersonate.\n\n### Next Steps\n1. Determine if this is a true positive by:\n   1. Checking the server name indication as most malicious traffic will be directly to a compromised IP address, rather than a domain.\n   2. Checking the impacted asset for other indicators of compromise.\n2. Quarantine the impacted device.\n3. Begin incident response procedures on the impacted device.\n4. Block traffic to attacker infrastructure.\n5. Search for other impacted devices.",
+        "device_ip_fields": [
+          "DEFAULT"
+        ],
+        "enabled": true,
+        "indicator_fields": null,
+        "mitre_classification": "enterprise",
+        "name": "Trickbot Data Exfiltration Over SSL",
+        "primary_attack_id": "T1048.001",
+        "query_signature": "//Trickbot certificate subject and issue fields the same\nssl:subject = \"O=Internet Widgits Pty Ltd,ST=Some-State,C=AU\"\nAND issuer = \"O=Internet Widgits Pty Ltd,ST=Some-State,C=AU\"\n//non-standard destination ports for SSL\nAND dst.port IN (447, 449)\n//outbound traffic\nAND dst.internal = false",
+        "rule_accounts": [
+          {
+            "account_uuid": "00000000-0000-4000-8000-000000000001",
+            "auto_resolution_minutes": null,
+            "detection_count": 2,
+            "detection_muted_count": 0,
+            "detection_resolved_count": 298,
+            "first_seen": "Z",
+            "last_seen": "Z",
+            "muted": false,
+            "muted_comment": null,
+            "muted_timestamp": null,
+            "muted_user_uuid": null,
+            "query_filter": null,
+            "tags": []
+          }
+        ],
+        "run_account_uuids": [
+          "00000000-0000-4000-8000-000000000001"
+        ],
+        "secondary_attack_id": null,
+        "severity": "high",
+        "shared_account_uuids": null,
+        "source_excludes": [
+          "Zscaler"
+        ],
+        "specificity": "tool_implementation",
+        "tags": [],
+        "updated": "Z",
+        "updated_user_uuid": "00000000-0000-4000-8000-000000000155",
+        "uuid": "00000000-0000-4000-8000-000000000038"
+      }
+    ],
+    "sort_by": "updated",
+    "sort_order": "desc",
+    "total_count": 19
+  },
+  "status": 200
+}

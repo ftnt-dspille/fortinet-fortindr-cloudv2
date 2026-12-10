@@ -1,0 +1,22 @@
+{
+  "error": null,
+  "operation": "bulk_get_ip_tracking",
+  "params": {
+    "ip_addresses": "198.51.100.25,198.51.100.26"
+  },
+  "request": {
+    "data": "{\"entities\": [{\"ip\": \"198.51.100.25\"}, {\"ip\": \"198.51.100.26\"}]}",
+    "method": "POST",
+    "params": null,
+    "url": "https://entity.icebrg.io/v2/entity/tracking/bulk/get/ip"
+  },
+  "response": {
+    "entity_tracking_bulk_response": {
+      "dhcp": [],
+      "limit": 0,
+      "offset": 0,
+      "total": 0
+    }
+  },
+  "status": 200
+}

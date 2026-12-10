@@ -1,0 +1,18 @@
+{
+  "error": null,
+  "operation": "get_rule_event_counts",
+  "params": {
+    "rule_uuid": "00000000-0000-4000-8000-000000000003"
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": null,
+    "url": "https://detections.icebrg.io/v1/rules/00000000-0000-4000-8000-000000000003/event_counts"
+  },
+  "response": {
+    "event_counts": [],
+    "result_count": 0
+  },
+  "status": 200
+}

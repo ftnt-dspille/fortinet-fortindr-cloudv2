@@ -1,0 +1,38 @@
+{
+  "error": null,
+  "operation": "get_investigation",
+  "params": {
+    "investigation_uuid": "00000000-0000-4000-8000-000000000079"
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": null,
+    "url": "https://investigation.icebrg.io/v1/investigations/00000000-0000-4000-8000-000000000079"
+  },
+  "response": {
+    "investigation": {
+      "account_uuid": "00000000-0000-4000-8000-000000000001",
+      "complete_query_count": 1,
+      "created": "Z",
+      "created_user_uuid": "00000000-0000-4000-8000-000000000080",
+      "description": "",
+      "elements": [],
+      "error_query_count": 0,
+      "name": "FortiDeceptor Decoy Activity Example User",
+      "private": false,
+      "query_account_uuids": [
+        "00000000-0000-4000-8000-000000000001"
+      ],
+      "queued_query_count": 0,
+      "running_query_count": 0,
+      "status": "open",
+      "total_query_count": 1,
+      "type": "standard",
+      "updated": "Z",
+      "updated_user_uuid": "00000000-0000-4000-8000-000000000080",
+      "uuid": "00000000-0000-4000-8000-000000000079"
+    }
+  },
+  "status": 200
+}

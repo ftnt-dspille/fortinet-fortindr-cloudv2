@@ -1,0 +1,126 @@
+{
+  "error": null,
+  "operation": "get_detected_resolved_counts",
+  "params": {
+    "account_uuid": "00000000-0000-4000-8000-000000000001"
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": {
+      "account_uuid": "00000000-0000-4000-8000-000000000001"
+    },
+    "url": "https://detections.icebrg.io/v1/rules/detected_resolved_counts"
+  },
+  "response": {
+    "detected_resolved_counts": [
+      {
+        "count": 4,
+        "status": "active",
+        "timestamp": "Z"
+      },
+      {
+        "count": 3,
+        "status": "active",
+        "timestamp": "Z"
+      },
+      {
+        "count": 6,
+        "status": "active",
+        "timestamp": "Z"
+      },
+      {
+        "count": 1,
+        "status": "active",
+        "timestamp": "Z"
+      },
+      {
+        "count": 3,
+        "status": "active",
+        "timestamp": "Z"
+      },
+      {
+        "count": 1,
+        "status": "active",
+        "timestamp": "Z"
+      },
+      {
+        "count": 2,
+        "status": "active",
+        "timestamp": "Z"
+      },
+      {
+        "count": 3,
+        "status": "active",
+        "timestamp": "Z"
+      },
+      {
+        "count": 2,
+        "status": "active",
+        "timestamp": "Z"
+      },
+      {
+        "count": 3,
+        "status": "active",
+        "timestamp": "Z"
+      },
+      {
+        "count": 2,
+        "status": "active",
+        "timestamp": "Z"
+      },
+      {
+        "count": 3,
+        "status": "resolved",
+        "timestamp": "Z"
+      },
+      {
+        "count": 2,
+        "status": "resolved",
+        "timestamp": "Z"
+      },
+      {
+        "count": 1,
+        "status": "resolved",
+        "timestamp": "Z"
+      },
+      {
+        "count": 3,
+        "status": "resolved",
+        "timestamp": "Z"
+      },
+      {
+        "count": 5,
+        "status": "resolved",
+        "timestamp": "Z"
+      },
+      {
+        "count": 1,
+        "status": "resolved",
+        "timestamp": "Z"
+      },
+      {
+        "count": 3,
+        "status": "resolved",
+        "timestamp": "Z"
+      },
+      {
+        "count": 2,
+        "status": "resolved",
+        "timestamp": "Z"
+      },
+      {
+        "count": 3,
+        "status": "resolved",
+        "timestamp": "Z"
+      },
+      {
+        "count": 2,
+        "status": "resolved",
+        "timestamp": "Z"
+      }
+    ],
+    "result_count": 21
+  },
+  "status": 200
+}

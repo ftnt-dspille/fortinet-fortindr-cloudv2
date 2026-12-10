@@ -1,0 +1,63 @@
+{
+  "error": null,
+  "operation": "get_devices_with_detection",
+  "params": {
+    "account_uuid": "00000000-0000-4000-8000-000000000001",
+    "limit": 5
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": {
+      "account_uuid": "00000000-0000-4000-8000-000000000001",
+      "limit": 5
+    },
+    "url": "https://detections.icebrg.io/v1/devices"
+  },
+  "response": {
+    "devices": [
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "detections_count": 199,
+        "device_ip": "198.51.100.13",
+        "last_seen": "Z",
+        "threat_score": 85
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "detections_count": 627,
+        "device_ip": "198.51.100.1",
+        "last_seen": "Z",
+        "threat_score": 100
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "detections_count": 1008,
+        "device_ip": "198.51.100.2",
+        "last_seen": "Z",
+        "threat_score": 100
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "detections_count": 17,
+        "device_ip": "198.51.100.45",
+        "last_seen": "Z",
+        "threat_score": 100
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "detections_count": 608,
+        "device_ip": "198.51.100.27",
+        "last_seen": "Z",
+        "threat_score": 100
+      }
+    ],
+    "limit": 5,
+    "offset": 0,
+    "result_count": 5,
+    "sort_by": "last_seen",
+    "sort_order": "desc",
+    "total_count": 7887
+  },
+  "status": 200
+}

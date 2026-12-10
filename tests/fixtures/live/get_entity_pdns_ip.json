@@ -1,0 +1,23 @@
+{
+  "error": null,
+  "operation": "get_entity_pdns",
+  "params": {
+    "entity": "198.51.100.25",
+    "limit": 5
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": {
+      "account_uuid": "00000000-0000-4000-8000-000000000001",
+      "limit": 5
+    },
+    "url": "https://entity.icebrg.io/v1/entity/198.51.100.25/pdns"
+  },
+  "response": {
+    "passivedns": [],
+    "query_type": "ip_address",
+    "result_count": 0
+  },
+  "status": 200
+}

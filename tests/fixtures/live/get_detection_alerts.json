@@ -1,0 +1,761 @@
+{
+  "error": null,
+  "operation": "get_detection_alerts",
+  "params": {
+    "created_end_date": "Z",
+    "created_start_date": "Z",
+    "max_results": 5
+  },
+  "request": {
+    "data": null,
+    "method": "GET",
+    "params": {
+      "account_uuid": "00000000-0000-4000-8000-000000000001",
+      "created_end_date": "Z",
+      "created_start_date": "Z",
+      "include": [
+        "rules",
+        "indicators"
+      ],
+      "limit": 1000,
+      "offset": 0,
+      "sort_by": "first_seen",
+      "sort_order": "asc",
+      "status": [
+        "active"
+      ]
+    },
+    "url": "https://detections.icebrg.io/v1/detections"
+  },
+  "response": {
+    "alerts": [
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "created": "Z",
+        "detection_url": "https://portal.example.com/detections/detection/00000000-0000-4000-8000-000000000013",
+        "device_ip": "198.51.100.3",
+        "event_count": 123,
+        "first_seen": "Z",
+        "hostname": null,
+        "indicators": [
+          {
+            "type": "src.ip",
+            "value": "198.51.100.3"
+          },
+          {
+            "type": "dst.ip",
+            "value": "198.51.100.4"
+          }
+        ],
+        "last_seen": "Z",
+        "mitre_attack_ids": [
+          "T1021"
+        ],
+        "muted": false,
+        "resolution": null,
+        "rule_category": "Attack:Lateral Movement",
+        "rule_confidence": "moderate",
+        "rule_description": "This detection logic is designed to identify attempts to interact with FortiDeceptor VM Decoy systems. FortiDeceptor is a deception technology used to lure and detect attackers by presenting decoy systems that mimic real network assets. The detection focuses on identifying traffic directed towards these decoy systems, which can indicate reconnaissance activities or attempts to exploit the network.\n\nFortiGuard ATR considers this detection to be of high severity, as successful interaction with FortiDeceptor VM Decoys can reveal the presence of an attacker within the network, potentially leading to further exploitation attempts. FortiGuard ATR considers this detection to be of moderate confidence because the signature matches specific patterns associated with traffic to decoy systems, though it may still trigger on legitimate traffic or initial reconnaissance attempts, not just malicious activities.\n\n## Next Steps\n1. Determine if this detection is a true positive by:\n    1. Verifying that the traffic is indeed directed towards a FortiDeceptor VM Decoy.\n    2. Reviewing network logs for any suspicious activity or unauthorized access attempts.\n2. Investigate the network for signs of compromise:\n    1. Examine network logs for unusual traffic patterns or connections.\n    2. Check for unauthorized changes to network configurations or files.\n    3. Look for indicators of data exfiltration or other malicious activities.\n3. If the network is compromised, follow your incident response procedures:\n    1. Isolate the affected systems to prevent further damage.\n    2. Conduct a thorough forensic analysis to understand the scope of the breach.\n    3. Review and update security policies to prevent future incidents.",
+        "rule_name": "FortiDeceptor Decoy Activity",
+        "rule_severity": "high",
+        "rule_signature": "(dst.ip.$tag = \"FortiDeceptor_Domain_Joined_Decoy\" or dst.ip.$tag = \"FortiDeceptor_Decoy\") and src.internal = True",
+        "rule_uuid": "00000000-0000-4000-8000-000000000014",
+        "sensor_id": "sensor-5",
+        "status": "active",
+        "updated": "Z",
+        "username": null,
+        "uuid": "00000000-0000-4000-8000-000000000013"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "created": "Z",
+        "detection_url": "https://portal.example.com/detections/detection/00000000-0000-4000-8000-000000000015",
+        "device_ip": "198.51.100.5",
+        "event_count": 448,
+        "first_seen": "Z",
+        "hostname": null,
+        "indicators": [
+          {
+            "type": "src.ip",
+            "value": "198.51.100.5"
+          },
+          {
+            "type": "dst.ip",
+            "value": "198.51.100.6"
+          },
+          {
+            "type": "dst.ip",
+            "value": "198.51.100.7"
+          },
+          {
+            "type": "dst.ip",
+            "value": "198.51.100.8"
+          },
+          {
+            "type": "dst.ip",
+            "value": "198.51.100.9"
+          },
+          {
+            "type": "dst.ip",
+            "value": "198.51.100.10"
+          }
+        ],
+        "last_seen": "Z",
+        "mitre_attack_ids": [
+          "T1021"
+        ],
+        "muted": false,
+        "resolution": null,
+        "rule_category": "Attack:Lateral Movement",
+        "rule_confidence": "moderate",
+        "rule_description": "This detection logic is designed to identify attempts to interact with FortiDeceptor VM Decoy systems. FortiDeceptor is a deception technology used to lure and detect attackers by presenting decoy systems that mimic real network assets. The detection focuses on identifying traffic directed towards these decoy systems, which can indicate reconnaissance activities or attempts to exploit the network.\n\nFortiGuard ATR considers this detection to be of high severity, as successful interaction with FortiDeceptor VM Decoys can reveal the presence of an attacker within the network, potentially leading to further exploitation attempts. FortiGuard ATR considers this detection to be of moderate confidence because the signature matches specific patterns associated with traffic to decoy systems, though it may still trigger on legitimate traffic or initial reconnaissance attempts, not just malicious activities.\n\n## Next Steps\n1. Determine if this detection is a true positive by:\n    1. Verifying that the traffic is indeed directed towards a FortiDeceptor VM Decoy.\n    2. Reviewing network logs for any suspicious activity or unauthorized access attempts.\n2. Investigate the network for signs of compromise:\n    1. Examine network logs for unusual traffic patterns or connections.\n    2. Check for unauthorized changes to network configurations or files.\n    3. Look for indicators of data exfiltration or other malicious activities.\n3. If the network is compromised, follow your incident response procedures:\n    1. Isolate the affected systems to prevent further damage.\n    2. Conduct a thorough forensic analysis to understand the scope of the breach.\n    3. Review and update security policies to prevent future incidents.",
+        "rule_name": "FortiDeceptor Decoy Activity",
+        "rule_severity": "high",
+        "rule_signature": "(dst.ip.$tag = \"FortiDeceptor_Domain_Joined_Decoy\" or dst.ip.$tag = \"FortiDeceptor_Decoy\") and src.internal = True",
+        "rule_uuid": "00000000-0000-4000-8000-000000000014",
+        "sensor_id": "sensor-1",
+        "status": "active",
+        "updated": "Z",
+        "username": null,
+        "uuid": "00000000-0000-4000-8000-000000000015"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "created": "Z",
+        "detection_url": "https://portal.example.com/detections/detection/00000000-0000-4000-8000-000000000016",
+        "device_ip": "198.51.100.5",
+        "event_count": 2,
+        "first_seen": "Z",
+        "hostname": null,
+        "indicators": [],
+        "last_seen": "Z",
+        "mitre_attack_ids": [],
+        "muted": false,
+        "resolution": null,
+        "rule_category": "Attack:Installation",
+        "rule_confidence": "moderate",
+        "rule_description": "### Mohan example\n-  Ip Post",
+        "rule_name": "Ip Post",
+        "rule_severity": "moderate",
+        "rule_signature": "http:host.ip != null AND method = 'POST' and (http:user_agent NOT MATCHES '.*([Ii][pP][hH][Oo][Nn][Ee]|[Ii][pP][Aa][Dd]|[Dd][Aa][Ll][Vv][Ii][Kk]|[Aa][Nd][Dd][rR][Oo][Ii][Dd]).*')",
+        "rule_uuid": "00000000-0000-4000-8000-000000000017",
+        "sensor_id": "sensor-1",
+        "status": "active",
+        "updated": "Z",
+        "username": null,
+        "uuid": "00000000-0000-4000-8000-000000000016"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "created": "Z",
+        "detection_url": "https://portal.example.com/detections/detection/00000000-0000-4000-8000-000000000018",
+        "device_ip": "198.51.100.11",
+        "event_count": 1,
+        "first_seen": "Z",
+        "hostname": null,
+        "indicators": [],
+        "last_seen": "Z",
+        "mitre_attack_ids": [
+          "T1595",
+          "T1592"
+        ],
+        "muted": false,
+        "resolution": null,
+        "rule_category": "Attack:Discovery",
+        "rule_confidence": "moderate",
+        "rule_description": "This detection identifies abnormal surges in HTTP requests to AI/ML-related APIs by flagging sudden spikes that significantly deviate from established behavioral baselines. A higher confidence score is assigned when an IP address generates unusually high request volumes compared to its own historical usage patterns or relative to peer activity on the same AI/ML service. \n\nSuch anomalous behavior may indicate insider misuse, compromised credentials, automated abuse, ML model evasion attempts, or generative AI jailbreak probing. Because AI/ML APIs can expose sensitive data, detection logic, or internal automation workflows, unexpected connection behavior warrants immediate investigation to determine whether the activity represents unauthorized experimentation, data exfiltration, adversarial testing, or operational malfunction.\n\nFortiGuard ATR team considers this as High severity detection as it can be an early indicator of abuse or compromise, data leaks, cost explosion and financial risks for organizations. \n\nNext Steps\n\n1. Validate Identity & Ownership\n2. Review Request Characteristics\n3. Check for Credential Compromise\n4. Assess Data Exposure Risk\n5. Quarantine the impacted device if the detection turns out to be a true positive.\n6. Begin incident response procedures on the impacted device.",
+        "rule_name": "Suspicious AI/ML API Request Spike Indicative of Potential Insider Threat Activity",
+        "rule_severity": "high",
+        "rule_signature": "observation:observation_uuid = '00000000-0000-4000-8000-000000000020'",
+        "rule_uuid": "00000000-0000-4000-8000-000000000019",
+        "sensor_id": "sensor-1",
+        "status": "active",
+        "updated": "Z",
+        "username": null,
+        "uuid": "00000000-0000-4000-8000-000000000018"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "created": "Z",
+        "detection_url": "https://portal.example.com/detections/detection/00000000-0000-4000-8000-000000000021",
+        "device_ip": "198.51.100.12",
+        "event_count": 1,
+        "first_seen": "Z",
+        "hostname": null,
+        "indicators": [],
+        "last_seen": "Z",
+        "mitre_attack_ids": [
+          "T1036"
+        ],
+        "muted": false,
+        "resolution": null,
+        "rule_category": "Attack:Installation",
+        "rule_confidence": "high",
+        "rule_description": "This detection leverages an unsupervised machine learning\u2013based behavioral model to identify potential rogue or unauthorized BYOD (Bring Your Own Device) assets on the network. The model continuously baselines normal DHCP activity across subnets, including hostname conventions, vendors etc. The underlying logic of behavioral observation goes beyond a simple baseline as it takes into account any BYOD patterns into account based on some keywords such as iphone, ipad etc. and uses different scores to decide between confidence levels ( low vs moderate. No high confidence observations as of this implementation).\n\nBecause DHCP is often one of the earliest observable events when a device joins a network, anomalies in hostname or vendor metadata can indicate unauthorized personal devices, insider risk, spoofed systems, rogue access points, shadow IT infrastructure, or adversarial footholds attempting to blend into trusted segments. In segmented enterprise environments, especially those with production, OT, or data center zones, unexpected DHCP identity characteristics across subnets may signal policy violations,  insider threats, lateral movement staging, or attempts to evade asset inventory controls.\n\nBy using unsupervised learning rather than static rules, this detection adapts to dynamic environments and highlights subtle behavioral deviations that traditional allow/block lists may miss.\n\nNext Steps:\n\n1.  Validate Asset Legitimacy\n2.  Correlate Across Network Telemetry\n3.  Assess Subnet & Segmentation Context\n4.  Quarantine the impacted device.\n5.  Begin incident response procedures on the impacted device.\n",
+        "rule_name": "Anomalous DHCP Hostname and/or Vendor Indicating Potential Rogue Device",
+        "rule_severity": "high",
+        "rule_signature": "observation:observation_uuid  = '00000000-0000-4000-8000-000000000023'",
+        "rule_uuid": "00000000-0000-4000-8000-000000000022",
+        "sensor_id": "sensor-1",
+        "status": "active",
+        "updated": "Z",
+        "username": null,
+        "uuid": "00000000-0000-4000-8000-000000000021"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "created": "Z",
+        "detection_url": "https://portal.example.com/detections/detection/00000000-0000-4000-8000-000000000024",
+        "device_ip": "198.51.100.13",
+        "event_count": 5,
+        "first_seen": "Z",
+        "hostname": null,
+        "indicators": [
+          {
+            "type": "dst.ip",
+            "value": "198.51.100.14"
+          },
+          {
+            "type": "dst.asn.asn_org",
+            "value": "The Constant Company, LLC"
+          },
+          {
+            "type": "http:host",
+            "value": "198.51.100.14:8080"
+          },
+          {
+            "type": "http:uri.uri",
+            "value": "/pscp.exe"
+          },
+          {
+            "type": "http:uri.uri",
+            "value": "/plink.exe"
+          },
+          {
+            "type": "http:response_mimes",
+            "value": "application/x-dosexec"
+          }
+        ],
+        "last_seen": "Z",
+        "mitre_attack_ids": [
+          "T1105",
+          "T1059.001"
+        ],
+        "muted": false,
+        "resolution": null,
+        "rule_category": "Attack:Installation",
+        "rule_confidence": "low",
+        "rule_description": "This logic is intended to detect downloads of executable files with very few HTTP header fields set. This is common among first stage malware downloaders or shellcode, where size is important and many header fields will not be included automatically by an API being used for HTTP requests.\r\n\r\nFortiGuard ATR considers any code execution to be high severity. FortiGuard ATR considers this rule to be low confidence, as installers or updaters will often make similar HTTP requests (see the whitelist included in the detection logic).\r\n\r\n## Next Steps\r\n1. Determine if this detection is a true positive by:\r\n    1. Verifying the dst is not a reputable software distributor.\r\n    2. Examining the downloaded file to verify its maliciousness.\r\n2. Quarantine the impacted device. \r\n3. Begin incident response procedures on the impacted device.\r\n4. Block traffic to attacker infrastructure. \r\n5. Search for other impacted devices. ",
+        "rule_name": "Executable Retrieved with Minimal HTTP Headers",
+        "rule_severity": "high",
+        "rule_signature": "// Most malware downloaded via macro or downloader uses short URI's\r\nhttp:uri.path MATCHES \"/.{0,32}\"\r\n\r\n// No referrer\r\nAND referrer.uri = null\r\n\r\nAND response_mimes IN (\"application/x-dosexec\", \"application/x-mach-o-executable\", \"application/x-executable\")\r\nAND status_code = 200\r\n\r\n// Majority of downloaders use only GET\r\nAND method = \"GET\"\r\n\r\n// No user agent, uncommon\r\nAND user_agent = null\r\n\r\nAND headers.accept = null\r\nAND headers.refresh = null\r\nAND headers.cookie_length IN (0, null)\r\n\r\n// Most malicious downloads are small, < 2MB\r\nAND response_len < 2MB\r\n\r\nAND dst.internal = false\r\n\r\n// Common distribution / update sites\r\nAND host NOT MATCHES \".{0,50}(\\.beyondtrust\\.com|\\.microsoft\\.com|audiochannel\\.net|\\.autodesk\\.com|\\.dell\\.com|\\,windowsupdate.com|\\.hp\\.com|\\.cloudfront\\.net|\\.mozilla\\.org|\\.windows\\.net|\\.dellsupportcenter\\.com|\\.lavasoft\\.com|\\.bytefence\\.com|\\.techsmith\\.com|\\.solidworks.com)\" \r\n\r\n// Various akamai / cdn / hoster / legit software distribution ASNs \r\nAND dst.asn.asn NOT IN (22611, 9891, 4249, 20940, 15133, 6461, 9498, 209, 31976)",
+        "rule_uuid": "00000000-0000-4000-8000-000000000003",
+        "sensor_id": "sensor-3",
+        "status": "active",
+        "updated": "Z",
+        "username": null,
+        "uuid": "00000000-0000-4000-8000-000000000024"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "created": "Z",
+        "detection_url": "https://portal.example.com/detections/detection/00000000-0000-4000-8000-000000000025",
+        "device_ip": "198.51.100.15",
+        "event_count": 8,
+        "first_seen": "Z",
+        "hostname": null,
+        "indicators": [
+          {
+            "type": "dst.ip",
+            "value": "198.51.100.16"
+          },
+          {
+            "type": "http:host",
+            "value": "cdn.ap.bittorrent.com"
+          },
+          {
+            "type": "http:uri.uri",
+            "value": "/control/tags/bt.json"
+          },
+          {
+            "type": "http:user_agent",
+            "value": "BTWebClient/7a3S(44359)"
+          }
+        ],
+        "last_seen": "Z",
+        "mitre_attack_ids": [
+          "T1071"
+        ],
+        "muted": false,
+        "resolution": null,
+        "rule_category": "Posture:Potentially Unauthorized Software or Device",
+        "rule_confidence": "high",
+        "rule_description": "This logic is intended to detect active BitTorrent file sharing clients. BitTorrent is a peer-to-peer (P2P) client commonly used for sharing large files. Having the client installed on a host enables the user to both send and receive files. This activity frequently includes the download or sharing of illegally obtained files, and utilizes organizational resources to perform these activities, putting the company at risk.\r\n\r\nFortiGuard ATR considers BitTorrent activity low severity due to the relatively innocuous nature of the software that is installed. FortiGuard ATR considers this detection high confidence due to the uniqueness of the user agent strings used in HTTP communications by BitTorrent clients. \r\n\r\n## Next Steps \r\n1. Determine if this detection is a true positive by inspecting the affected asset for installed BitTorrent client software.\r\n2. Determine legitimate business need for software.\r\n3. Remove software if unnecessary.",
+        "rule_name": "BitTorrent Client User Agent",
+        "rule_severity": "low",
+        "rule_signature": "(\r\n    http:src.internal = true\r\n    OR http:source IN (\"Zscaler\")\r\n)\r\n\r\n// Not proxied inbound traffic\r\nAND (\r\n    dst.internal = false\r\n)\r\n\r\nAND (\r\n    user_agent IN (\"FDM 3.x\", \"Hydra HttpRequest\")\r\n    OR user_agent LIKE \"BTWebClient%\"\r\n    OR user_agent LIKE \"ACEStream/%\"\r\n    OR user_agent LIKE \"Transmission/%\"\r\n    OR user_agent LIKE \"Azureus%\"\r\n    OR user_agent MATCHES \".*?[tT][oO][rR][rR][eE][nN][tT].*\"\r\n)",
+        "rule_uuid": "00000000-0000-4000-8000-000000000026",
+        "sensor_id": "sensor-3",
+        "status": "active",
+        "updated": "Z",
+        "username": null,
+        "uuid": "00000000-0000-4000-8000-000000000025"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "created": "Z",
+        "detection_url": "https://portal.example.com/detections/detection/00000000-0000-4000-8000-000000000027",
+        "device_ip": "198.51.100.17",
+        "event_count": 3,
+        "first_seen": "Z",
+        "hostname": null,
+        "indicators": [
+          {
+            "type": "dst.ip",
+            "value": "198.51.100.18"
+          },
+          {
+            "type": "http:uri.uri",
+            "value": "/update.hta"
+          },
+          {
+            "type": "http:user_agent",
+            "value": "Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.133 Safari/537.36"
+          },
+          {
+            "type": "http:response_mimes",
+            "value": "text/powershell"
+          },
+          {
+            "type": "http:files.sha256",
+            "value": "63f0fdde330673871c641741a7099c8ba4a764cff4dbe3e49b44a6a5fce7c161"
+          }
+        ],
+        "last_seen": "Z",
+        "mitre_attack_ids": [
+          "T1105"
+        ],
+        "muted": false,
+        "resolution": null,
+        "rule_category": "Attack:Installation",
+        "rule_confidence": "low",
+        "rule_description": "This logic is intended to detect malicious executable binaries and scripts downloaded from Virtual Private Servers (VPSes). Various threat actors use VPSes to deliver payloads and tools to compromised devices. However, the transfer of a malicious executable does not necessarily indicate that an attacker achieved privileged code execution. For example, some exploit kits deliver executable payloads regardless of whether the exploit succeeded.\r\n\r\nFortiGuard ATR considers this activity high severity due to its historical use in both targeted and untargeted attacks. FortiGuard ATR considers this detection low confidence because, while rare, some legitimate services host executable binaries and scripts using VPS providers.\r\n\r\n## Next Steps \r\n1. Determine if this detection is a true positive by: \r\n    1. Checking that the event is not downloading a benign file from a reputable domain. If the domain is reputable, and the resource name is thematically consistent, the detection could be a false positive or a well concealed attack using a compromised domain. \r\n    2. Verifying that the file is malicious in nature. \r\n2. Quarantine the impacted device. \r\n3. Begin incident response procedures on the impacted device. \r\n4. Block traffic to attacker infrastructure. \r\n5. Search for other impacted devices.",
+        "rule_name": "Executable Binary or Script from VPS",
+        "rule_severity": "high",
+        "rule_signature": "// From a select collection of VPS providers.\r\n// To be replaced with intel matching\r\nhttp:dst.asn.asn_org IN (\r\n    \"Choopa, LLC\",\r\n    \"DigitalFyre Internet Solutions, LLC.\",\r\n    \"DigitalOcean, LLC\",\r\n    \"DIGITALOCEAN-ASN\",\r\n    \"Hetzner Online GmbH\",\r\n    \"Host Sailor Ltd.\",\r\n    \"Hosting Solution Ltd.\",\r\n    \"Linode, LLC\",\r\n    \"OVH SAS\",\r\n    \"Relink LTD\",\r\n    \"TimeWeb Ltd.\"\r\n)\r\n                        \r\nAND (\r\n    // Plain executable binaries\r\n    response_mimes LIKE \"%executable%\"\r\n    OR response_mimes LIKE \"%application/x-dosexec%\"\r\n    OR response_mimes LIKE \"%application/x-macbinary%\"\r\n    \r\n    // Commonly malicious\r\n    OR response_mimes LIKE \"%application/x-ms-shortcut%\"\r\n    OR response_mimes LIKE \"%application/vnd.ms-htmlhelp%\"\r\n    \r\n    // System-level scripts\r\n    OR response_mimes LIKE \"%text/x-msdos-batch%\"\r\n    OR response_mimes LIKE \"%x-shellscript%\"\r\n    \r\n    // Filetypes not yet positively classified by FileTyper over binary content.\r\n    // Instead match by extension (also to be obviated by future FileTyper features)\r\n    OR (\r\n        status_code >= 200\r\n        AND status_code <= 300\r\n        AND response_len > 0\r\n        AND uri.path MATCHES \".*\\.([hH][tT][aA]|[vV][bB][sS]|[pP][sS]1|[jJ][sS][eE]|[wW][sS][fF]|[mM][sS][iI])\"\r\n    )\r\n) \r\n\r\n// Allowlist known benign\r\nAND host.domain NOT IN (\r\n    // Wireless HDMI / Digital Signage application\r\n    \"eu-1-downloads.airtame.com\",\r\n    // Notepad++ source code editor\r\n    \"notepad-plus-plus.org\"\r\n)\r\nAND host.domain NOT LIKE \"%.wireshark.org\"\r\nAND response_mimes NOT IN (\"application/x-alliant-executable\", \"application/x-alpha-executable\")",
+        "rule_uuid": "00000000-0000-4000-8000-000000000028",
+        "sensor_id": "sensor-3",
+        "status": "active",
+        "updated": "Z",
+        "username": null,
+        "uuid": "00000000-0000-4000-8000-000000000027"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "created": "Z",
+        "detection_url": "https://portal.example.com/detections/detection/00000000-0000-4000-8000-000000000029",
+        "device_ip": "198.51.100.17",
+        "event_count": 164,
+        "first_seen": "Z",
+        "hostname": null,
+        "indicators": [
+          {
+            "type": "dst.ip",
+            "value": "198.51.100.19"
+          },
+          {
+            "type": "dst.ip",
+            "value": "198.51.100.20"
+          }
+        ],
+        "last_seen": "Z",
+        "mitre_attack_ids": [
+          "T1071"
+        ],
+        "muted": false,
+        "resolution": null,
+        "rule_category": "Attack:Command and Control",
+        "rule_confidence": "moderate",
+        "rule_description": "This detection logic is designed to identify internal hosts that are attempting to communicate with domains on the FTNT Botnet Domain List. The query excludes DNS and Suricata events due to the potential for noise. For HTTP events, it only alerts when the HTTP response status is 200. For SSL/TLS events, it only alerts when the session includes a Server Name Indication (SNI) value. This intel feed is regularly updated from Fortinet products and contains domains for known command-and-control activity. Even when the connection is not fully established, the originating host should still be investigated, as the attempted communication may indicate malicious or unauthorized activity.\r\n\r\nFortiGuard ATR considers this detection to be high severity, as malicious communications to known botnet domains can enable data exfiltration, remote control, or further compromise. FortiGuard ATR considers this detection to be moderate confidence, as the indicator set is based on known bad domain list but may also match legitimate traffic to similar domain names. \r\n\r\n## Next Steps  \r\n1. Determine if the detection is a true positive by verifying whether the internal host should be contacting these domains.  \r\n2. Quarantine or isolate the host if malicious communication is confirmed.  \r\n3. Conduct an incident response investigation to assess scope and impact.  \r\n4. Block or filter traffic to the identified botnet domains until a definitive assessment is made.",
+        "rule_name": "Fortinet Botnet Domain Intel Match Moderate Confidence",
+        "rule_severity": "high",
+        "rule_signature": "// Look for outbound traffic \r\nsrc.internal = true\r\n\r\n// Look for events with matching hits from Fortinet's Botnet Domain List\r\nAND intel {\r\n    intel.feed = \"FTNT Botnet Domain List\"\r\n    AND intel.severity = \"high\"\r\n    AND intel.confidence = \"moderate\"\r\n}\r\n\r\n// If the event is HTTP, it should have a status code of 200 \r\nAND (\r\n    event_type != 'http'\r\n    OR http:status_code = 200\r\n)\r\n\r\n// If the event is SSL, it should have an SNI field which is not null\r\nAND (\r\n    event_type != 'ssl'\r\n    OR ssl:server_name_indication != null\r\n)\r\n\r\n// Exclude DNS events\r\nAND event_type != 'dns'\r\n\r\n// Exclude Suricata events\r\nAND event_type != 'suricata'\r\n\r\n// Exclude SMTP\r\nAND event_type != 'smtp'\r\n\r\n// Exclude DPI events\r\nAND event_type != 'dpi'\r\n\r\n// Exclude VPC flow events\r\nAND event_type != 'vpc_flow'",
+        "rule_uuid": "00000000-0000-4000-8000-000000000030",
+        "sensor_id": "sensor-3",
+        "status": "active",
+        "updated": "Z",
+        "username": null,
+        "uuid": "00000000-0000-4000-8000-000000000029"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "created": "Z",
+        "detection_url": "https://portal.example.com/detections/detection/00000000-0000-4000-8000-000000000031",
+        "device_ip": "198.51.100.17",
+        "event_count": 1,
+        "first_seen": "Z",
+        "hostname": null,
+        "indicators": [
+          {
+            "type": "dst.ip",
+            "value": "198.51.100.21"
+          },
+          {
+            "type": "dst.asn.asn_org",
+            "value": "The Constant Company, LLC"
+          },
+          {
+            "type": "http:host",
+            "value": "cloud-storage.world:8080"
+          },
+          {
+            "type": "http:uri.uri",
+            "value": "/lock.exe"
+          },
+          {
+            "type": "http:response_mimes",
+            "value": "application/x-dosexec"
+          }
+        ],
+        "last_seen": "Z",
+        "mitre_attack_ids": [
+          "T1105",
+          "T1059.001"
+        ],
+        "muted": false,
+        "resolution": null,
+        "rule_category": "Attack:Installation",
+        "rule_confidence": "low",
+        "rule_description": "This logic is intended to detect downloads of executable files with very few HTTP header fields set. This is common among first stage malware downloaders or shellcode, where size is important and many header fields will not be included automatically by an API being used for HTTP requests.\r\n\r\nFortiGuard ATR considers any code execution to be high severity. FortiGuard ATR considers this rule to be low confidence, as installers or updaters will often make similar HTTP requests (see the whitelist included in the detection logic).\r\n\r\n## Next Steps\r\n1. Determine if this detection is a true positive by:\r\n    1. Verifying the dst is not a reputable software distributor.\r\n    2. Examining the downloaded file to verify its maliciousness.\r\n2. Quarantine the impacted device. \r\n3. Begin incident response procedures on the impacted device.\r\n4. Block traffic to attacker infrastructure. \r\n5. Search for other impacted devices. ",
+        "rule_name": "Executable Retrieved with Minimal HTTP Headers",
+        "rule_severity": "high",
+        "rule_signature": "// Most malware downloaded via macro or downloader uses short URI's\r\nhttp:uri.path MATCHES \"/.{0,32}\"\r\n\r\n// No referrer\r\nAND referrer.uri = null\r\n\r\nAND response_mimes IN (\"application/x-dosexec\", \"application/x-mach-o-executable\", \"application/x-executable\")\r\nAND status_code = 200\r\n\r\n// Majority of downloaders use only GET\r\nAND method = \"GET\"\r\n\r\n// No user agent, uncommon\r\nAND user_agent = null\r\n\r\nAND headers.accept = null\r\nAND headers.refresh = null\r\nAND headers.cookie_length IN (0, null)\r\n\r\n// Most malicious downloads are small, < 2MB\r\nAND response_len < 2MB\r\n\r\nAND dst.internal = false\r\n\r\n// Common distribution / update sites\r\nAND host NOT MATCHES \".{0,50}(\\.beyondtrust\\.com|\\.microsoft\\.com|audiochannel\\.net|\\.autodesk\\.com|\\.dell\\.com|\\,windowsupdate.com|\\.hp\\.com|\\.cloudfront\\.net|\\.mozilla\\.org|\\.windows\\.net|\\.dellsupportcenter\\.com|\\.lavasoft\\.com|\\.bytefence\\.com|\\.techsmith\\.com|\\.solidworks.com)\" \r\n\r\n// Various akamai / cdn / hoster / legit software distribution ASNs \r\nAND dst.asn.asn NOT IN (22611, 9891, 4249, 20940, 15133, 6461, 9498, 209, 31976)",
+        "rule_uuid": "00000000-0000-4000-8000-000000000003",
+        "sensor_id": "sensor-3",
+        "status": "active",
+        "updated": "Z",
+        "username": null,
+        "uuid": "00000000-0000-4000-8000-000000000031"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "created": "Z",
+        "detection_url": "https://portal.example.com/detections/detection/00000000-0000-4000-8000-000000000032",
+        "device_ip": "198.51.100.22",
+        "event_count": 1,
+        "first_seen": "Z",
+        "hostname": null,
+        "indicators": [],
+        "last_seen": "Z",
+        "mitre_attack_ids": [],
+        "muted": false,
+        "resolution": null,
+        "rule_category": "Attack:Command and Control",
+        "rule_confidence": "moderate",
+        "rule_description": "This logic is intended to detect the banking trojan, IcedID. As is typical of banking trojans, it hooks into users' browser sessions and can take screenshots in order to steal credentials for financial institutions. It is typically loaded as a second-stage payload by Emotet.\n\nFortinet ATR considers IcedID high severity due to the level of access it grants malicious actors to both the environment and information. Fortinet ATR considers this detection moderate confidence due to the uniqueness of the URI.\n\n## Next Steps\n1. Determine if this detection is a true positive by:\n   1. Checking for TLS connections from the same source to a server (generally the same server as the HTTP connections) using a self-signed certificate containing strings consisting of apparently random english words in place of a meaningful Common Name, Organizational Unit, and Organization.\n   2. Checking the affected asset for additional signs of compromise.\n2. Quarantine the impacted device.\n3. Begin incident response procedures on the impacted device.\n4. Block traffic to attacker infrastructure.\n5. Search for other impacted devices.",
+        "rule_name": "IcedID Banking Trojan Traffic",
+        "rule_severity": "high",
+        "rule_signature": "// Outbound traffic\nhttp: src.internal = true\nAND (\n    // Proxied traffic\n    dst.internal != true\n    OR uri.scheme != null \n)\n\nAND method = \"GET\"\nAND uri.path LIKE \"/%.php\"\nAND uri.query MATCHES \"[A-F0-9]{16}\"\n\n// Change to SSL\nAND status_code = 101",
+        "rule_uuid": "00000000-0000-4000-8000-000000000033",
+        "sensor_id": "sensor-3",
+        "status": "active",
+        "updated": "Z",
+        "username": null,
+        "uuid": "00000000-0000-4000-8000-000000000032"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "created": "Z",
+        "detection_url": "https://portal.example.com/detections/detection/00000000-0000-4000-8000-000000000034",
+        "device_ip": "198.51.100.22",
+        "event_count": 5,
+        "first_seen": "Z",
+        "hostname": null,
+        "indicators": [
+          {
+            "type": "dst.ip",
+            "value": "198.51.100.23"
+          },
+          {
+            "type": "http:host",
+            "value": "198.51.100.23"
+          },
+          {
+            "type": "http:uri.uri",
+            "value": "/sw.exe"
+          },
+          {
+            "type": "http:files.sha256",
+            "value": "13c1c443ae284f866e629e0c7492f8a363fca939bcb66a011e13859d3a36cb15"
+          }
+        ],
+        "last_seen": "Z",
+        "mitre_attack_ids": [
+          "T1105"
+        ],
+        "muted": false,
+        "resolution": null,
+        "rule_category": "Attack:Installation",
+        "rule_confidence": "moderate",
+        "rule_description": "This logic is intended to detect malicious executable binaries and scripts downloaded over HTTP from a server referenced by IP (i.e., Dotted Quad). Instead of domain names, threat actors sometimes use hardcoded IPs for communication between compromised devices and attacker infrastructure. When using hardcoded IPs with HTTP, the IP will be present in the Host header field instead of a domain name.\r\n\r\nNote that the transfer of a malicious executable does not necessarily indicate that an attacker achieved privileged code execution. For example, some exploit kits deliver executable payloads regardless of whether the exploit succeeded. \r\n\r\nFortiGuard ATR considers this activity moderate severity due to its historical use in both targeted and untargeted attacks. FortiGuard ATR considers this detection moderate confidence because, while rare, some legitimate services host executable binaries and scripts via hardcoded IPs. \r\n\r\n## Next Steps \r\n1. Determine if this detection is a true positive by: \r\n    1. Checking that the downloaded file is not a benign file from a reputable service.\r\n    2. Verifying that the file is malicious in nature. \r\n2. Determine if the file was executed on the impacted asset.\r\n3. Quarantine the impacted device. \r\n4. Begin incident response procedures on the impacted device. \r\n5. Block traffic to attacker infrastructure. \r\n6. Search for other impacted devices.",
+        "rule_name": "Executable Binary or Script Downloaded from Dotted Quad",
+        "rule_severity": "moderate",
+        "rule_signature": "event_type IN (\"http\", \"zscaler_web\")\nAND dst.internal = false\n// Remove Sophos antivirus\nAND uri.path NOT LIKE \"/SophosUpdate/%\"\n// Remove Kaspersky antivirus\nAND uri.uri NOT LIKE \"%updates/kdb%\"\nAND uri.uri NOT LIKE \"%xml.dif%\"\n// Remove Kaspersky Update\nAND uri.uri NOT LIKE \"%xml.klz\"\nAND user_agent NOT MATCHES \"\\@[a-zA-Z0-9]{20}\"\nAND uri.uri NOT LIKE \"%dat.wsf\"\n// Remove Windows Update CDN\nAND uri.uri NOT LIKE \"%cacheHostOrigin=%.windowsupdate.com\"\nAND uri.uri NOT LIKE \"%cacheHostOrigin=%.microsoft.com\"\nAND uri.uri NOT LIKE \"%cacheHostOrigin=%.office.net\"\n// Remove Fortinet device updates\nAND user_agent NOT LIKE \"%FCT %\"\nAND (\n    (\n        // Select HTTP dotted-quad requests to an external server\n        http:host.ip != null\n        AND (\n            (\n                // Executable Binaries or Scripts (x-alliant-executable is not reliable)\n                response_mimes LIKE \"%executable%\"\n                AND response_mimes != \"application/x-alliant-executable\"\n            )\n            OR response_mimes LIKE \"%application/x-dosexec%\"\n            OR response_mimes LIKE \"%application/x-macbinary%\"\n            // Commonly malicious\n            OR response_mimes LIKE \"%application/x-ms-shortcut%\"\n            OR response_mimes LIKE \"%application/vnd.ms-htmlhelp%\"\n            // System-level scripts\n            OR response_mimes LIKE \"%text/x-msdos-batch%\"\n            OR response_mimes LIKE \"%x-shellscript%\"\n            OR (\n                // Filetypes not yet positively classified by FileTyper over binary content.\n                // Instead match by extension (also to be obviated by future FileTyper features)\n                status_code >= 200\n                AND status_code <= 300\n                AND response_len > 0\n                AND uri.path MATCHES \".*\\.([hH][tT][aA]|[vV][bB][sS]|[pP][sS]1|[jJ][sS][eE]|[wW][sS][fF]|[mM][sS][iI])\"\n            )\n        )\n        // Remove Kaspersky Update\n        // /updates/sw2/mod/i386/win/klavasyswatch.dll\n        AND uri.uri NOT LIKE \"/updates/%/mod/%/klavasyswatch.dll\"\n        AND uri.uri != \"/fdsupdate\"\n    )\n    OR (\n        zscaler_web:host MATCHES \"^(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])(\\.(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])){3}$\"\n        AND status_code >= 200\n        AND status_code <= 300\n        AND response_len > 0\n        AND uri.path MATCHES \".*\\.([hH][tT][aA]|[vV][bB][sS]|[pP][sS]1|[jJ][sS][eE]|[wW][sS][fF]|[mM][sS][iI])\"\n        AND (\n            uri.path NOT LIKE \"/updates/%/mod/%/klavasyswatch.dll\"\n            OR uri.query != null\n        )\n        AND (\n            uri.path != \"/fdsupdate\"\n            OR uri.query != null\n        )\n    )\n)",
+        "rule_uuid": "00000000-0000-4000-8000-000000000010",
+        "sensor_id": "sensor-3",
+        "status": "active",
+        "updated": "Z",
+        "username": null,
+        "uuid": "00000000-0000-4000-8000-000000000034"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "created": "Z",
+        "detection_url": "https://portal.example.com/detections/detection/00000000-0000-4000-8000-000000000035",
+        "device_ip": "198.51.100.22",
+        "event_count": 4,
+        "first_seen": "Z",
+        "hostname": null,
+        "indicators": [],
+        "last_seen": "Z",
+        "mitre_attack_ids": [],
+        "muted": false,
+        "resolution": null,
+        "rule_category": "Attack:Installation",
+        "rule_confidence": "low",
+        "rule_description": "This logic is intended to detect the banking trojan, Emotet. This trojan is typically loaded as a second-stage payload by other malware\n\nFortinet ATR considers Emotet high severity due to the level of access it grants malicious actors to both the environment and information. Fortinet ATR considers this detection low confidence as the detection logic may be triggered by a non-standard executable download\n\n### Next Steps\n1. Determine if this detection is a true positive by:\n   1. Checking for TLS connections from the same source to a server (generally the same server as the HTTP connections) using a self-signed certificate containing strings consisting of apparently random english words in place of a meaningful Common Name, Organizational Unit, and Organization.\n   2. Checking the affected asset for additional signs of compromise.\n2. Quarantine the impacted device.\n3. Begin incident response procedures on the impacted device.\n4. Block traffic to attacker infrastructure.\n5. Search for other impacted devices.",
+        "rule_name": "Emotet Banking Trojan Download",
+        "rule_severity": "high",
+        "rule_signature": "//Successful outbound GET request to dotted quad\ndst.internal=false AND method = 'GET' AND status_code = 200 AND http:host.ip != null AND\n//Executable\nheaders.content_type = 'application/octet-stream' AND response_mimes = 'application/x-dosexec' AND  \n//Missing user agent\nuser_agent=NULL",
+        "rule_uuid": "00000000-0000-4000-8000-000000000036",
+        "sensor_id": "sensor-3",
+        "status": "active",
+        "updated": "Z",
+        "username": null,
+        "uuid": "00000000-0000-4000-8000-000000000035"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "created": "Z",
+        "detection_url": "https://portal.example.com/detections/detection/00000000-0000-4000-8000-000000000037",
+        "device_ip": "198.51.100.22",
+        "event_count": 1,
+        "first_seen": "Z",
+        "hostname": null,
+        "indicators": [],
+        "last_seen": "Z",
+        "mitre_attack_ids": [
+          "T1048.001"
+        ],
+        "muted": false,
+        "resolution": null,
+        "rule_category": "Attack:Exfiltration",
+        "rule_confidence": "moderate",
+        "rule_description": "This logic is intended to detect data exfiltration by the Trickbot banking trojan. Trickbot attempts to harvest credentials for web sites, primarily for financial institutions. Trickbot typically exfiltrates data to its C2 servers using a self-signed certificate and communicates over non-standard ports such as 447 or 449.\n\nSuch activity may also be indicative of ransomware operations, where attackers exfiltrate data prior to encryption as part of a double-extortion strategy.\n\nFortinet ATR considers this detection to be high severity, as it is indicative of successful malicious code execution and potential compromise of user credentials. Fortinet ATR considers this detection to be moderate confidence because, while it has not been seen to have false positives, certificate subjects are easy to change and impersonate.\n\n### Next Steps\n1. Determine if this is a true positive by:\n   1. Checking the server name indication as most malicious traffic will be directly to a compromised IP address, rather than a domain.\n   2. Checking the impacted asset for other indicators of compromise.\n2. Quarantine the impacted device.\n3. Begin incident response procedures on the impacted device.\n4. Block traffic to attacker infrastructure.\n5. Search for other impacted devices.",
+        "rule_name": "Trickbot Data Exfiltration Over SSL",
+        "rule_severity": "high",
+        "rule_signature": "//Trickbot certificate subject and issue fields the same\nssl:subject = \"O=Internet Widgits Pty Ltd,ST=Some-State,C=AU\"\nAND issuer = \"O=Internet Widgits Pty Ltd,ST=Some-State,C=AU\"\n//non-standard destination ports for SSL\nAND dst.port IN (447, 449)\n//outbound traffic\nAND dst.internal = false",
+        "rule_uuid": "00000000-0000-4000-8000-000000000038",
+        "sensor_id": "sensor-3",
+        "status": "active",
+        "updated": "Z",
+        "username": null,
+        "uuid": "00000000-0000-4000-8000-000000000037"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "created": "Z",
+        "detection_url": "https://portal.example.com/detections/detection/00000000-0000-4000-8000-000000000009",
+        "device_ip": "198.51.100.2",
+        "event_count": 1,
+        "first_seen": "Z",
+        "hostname": null,
+        "indicators": [
+          {
+            "type": "dst.ip",
+            "value": "198.51.100.24"
+          },
+          {
+            "type": "http:host",
+            "value": "198.51.100.24"
+          },
+          {
+            "type": "http:uri.uri",
+            "value": "/files/l/default"
+          },
+          {
+            "type": "http:user_agent",
+            "value": "Wget/1.19.1 (linux-gnu)"
+          }
+        ],
+        "last_seen": "Z",
+        "mitre_attack_ids": [
+          "T1105"
+        ],
+        "muted": false,
+        "resolution": null,
+        "rule_category": "Attack:Installation",
+        "rule_confidence": "moderate",
+        "rule_description": "This logic is intended to detect malicious executable binaries and scripts downloaded over HTTP from a server referenced by IP (i.e., Dotted Quad). Instead of domain names, threat actors sometimes use hardcoded IPs for communication between compromised devices and attacker infrastructure. When using hardcoded IPs with HTTP, the IP will be present in the Host header field instead of a domain name.\r\n\r\nNote that the transfer of a malicious executable does not necessarily indicate that an attacker achieved privileged code execution. For example, some exploit kits deliver executable payloads regardless of whether the exploit succeeded. \r\n\r\nFortiGuard ATR considers this activity moderate severity due to its historical use in both targeted and untargeted attacks. FortiGuard ATR considers this detection moderate confidence because, while rare, some legitimate services host executable binaries and scripts via hardcoded IPs. \r\n\r\n## Next Steps \r\n1. Determine if this detection is a true positive by: \r\n    1. Checking that the downloaded file is not a benign file from a reputable service.\r\n    2. Verifying that the file is malicious in nature. \r\n2. Determine if the file was executed on the impacted asset.\r\n3. Quarantine the impacted device. \r\n4. Begin incident response procedures on the impacted device. \r\n5. Block traffic to attacker infrastructure. \r\n6. Search for other impacted devices.",
+        "rule_name": "Executable Binary or Script Downloaded from Dotted Quad",
+        "rule_severity": "moderate",
+        "rule_signature": "event_type IN (\"http\", \"zscaler_web\")\nAND dst.internal = false\n// Remove Sophos antivirus\nAND uri.path NOT LIKE \"/SophosUpdate/%\"\n// Remove Kaspersky antivirus\nAND uri.uri NOT LIKE \"%updates/kdb%\"\nAND uri.uri NOT LIKE \"%xml.dif%\"\n// Remove Kaspersky Update\nAND uri.uri NOT LIKE \"%xml.klz\"\nAND user_agent NOT MATCHES \"\\@[a-zA-Z0-9]{20}\"\nAND uri.uri NOT LIKE \"%dat.wsf\"\n// Remove Windows Update CDN\nAND uri.uri NOT LIKE \"%cacheHostOrigin=%.windowsupdate.com\"\nAND uri.uri NOT LIKE \"%cacheHostOrigin=%.microsoft.com\"\nAND uri.uri NOT LIKE \"%cacheHostOrigin=%.office.net\"\n// Remove Fortinet device updates\nAND user_agent NOT LIKE \"%FCT %\"\nAND (\n    (\n        // Select HTTP dotted-quad requests to an external server\n        http:host.ip != null\n        AND (\n            (\n                // Executable Binaries or Scripts (x-alliant-executable is not reliable)\n                response_mimes LIKE \"%executable%\"\n                AND response_mimes != \"application/x-alliant-executable\"\n            )\n            OR response_mimes LIKE \"%application/x-dosexec%\"\n            OR response_mimes LIKE \"%application/x-macbinary%\"\n            // Commonly malicious\n            OR response_mimes LIKE \"%application/x-ms-shortcut%\"\n            OR response_mimes LIKE \"%application/vnd.ms-htmlhelp%\"\n            // System-level scripts\n            OR response_mimes LIKE \"%text/x-msdos-batch%\"\n            OR response_mimes LIKE \"%x-shellscript%\"\n            OR (\n                // Filetypes not yet positively classified by FileTyper over binary content.\n                // Instead match by extension (also to be obviated by future FileTyper features)\n                status_code >= 200\n                AND status_code <= 300\n                AND response_len > 0\n                AND uri.path MATCHES \".*\\.([hH][tT][aA]|[vV][bB][sS]|[pP][sS]1|[jJ][sS][eE]|[wW][sS][fF]|[mM][sS][iI])\"\n            )\n        )\n        // Remove Kaspersky Update\n        // /updates/sw2/mod/i386/win/klavasyswatch.dll\n        AND uri.uri NOT LIKE \"/updates/%/mod/%/klavasyswatch.dll\"\n        AND uri.uri != \"/fdsupdate\"\n    )\n    OR (\n        zscaler_web:host MATCHES \"^(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])(\\.(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])){3}$\"\n        AND status_code >= 200\n        AND status_code <= 300\n        AND response_len > 0\n        AND uri.path MATCHES \".*\\.([hH][tT][aA]|[vV][bB][sS]|[pP][sS]1|[jJ][sS][eE]|[wW][sS][fF]|[mM][sS][iI])\"\n        AND (\n            uri.path NOT LIKE \"/updates/%/mod/%/klavasyswatch.dll\"\n            OR uri.query != null\n        )\n        AND (\n            uri.path != \"/fdsupdate\"\n            OR uri.query != null\n        )\n    )\n)",
+        "rule_uuid": "00000000-0000-4000-8000-000000000010",
+        "sensor_id": "sensor-3",
+        "status": "active",
+        "updated": "Z",
+        "username": null,
+        "uuid": "00000000-0000-4000-8000-000000000009"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "created": "Z",
+        "detection_url": "https://portal.example.com/detections/detection/00000000-0000-4000-8000-000000000011",
+        "device_ip": "198.51.100.2",
+        "event_count": 1,
+        "first_seen": "Z",
+        "hostname": null,
+        "indicators": [
+          {
+            "type": "dst.ip",
+            "value": "198.51.100.24"
+          },
+          {
+            "type": "http:host",
+            "value": "198.51.100.24"
+          },
+          {
+            "type": "http:uri.uri",
+            "value": "/files/l/default"
+          },
+          {
+            "type": "http:user_agent",
+            "value": "Wget/1.19.1 (linux-gnu)"
+          }
+        ],
+        "last_seen": "Z",
+        "mitre_attack_ids": [
+          "T1105"
+        ],
+        "muted": false,
+        "resolution": null,
+        "rule_category": "Attack:Installation",
+        "rule_confidence": "low",
+        "rule_description": "This logic is intended to detect malicious executable binaries or scripts downloaded over HTTP using cURL or Wget. Both utilities are common to *nix operating systems, and used legitimately to download files. However, some threat actors use these utilities to download tools for post-exploitation usage.\r\n\r\nFortiGuard ATR considers this activity high severity because it implies that an attacker has achieved code execution on the impacted device. FortiGuard ATR considers this detection low confidence because, while it is uncommon for executable binaries and scripts to be downloaded using cURL or Wget, it does occur in benign activity. \r\n\r\n## Next Steps \r\n1. Determine if this detection is a true positive by: \r\n    1. Checking that the HTTP event is not downloading a benign file from a reputable domain. If the domain is reputable, and the resource name is thematically consistent, the detection could be a false positive or a well concealed attack using a compromised domain. \r\n    2. Verifying that the downloaded executable is malicious in nature. \r\n2. Quarantine the impacted device. \r\n3. Begin incident response procedures on the impacted device.\r\n4. Block traffic to attacker infrastructure. \r\n5. Search for other impacted devices.",
+        "rule_name": "Executable Binary or Script Download via Wget or cURL",
+        "rule_severity": "high",
+        "rule_signature": "// User Agent is Wget or cURL\r\nhttp:user_agent MATCHES \"([wW][gG][eE][tT]|[cC][uU][rR][lL]).*\"\r\n\r\n// Internal downloading from external\r\nAND src.internal = true\r\nAND (\r\n    dst.internal = false\r\n    OR (\r\n        // Not internal IP address\r\n        host.internal != true\r\n        // Proxied traffic\r\n        AND uri.scheme != null\r\n    )\r\n)\r\n\r\nAND (\r\n    // Plain executable binaries\r\n    response_mime LIKE \"%executable%\" \r\n    OR response_mime LIKE \"%application/x-dosexec%\" \r\n    OR response_mime LIKE \"%application/x-macbinary%\" \r\n\r\n    // Commonly malicious\r\n    OR response_mime LIKE \"%application/x-ms-shortcut%\" \r\n    OR response_mime LIKE \"%application/vnd.ms-htmlhelp%\" \r\n\r\n    // System-level scripts\r\n    OR response_mime LIKE \"%text/x-msdos-batch%\" \r\n    OR response_mime LIKE \"%x-shellscript%\" \r\n\r\n    // Filetypes not yet positively classified by FileTyper over binary content.\r\n    // Instead match by extension (also to be obviated by future FileTyper features)\r\n    OR (\r\n        status_code >= 200\r\n        AND status_code <= 300\r\n        AND response_len > 0\r\n        AND (\r\n            uri.path MATCHES \".*\\.([hH][tT][aA]|[vV][bB][sS]|[pP][sS]1|[jJ][sS][eE]|[wW][sS][fF]|[mM][sS][iI])\"\r\n            OR uri.query MATCHES \".*\\.([hH][tT][aA]|[vV][bB][sS]|[pP][sS]1|[jJ][sS][eE]|[wW][sS][fF]|[mM][sS][iI])(&.+)?\"\r\n        )\r\n    )\r\n)\r\n\r\n// Ignore some well-known sources that push down executable content\r\nAND http:host.domain NOT LIKE \"%.nodesource.com\" \r\nAND http:host.domain NOT LIKE \"%.chef.io\" \r\nAND http:host.domain NOT LIKE \"%.cloudera.com\" \r\nAND http:host.domain NOT LIKE \"%.oracle.com\" \r\nAND http:host.domain NOT LIKE \"%.microsoft.com\" \r\nAND http:host.domain NOT LIKE \"%.windowsupdate.com\" \r\nAND http:host.domain NOT LIKE \"%.dell.com\" \r\nAND http:host.domain NOT LIKE \"%.sourceforge.net\" \r\nAND http:host.domain NOT LIKE \"%.portableapps.com\" \r\nAND http:host.domain NOT LIKE \"%.virtualbox.org\"\r\nAND http:host.domain != \"cygwin.com\"",
+        "rule_uuid": "00000000-0000-4000-8000-000000000012",
+        "sensor_id": "sensor-3",
+        "status": "active",
+        "updated": "Z",
+        "username": null,
+        "uuid": "00000000-0000-4000-8000-000000000011"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "created": "Z",
+        "detection_url": "https://portal.example.com/detections/detection/00000000-0000-4000-8000-000000000006",
+        "device_ip": "198.51.100.2",
+        "event_count": 10,
+        "first_seen": "Z",
+        "hostname": null,
+        "indicators": [],
+        "last_seen": "Z",
+        "mitre_attack_ids": [],
+        "muted": false,
+        "resolution": null,
+        "rule_category": "Attack:Command and Control",
+        "rule_confidence": "moderate",
+        "rule_description": "This detection is intended to detect the CKnife Java client interacting with a CKnife Webshell backdoor. CKnife Webshell is commonly used by attackers to establish backdoors on external-facing web servers with unpatched vulnerabilities. CKnife is typically inserted as a PHP or ASPX page on the impacted asset, and accessed via a Java client.\n\nFortiGuard ATR considers this detection high severity, as it is indicative of successful malicious code execution on an external-facing server. This detection is considered moderate confidence, as it may coincidentally match similar traffic from uncommon devices or scanners.\n\n### Next Steps\n1. Determine if this detection is a true positive by:\n   1. Validating that the webpage in the detection exists, is unauthorized, and contains webshell functionality.\n   2. Validating that the external entity interacting with the device is unknown or unauthorized.\n   3. Inspecting traffic or logs to see if interaction with this webpage is uncommon and recent.\n3. Quarantine the impacted device.\n4. Begin incident response procedures on the impacted device.\n5. Block traffic from attacker infrastructure.\n6. Search traffic or logs from the infected web server to identify potential lateral movement by the attackers.",
+        "rule_name": "CKnife Webshell Activity",
+        "rule_severity": "high",
+        "rule_signature": "// Successful external -> internal HTTP POST request\nhttp:src.internal = false \nAND dst.internal = true \nAND method = \"POST\" \nAND status_code = 200 \n\n// CKnife only supports .php and .aspx filetypes\nAND uri.path MATCHES \".*(\\.php|\\.aspx)\"\nAND uri.query = null\n\n// The CKnife client uses a Java user agent by default\nAND user_agent LIKE 'Java%'\n\n// CKnife responses are plain text (not HTML)\nAND response_mime = \"text/plain\"",
+        "rule_uuid": "00000000-0000-4000-8000-000000000007",
+        "sensor_id": "sensor-3",
+        "status": "active",
+        "updated": "Z",
+        "username": null,
+        "uuid": "00000000-0000-4000-8000-000000000006"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "created": "Z",
+        "detection_url": "https://portal.example.com/detections/detection/00000000-0000-4000-8000-000000000004",
+        "device_ip": "198.51.100.2",
+        "event_count": 1,
+        "first_seen": "Z",
+        "hostname": null,
+        "indicators": [],
+        "last_seen": "Z",
+        "mitre_attack_ids": [],
+        "muted": false,
+        "resolution": null,
+        "rule_category": "Attack:Discovery",
+        "rule_confidence": "moderate",
+        "rule_description": "This rule is designed to use the TCP Device Enumeration Observation event generated from a DMZ host that is not a scanner.  This would indicate a potentially compromised DMZ host scanning for other assets within the environment.  \n",
+        "rule_name": "TCP Device Enumeration from DMZ host",
+        "rule_severity": "moderate",
+        "rule_signature": "observation_uuid = '00000000-0000-4000-8000-000000000039'",
+        "rule_uuid": "00000000-0000-4000-8000-000000000005",
+        "sensor_id": "sensor-3",
+        "status": "active",
+        "updated": "Z",
+        "username": null,
+        "uuid": "00000000-0000-4000-8000-000000000004"
+      },
+      {
+        "account_uuid": "00000000-0000-4000-8000-000000000001",
+        "created": "Z",
+        "detection_url": "https://portal.example.com/detections/detection/00000000-0000-4000-8000-000000000002",
+        "device_ip": "198.51.100.1",
+        "event_count": 1,
+        "first_seen": "Z",
+        "hostname": null,
+        "indicators": [
+          {
+            "type": "dst.ip",
+            "value": "198.51.100.14"
+          },
+          {
+            "type": "dst.asn.asn_org",
+            "value": "The Constant Company, LLC"
+          },
+          {
+            "type": "http:host",
+            "value": "198.51.100.14:8080"
+          },
+          {
+            "type": "http:uri.uri",
+            "value": "/zip.exe"
+          },
+          {
+            "type": "http:response_mimes",
+            "value": "application/x-dosexec"
+          }
+        ],
+        "last_seen": "Z",
+        "mitre_attack_ids": [
+          "T1105",
+          "T1059.001"
+        ],
+        "muted": false,
+        "resolution": null,
+        "rule_category": "Attack:Installation",
+        "rule_confidence": "low",
+        "rule_description": "This logic is intended to detect downloads of executable files with very few HTTP header fields set. This is common among first stage malware downloaders or shellcode, where size is important and many header fields will not be included automatically by an API being used for HTTP requests.\r\n\r\nFortiGuard ATR considers any code execution to be high severity. FortiGuard ATR considers this rule to be low confidence, as installers or updaters will often make similar HTTP requests (see the whitelist included in the detection logic).\r\n\r\n## Next Steps\r\n1. Determine if this detection is a true positive by:\r\n    1. Verifying the dst is not a reputable software distributor.\r\n    2. Examining the downloaded file to verify its maliciousness.\r\n2. Quarantine the impacted device. \r\n3. Begin incident response procedures on the impacted device.\r\n4. Block traffic to attacker infrastructure. \r\n5. Search for other impacted devices. ",
+        "rule_name": "Executable Retrieved with Minimal HTTP Headers",
+        "rule_severity": "high",
+        "rule_signature": "// Most malware downloaded via macro or downloader uses short URI's\r\nhttp:uri.path MATCHES \"/.{0,32}\"\r\n\r\n// No referrer\r\nAND referrer.uri = null\r\n\r\nAND response_mimes IN (\"application/x-dosexec\", \"application/x-mach-o-executable\", \"application/x-executable\")\r\nAND status_code = 200\r\n\r\n// Majority of downloaders use only GET\r\nAND method = \"GET\"\r\n\r\n// No user agent, uncommon\r\nAND user_agent = null\r\n\r\nAND headers.accept = null\r\nAND headers.refresh = null\r\nAND headers.cookie_length IN (0, null)\r\n\r\n// Most malicious downloads are small, < 2MB\r\nAND response_len < 2MB\r\n\r\nAND dst.internal = false\r\n\r\n// Common distribution / update sites\r\nAND host NOT MATCHES \".{0,50}(\\.beyondtrust\\.com|\\.microsoft\\.com|audiochannel\\.net|\\.autodesk\\.com|\\.dell\\.com|\\,windowsupdate.com|\\.hp\\.com|\\.cloudfront\\.net|\\.mozilla\\.org|\\.windows\\.net|\\.dellsupportcenter\\.com|\\.lavasoft\\.com|\\.bytefence\\.com|\\.techsmith\\.com|\\.solidworks.com)\" \r\n\r\n// Various akamai / cdn / hoster / legit software distribution ASNs \r\nAND dst.asn.asn NOT IN (22611, 9891, 4249, 20940, 15133, 6461, 9498, 209, 31976)",
+        "rule_uuid": "00000000-0000-4000-8000-000000000003",
+        "sensor_id": "sensor-3",
+        "status": "active",
+        "updated": "Z",
+        "username": null,
+        "uuid": "00000000-0000-4000-8000-000000000002"
+      }
+    ],
+    "count": 19
+  },
+  "status": 200
+}

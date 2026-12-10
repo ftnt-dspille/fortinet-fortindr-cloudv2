@@ -1,0 +1,23 @@
+{
+  "error": "b'{\"error\":{\"code\":\"client.invalid_request\",\"message\":\"Found unexpected field \\'investigation_uuids\\'\"}}'",
+  "operation": "bulk_read_investigations",
+  "params": {
+    "include": "queries",
+    "investigation_uuids": "00000000-0000-4000-8000-000000000079"
+  },
+  "request": {
+    "data": "{\"investigation_uuids\": \"00000000-0000-4000-8000-000000000079\"}",
+    "method": "POST",
+    "params": {
+      "include": "queries"
+    },
+    "url": "https://investigation.icebrg.io/v1/investigations/bulk/read"
+  },
+  "response": {
+    "error": {
+      "code": "client.invalid_request",
+      "message": "Found unexpected field 'investigation_uuids'"
+    }
+  },
+  "status": 400
+}
