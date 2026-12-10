@@ -114,11 +114,15 @@ part of the connector package, so import them as needed. Each one is started fro
 
 ## Pictures
 
+![The connector's Configurations tab at version 1.2.5, with the region, API token and verify SSL fields (the account UUID is masked)](images/01-configuration.png)
+
 ![The connector's Actions and Playbooks tab, listing the FortiNDR Cloud v2 operations](images/02-operations.png)
 
 ![The Alerts list with FortiNDR Cloud v2 detections, showing each rule name and severity](images/04-ingested-alerts.png)
 
 ![An ingested FortiNDR alert with its source, source ID, status, MITRE ATT&CK IDs and description](images/05-alert-record.png)
+
+![The Hunt from Alert playbook on the canvas: a manual start, a decision on the alert's indicator, then the FortiNDR investigation steps](images/06-use-case.png)
 
 ## Known limits
 
