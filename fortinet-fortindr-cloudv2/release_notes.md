@@ -1,3 +1,13 @@
+## What's New in 1.2.5
+
+- Documentation: the package README covers configuration, every operation group, the Data Ingestion setup and field mapping, the three use cases and their prerequisites, the dropdowns and the known limits.
+- Feature pictures in `images/` show the configuration, the operation list, the ingestion settings, ingested alerts, a use-case playbook and an alert record.
+- The connector runtime is unchanged from 1.2.4 apart from the fix below. The ingestion playbooks are regenerated with the 1.2.5 version stamp.
+
+## What's Fixed in 1.2.5
+
+- Get Detection Alerts: `max_results` is applied when the first page is shorter than the page size. Before, a window with fewer detections than the page size ignored the cap (the 1000-record wizard cap was unaffected).
+
 ## What's New in 1.2.4 (continued)
 
 - Dropdowns: rule, sensor, investigation, playbook, subscription and muted-device parameters now pick from live lists (hidden `list_*_options` sources). Picked values are sent as the bare id.

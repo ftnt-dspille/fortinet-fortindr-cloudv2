@@ -86,6 +86,13 @@ def test_max_results_caps_the_pull(http):
     assert len(http.calls) == 2           # stops once the cap is reached
 
 
+def test_max_results_caps_a_short_first_page(http):
+    # The first page is shorter than page_size, so the loop would end on it; the cap must still apply.
+    out = _run(http, _detections(7), _rules(), max_results=3)
+    assert out["count"] == 3
+    assert [a["uuid"] for a in out["alerts"]] == ["det-0", "det-1", "det-2"]
+
+
 def test_each_detection_joins_its_own_rule(http):
     out = _run(http, _detections(2), _rules(), page_size=10)
     a = {x["uuid"]: x for x in out["alerts"]}

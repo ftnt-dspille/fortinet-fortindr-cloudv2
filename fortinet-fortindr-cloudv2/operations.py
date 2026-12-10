@@ -382,10 +382,12 @@ def get_detection_alerts(config, params):
         batch = resp.get('detections') or []
         detections.extend(batch)
         offset += len(batch)
-        if len(batch) < page_size:
-            break
+        # The cap is checked before the short-page exit: a first page shorter than page_size ends the
+        # loop too, and the cap must still apply to it.
         if max_results and len(detections) >= max_results:
             detections = detections[:max_results]
+            break
+        if len(batch) < page_size:
             break
 
     portal = (config.get('portal_url') or params.get('portal_url') or '').rstrip('/')
