@@ -13,7 +13,7 @@ import types
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-PKG = ROOT / "fortinet-fortindr-cloud"
+PKG = ROOT / "fortinet-fortindr-cloudv2"
 FIXTURES = pathlib.Path(__file__).resolve().parent / "fixtures"
 
 

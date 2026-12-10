@@ -1,6 +1,6 @@
 import importlib.util, pathlib, sys, types
 
-ROOT = pathlib.Path(__file__).resolve().parents[1] / "fortinet-fortindr-cloud"
+ROOT = pathlib.Path(__file__).resolve().parents[1] / "fortinet-fortindr-cloudv2"
 
 
 def _load():
@@ -107,7 +107,7 @@ def test_get_detection_alerts_portal_link(monkeypatch):
 
 def test_every_info_operation_is_registered():
     import json, pathlib
-    info = json.load(open(pathlib.Path(__file__).resolve().parents[1] / "fortinet-fortindr-cloud" / "info.json"))
+    info = json.load(open(pathlib.Path(__file__).resolve().parents[1] / "fortinet-fortindr-cloudv2" / "info.json"))
     declared = {o["operation"] for o in info["operations"]}
     registered = set(ops.operations)
     missing = declared - registered

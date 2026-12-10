@@ -15,7 +15,7 @@ try:
 except:
     pass
 
-logger = get_logger('fortinet-fortindr-cloud')
+logger = get_logger('fortinet-fortindr-cloudv2')
 
 
 class FortiNDR(object):

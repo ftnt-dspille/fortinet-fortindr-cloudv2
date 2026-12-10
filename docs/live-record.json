@@ -1,5 +1,5 @@
 {
-  "connector": "fortinet-fortindr-cloud",
+  "connector": "fortinet-fortindr-cloudv2",
   "version": "1.2.4",
   "target": "FortiSOAR lab box (non-production), Data Ingestion wizard, get_detection_alerts fetch",
   "checks": {

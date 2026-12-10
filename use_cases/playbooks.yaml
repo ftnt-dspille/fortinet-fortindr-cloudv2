@@ -188,12 +188,24 @@ playbooks:
         vars:
           account_uuid: "{{ vars.input.params.account_uuid }}"
           device_ip: "{{ vars.input.records[0].sourceIp or '' }}"
-          indicator: "{{ vars.input.params.hunt_indicator or vars.input.records[0].sourceIp }}"
+          indicator: "{{ vars.input.params.hunt_indicator or vars.input.records[0].sourceIp or '' }}"
           rule_name: "{{ vars.input.records[0].name }}"
-        next: Create Investigation
+        next: Have Indicator
+      - name: Have Indicator
+        type: decision
+        conditions:
+          - display: "An indicator to hunt on is present"
+            when: "{{ vars.indicator != '' }}"
+            next: Create Investigation
+        default: No Indicator
+      - name: No Indicator
+        type: set_variable
+        vars: {note: "No indicator to hunt on: the alert has no source IP and no hunt indicator was given."}
+        post_comment: "FortiNDR hunt: no source IP on the alert and no hunt indicator; no investigation opened."
+        next: Done
       - name: Create Investigation
         type: connector
-        connector: fortinet-fortindr-cloud
+        connector: fortinet-fortindr-cloudv2
         operation: create_investigation
         config: "FortiNDR Cloud config (set to your FortiNDR config name)"
         params:
@@ -204,7 +216,7 @@ playbooks:
         next: Run Query
       - name: Run Query
         type: connector
-        connector: fortinet-fortindr-cloud
+        connector: fortinet-fortindr-cloudv2
         operation: create_investigation_query
         config: "FortiNDR Cloud config (set to your FortiNDR config name)"
         params:
@@ -217,7 +229,7 @@ playbooks:
         next: Annotate
       - name: Annotate
         type: connector
-        connector: fortinet-fortindr-cloud
+        connector: fortinet-fortindr-cloudv2
         operation: add_investigation_note
         config: "FortiNDR Cloud config (set to your FortiNDR config name)"
         params:

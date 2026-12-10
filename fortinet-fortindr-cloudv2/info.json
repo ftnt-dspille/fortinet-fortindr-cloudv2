@@ -1,6 +1,6 @@
 {
-  "name": "fortinet-fortindr-cloud",
-  "label": "Fortinet FortiNDR Cloud",
+  "name": "fortinet-fortindr-cloudv2",
+  "label": "Fortinet FortiNDR Cloud v2",
   "version": "1.2.4",
   "description": "Fortinet FortiNDR Cloud is a cloud-native network detection and response solution built for the rapid detection of threat activity, investigation of suspicious behavior, proactive hunting for potential risks, and directing a fast and effective response to active threats. This connector facilitates automated operation related to detection, entity, and sensors.",
   "publisher": "Fortinet",
@@ -13,7 +13,7 @@
   "ingestion_modes": [
     "scheduled"
   ],
-  "help_online": "https://docs.fortinet.com/document/fortisoar/1.2.0/fortinet-fortindr-cloud/120/fortinet-fortindr-cloud-v1-2-0",
+  "help_online": "https://docs.fortinet.com/document/fortisoar/1.2.0/fortinet-fortindr-cloudv2/120/fortinet-fortindr-cloudv2-v1-2-0",
   "configuration": {
     "fields": [
       {

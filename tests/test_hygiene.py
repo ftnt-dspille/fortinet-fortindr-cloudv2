@@ -11,13 +11,13 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 TEXT_SUFFIXES = {".py", ".md", ".json", ".yaml", ".yml", ".txt", ".toml", ".cfg", ".ini"}
-# Private RFC 1918 space identifies a real site, so it may only appear as the 10.0.0.x example block.
+# Private RFC 1918 space identifies a real site: none may appear (use the 192.0.2.0/24 documentation block).
 _IPV4 = re.compile(r"(?<![\d.])(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})(?![\d.])")
-_PRIVATE_OK = ("10.0.0.",)
+_PRIVATE_OK = ()
 _UUID = re.compile(r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b")
 _PLACEHOLDER_UUID = re.compile(r"^00000000-0000-(4000-8000|0000-0000)-")
 # The compiled playbook collection carries workflow IDs generated from step names: not account data.
-_GENERATED_ID_FILES = {"fortinet-fortindr-cloud/playbooks/playbooks.json"}
+_GENERATED_ID_FILES = {"fortinet-fortindr-cloudv2/playbooks/playbooks.json"}
 _DASHES = re.compile("[\u2013\u2014]")
 
 

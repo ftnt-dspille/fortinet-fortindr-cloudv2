@@ -41,7 +41,7 @@ Indicators module and link to the alert, or render in the description table.
 
 ## Status (1.2.4)
 Implemented. The spec is `playbooks/ingestion_spec.py` (generates `playbooks/ingestion.yaml`; the package
-`fortinet-fortindr-cloud/playbooks/playbooks.json` is compiled from it). The connector does the joining,
+`fortinet-fortindr-cloudv2/playbooks/playbooks.json` is compiled from it). The connector does the joining,
 flattening, filter normalisation, severity/status preparation and paging; the Create Record is a 1:1 map.
 Live C1-C4 proof on a FortiSOAR lab box: see `docs/live-record.json`. The region host and account are taken
 from the configuration, not from this document.

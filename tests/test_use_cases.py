@@ -14,7 +14,7 @@ import yaml
 from conftest import CONFIG, CONNECTOR_OPS, FakeResponse, OPS
 
 USE_CASES = pathlib.Path(__file__).resolve().parents[1] / "use_cases" / "playbooks.yaml"
-OWN_CONNECTOR = "fortinet-fortindr-cloud"
+OWN_CONNECTOR = "fortinet-fortindr-cloudv2"
 _ENV = jinja2.Environment(undefined=jinja2.Undefined)
 
 
@@ -225,12 +225,22 @@ def test_uc2_deisolate_is_a_no_op_when_no_collector_matches():
 
 # ----- UC3 hunt from an alert -----------------------------------------------------
 
+def test_uc3_hunt_without_an_indicator_opens_nothing(http):
+    _http_for_investigation(http)
+    params = {"account_uuid": CONFIG["account_uuid"], "hunt_indicator": ""}
+    run = Run(PLAYBOOKS[NAMES["hunt"]], {"sourceIp": None, "name": "Beacon"}, params=params).go()
+    assert run.path == ["Start", "Set Context", "Have Indicator", "No Indicator", "Done"]
+    assert run.calls == []
+    assert [r for r in http.calls if r["method"] == "POST"] == []
+    assert "no investigation opened" in run.comments[0]
+
+
 @pytest.mark.parametrize("override,expected", [("", "192.0.2.10"), ("198.51.100.7", "198.51.100.7")])
 def test_uc3_hunt_opens_an_investigation_for_the_indicator(override, expected, http):
     _http_for_investigation(http)
     params = {"account_uuid": CONFIG["account_uuid"], "hunt_indicator": override}
     run = Run(PLAYBOOKS[NAMES["hunt"]], {"sourceIp": "192.0.2.10", "name": "Beacon"}, params=params).go()
-    assert run.path == ["Start", "Set Context", "Create Investigation", "Run Query", "Annotate", "Done"]
+    assert run.path == ["Start", "Set Context", "Have Indicator", "Create Investigation", "Run Query", "Annotate", "Done"]
     created = [c for c in run.calls if c[1] == "create_investigation"][0][2]
     assert created["account_uuid"] == CONFIG["account_uuid"]
     query = [c for c in run.calls if c[1] == "create_investigation_query"][0][2]

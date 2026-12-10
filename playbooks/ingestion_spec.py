@@ -32,10 +32,10 @@ from fsr_playbooks.ingestion_template import IngestionSpec, _Dumper, ingestion_t
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = HERE / "ingestion.yaml"
-INFO = ROOT / "fortinet-fortindr-cloud" / "info.json"
+INFO = ROOT / "fortinet-fortindr-cloudv2" / "info.json"
 
-CONNECTOR = "fortinet-fortindr-cloud"
-LABEL = "Fortinet FortiNDR Cloud"
+CONNECTOR = "fortinet-fortindr-cloudv2"
+LABEL = "Fortinet FortiNDR Cloud v2"
 
 # Synthetic record: the Data Mapping preview and the offline mock both read it.
 # Invented values only (documentation address space, example.com).
