@@ -757,7 +757,7 @@ def update_rule_muted_device(config, params):
     rule_uuid = params.get('rule_uuid')
     rule_muted_device_uuid = params.get('rule_muted_device_uuid')
     endpoint = detection_cloud_region(config) + 'rules/{rule_uuid}/muted_devices/{rule_muted_device_uuid}'.format(rule_uuid=rule_uuid, rule_muted_device_uuid=rule_muted_device_uuid)
-    body = {k: params.get(k) for k in ['cidr', 'description']}
+    body = {k: params.get(k) for k in ['account_uuid', 'cidr', 'description'] if params.get(k) is not None}
     body.update(params.get('additional_fields') or {})
     return _ndr_call(config, endpoint, 'PUT', None, body)
 
@@ -808,7 +808,7 @@ def create_muted_device(config, params):
 def update_muted_device(config, params):
     muted_device_uuid = params.get('muted_device_uuid')
     endpoint = detection_cloud_region(config) + 'muted_devices/{muted_device_uuid}'.format(muted_device_uuid=muted_device_uuid)
-    body = {k: params.get(k) for k in ['cidr', 'description']}
+    body = {k: params.get(k) for k in ['account_uuid', 'cidr', 'description'] if params.get(k) is not None}
     body.update(params.get('additional_fields') or {})
     return _ndr_call(config, endpoint, 'PUT', None, body)
 
@@ -837,7 +837,7 @@ def create_excluded_device(config, params):
 def update_excluded_device(config, params):
     excluded_device_uuid = params.get('excluded_device_uuid')
     endpoint = detection_cloud_region(config) + 'excluded_devices/{excluded_device_uuid}'.format(excluded_device_uuid=excluded_device_uuid)
-    body = {k: params.get(k) for k in ['cidr', 'description']}
+    body = {k: params.get(k) for k in ['account_uuid', 'cidr', 'description'] if params.get(k) is not None}
     body.update(params.get('additional_fields') or {})
     return _ndr_call(config, endpoint, 'PUT', None, body)
 

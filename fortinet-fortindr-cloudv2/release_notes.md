@@ -1,3 +1,9 @@
+## What's New in 1.2.6
+
+- Data Ingestion: the connector appears in the Data Ingestion list again. The cause was a republish, which strips the ingestion flag from the installed record. This release was installed from its bundle, and the README now says to install by upload.
+- Lint: the three update operations for muted and excluded devices (Update Rule Muted Device, Update Muted Device, Update Excluded Device) now send `account_uuid` in the request body when it is set, as the create operations do. A blank value is not sent.
+- The ingestion playbooks are regenerated with the 1.2.6 version stamp.
+
 ## What's New in 1.2.5
 
 - Documentation: the package README covers configuration, every operation group, the Data Ingestion setup and field mapping, the three use cases and their prerequisites, the dropdowns and the known limits.

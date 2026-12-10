@@ -115,7 +115,9 @@ part of the connector package, so import them as needed. They go into the collec
 
 ## Pictures
 
-![The connector's Configurations tab at version 1.2.5, with the region, API token and verify SSL fields (the account UUID is masked)](images/01-configuration.png)
+![The connector's Configurations tab, with the region, API token and verify SSL fields (the account UUID is masked)](images/01-configuration.png)
+
+![The Data Ingestion wizard for the connector, opened from its Settings link on the Data Ingestion page, at its Start step](images/03-ingestion.png)
 
 ![The connector's Actions and Playbooks tab, listing the FortiNDR Cloud v2 operations](images/02-operations.png)
 
@@ -135,11 +137,8 @@ part of the connector package, so import them as needed. They go into the collec
 - **Investigation creation.** The response shape of Create Investigation was not captured
   live. The hunt use case reads the new investigation's UUID from it, so check the first run.
 - **Sensor update.** Update Sensor is part of the reference but has not been run against a tenant.
-- **Data Ingestion list.** On a FortiSOAR 8.0.1 test box, a connector installed from a package
-  file did not appear in the Data Ingestion list, and its Summary tab has no ingestion entry.
-  The connector record's `ingestion_supported` stayed false, even though the package's
-  `info.json` sets it to true. The install path drops that key from `info.json`. Connectors
-  installed from Content Hub do get the flag. No supported API sets it, so the ingestion
-  wizard is not reachable from the list for a package install. The ingestion runs still work
-  when the data-import row is bound to the configuration; the Fetch and Ingest playbooks
-  were run and wrote alerts.
+- **Install by file, not by republish.** A FortiSOAR republish (the dev-workspace publish) drops the
+  connector's `publisher`, `cs_approved` and `ingestion_supported` from its installed record. The connector then
+  disappears from the Data Ingestion list. Install a new version by uploading its `.tgz` bundle, and
+  check that the connector shows in the Data Ingestion list after each install.
+
