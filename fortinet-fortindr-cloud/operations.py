@@ -256,7 +256,9 @@ def get_telemetry_packetstats(config, params):
     cloud_region = sensor_cloud_region(config)
     endpoint = cloud_region + 'telemetry/packetstats'
     params.update({'interval': _lowered_one(params.get('interval'))})
-    params.update({'group_by': GROUP_BY.get(params.get('group_by')) if params.get('group_by') else ''})
+    # The packetstats endpoint groups by sensor_id only.
+    group = GROUP_BY.get(params.get('group_by')) if params.get('group_by') else ''
+    params.update({'group_by': group if group == 'sensor_id' else ''})
     params = build_payload(params)
     response = ndr.make_rest_call(endpoint, params=params)
     return response
@@ -349,7 +351,7 @@ def get_detection_alerts(config, params):
         'include': ['rules', 'indicators'],
         'created_start_date': params.get('created_start_date') or '',
         'created_end_date': params.get('created_end_date') or '',
-        'sort_by': 'created',
+        'sort_by': 'first_seen',
         'sort_order': 'asc',
     }
     if params.get('rule_uuid'):
@@ -378,6 +380,48 @@ def get_detection_alerts(config, params):
     return {'alerts': alerts, 'count': len(alerts)}
 
 
+# FortiNDR rule severity (lower-cased) -> FortiSOAR Severity picklist item.
+ALERT_SEVERITY = {'critical': 'Critical', 'high': 'High', 'moderate': 'Medium', 'medium': 'Medium', 'low': 'Low'}
+# FortiNDR detection status (lower-cased) -> FortiSOAR AlertStatus picklist item.
+ALERT_STATUS = {'active': 'Open', 'resolved': 'Closed'}
+DESCRIPTION_INDICATOR_LIMIT = 20
+DESCRIPTION_RULE_LIMIT = 800
+
+
+def _alert_severity(rule_severity):
+    return ALERT_SEVERITY.get(str(rule_severity or '').strip().lower(), 'Medium')
+
+
+def _alert_status(detection_status):
+    return ALERT_STATUS.get(str(detection_status or '').strip().lower(), 'Open')
+
+
+def _alert_name(det, rule):
+    target = det.get('hostname') or det.get('device_ip') or 'unknown device'
+    return '{0} : {1}'.format(target, rule.get('name') or 'FortiNDR detection')
+
+
+def _alert_description(det, rule, indicators, mitre):
+    shown = ', '.join('{0} {1}'.format(i['type'], i['value']).strip() for i in indicators[:DESCRIPTION_INDICATOR_LIMIT])
+    if len(indicators) > DESCRIPTION_INDICATOR_LIMIT:
+        shown += ' (+{0} more)'.format(len(indicators) - DESCRIPTION_INDICATOR_LIMIT)
+    lines = [
+        'FortiNDR Cloud detection: {0}'.format(rule.get('name') or 'unnamed rule'),
+        'Device: {0} {1}'.format(det.get('device_ip') or '', det.get('hostname') or '').strip(),
+        'User: {0}'.format(det.get('username') or 'none'),
+        'Category: {0}. Confidence: {1}. Rule severity: {2}.'.format(
+            rule.get('category') or 'unknown', rule.get('confidence') or 'unknown', rule.get('severity') or 'unknown'),
+        'Event count: {0}. First seen: {1}. Last seen: {2}.'.format(
+            det.get('event_count', 0), det.get('first_seen') or 'unknown', det.get('last_seen') or 'unknown'),
+        'MITRE ATT&CK: {0}'.format(', '.join(mitre) or 'none'),
+        'Indicators: {0}'.format(shown or 'none'),
+    ]
+    rule_desc = (rule.get('description') or '').strip()
+    if rule_desc:
+        lines.append('Rule description: ' + rule_desc[:DESCRIPTION_RULE_LIMIT])
+    return '\n'.join(lines)
+
+
 def _enrich_detection(det, rule_index, portal):
     rule = rule_index.get(det.get('rule_uuid'), {}) or {}
     mitre = [a for a in (rule.get('primary_attack_id'), rule.get('secondary_attack_id')) if a]
@@ -388,6 +432,12 @@ def _enrich_detection(det, rule_index, portal):
             if value is not None and str(value) != '':
                 indicators.append({'type': field, 'value': value})
     return {
+        # FortiSOAR-ready fields: the ingestion Create Record maps these 1:1.
+        'alert_name': _alert_name(det, rule),
+        'severity': _alert_severity(rule.get('severity')),
+        'alert_status': _alert_status(det.get('status')),
+        'description': _alert_description(det, rule, indicators, mitre),
+        'mitre_attack_ids_text': ', '.join(mitre),
         'uuid': det.get('uuid'),
         'status': det.get('status'),
         'resolution': det.get('resolution'),
@@ -420,7 +470,9 @@ def resolve_detection(config, params):
     detection_uuid = params.pop('detection_uuid')
     cloud_region = detection_cloud_region(config)
     endpoint = cloud_region + 'detections/{0}/resolve'.format(detection_uuid)
-    params.update({'resolution': Resolution.get(params.get('resolution')) if params.get('resolution') else ''})
+    raw = params.get('resolution')
+    # Known labels map to the API value; anything else is sent as given so a required field never goes missing.
+    params.update({'resolution': (Resolution.get(raw, raw) if raw else '')})
     payload = build_payload(params)
     response = ndr.make_rest_call(endpoint, method='PUT', data=json.dumps(payload))
     if response.get('message'):
@@ -521,6 +573,9 @@ def add_or_replace_entities_to_annotation(config, params):
     data = {
         "entities": params.pop('entities')
     }
+    if 'replace' in params:
+        # The API expects the lowercase literal true/false, not Python's True/False.
+        params['replace'] = str(bool(params['replace'])).lower()
     response = ndr.make_rest_call(endpoint, method="POST", data=json.dumps(data), params=params)
     return response
 
@@ -605,9 +660,10 @@ def create_rule(config, params):
 def update_rule(config, params):
     rule_uuid = params.get('rule_uuid')
     endpoint = detection_cloud_region(config) + 'rules/{rule_uuid}'.format(rule_uuid=rule_uuid)
-    body = {k: params.get(k) for k in ['name', 'category', 'query_signature', 'description', 'severity', 'confidence', 'device_ip_fields', 'indicator_fields', 'run_account_uuids', 'auto_resolution_minutes']}
+    body = {k: params.get(k) for k in ['account_uuid', 'name', 'category', 'query_signature', 'description', 'severity', 'confidence', 'device_ip_fields', 'indicator_fields', 'run_account_uuids', 'auto_resolution_minutes']}
     body.update(params.get('additional_fields') or {})
     return _ndr_call(config, endpoint, 'PUT', None, body)
+
 
 def delete_rule(config, params):
     rule_uuid = params.get('rule_uuid')
@@ -625,24 +681,43 @@ def disable_rule(config, params):
     return _ndr_call(config, endpoint, 'PUT', None, None)
 
 def share_rule(config, params):
+    # The documented body is a bare JSON array of account UUIDs.
+    ndr = FortiNDR(config)
     rule_uuid = params.get('rule_uuid')
     endpoint = detection_cloud_region(config) + 'rules/{rule_uuid}/share'.format(rule_uuid=rule_uuid)
-    body = {k: params.get(k) for k in ['shared_account_uuids']}
-    body.update(params.get('additional_fields') or {})
-    return _ndr_call(config, endpoint, 'PUT', None, body)
+    return ndr.make_rest_call(endpoint, method='PUT', data=json.dumps(_string_list(params.get('shared_account_uuids'))))
+
+
+def _string_list(value):
+    """Flatten a string (comma-separated), a list or a nested list into non-empty strings (case kept)."""
+    out = []
+    stack = [value]
+    while stack:
+        item = stack.pop(0)
+        if item is None:
+            continue
+        if isinstance(item, (list, tuple, set)):
+            stack[0:0] = list(item)
+        else:
+            out.extend(part.strip() for part in str(item).split(',') if part.strip())
+    return out
+
 
 def get_rules_by_uuid(config, params):
+    # The bulk endpoint takes a bare JSON array of rule UUIDs as the body.
+    ndr = FortiNDR(config)
     endpoint = detection_cloud_region(config) + 'rules/bulk/get/uuid'
-    body = {k: params.get(k) for k in ['rule_uuids']}
-    body.update(params.get('additional_fields') or {})
-    return _ndr_call(config, endpoint, 'POST', None, body)
+    query = build_payload({'rule_account_uuid': params.get('rule_account_uuid')})
+    return ndr.make_rest_call(endpoint, method='POST', params=query or None,
+                              data=json.dumps(_string_list(params.get('rule_uuids'))))
 
 def mute_rule_for_account(config, params):
+    # PUT /v1/rules/{rule}/account/{account}/mute takes no request body (documented).
     rule_uuid = params.get('rule_uuid')
     account_uuid = params.get('account_uuid')
     endpoint = detection_cloud_region(config) + 'rules/{rule_uuid}/account/{account_uuid}/mute'.format(rule_uuid=rule_uuid, account_uuid=account_uuid)
-    body = {k: params.get(k) for k in ['muted_comment']}
-    return _ndr_call(config, endpoint, 'PUT', None, body)
+    return _ndr_call(config, endpoint, 'PUT', None, None)
+
 
 def unmute_rule_for_account(config, params):
     rule_uuid = params.get('rule_uuid')
@@ -658,17 +733,19 @@ def get_rule_muted_devices(config, params):
 def create_rule_muted_device(config, params):
     rule_uuid = params.get('rule_uuid')
     endpoint = detection_cloud_region(config) + 'rules/{rule_uuid}/muted_devices'.format(rule_uuid=rule_uuid)
-    body = {k: params.get(k) for k in ['account_uuid', 'cidr']}
+    body = {k: params.get(k) for k in ['account_uuid', 'cidr', 'description']}
     body.update(params.get('additional_fields') or {})
     return _ndr_call(config, endpoint, 'POST', None, body)
+
 
 def update_rule_muted_device(config, params):
     rule_uuid = params.get('rule_uuid')
     rule_muted_device_uuid = params.get('rule_muted_device_uuid')
     endpoint = detection_cloud_region(config) + 'rules/{rule_uuid}/muted_devices/{rule_muted_device_uuid}'.format(rule_uuid=rule_uuid, rule_muted_device_uuid=rule_muted_device_uuid)
-    body = {k: params.get(k) for k in ['account_uuid', 'cidr']}
+    body = {k: params.get(k) for k in ['cidr', 'description']}
     body.update(params.get('additional_fields') or {})
     return _ndr_call(config, endpoint, 'PUT', None, body)
+
 
 def delete_rule_muted_device(config, params):
     rule_uuid = params.get('rule_uuid')
@@ -708,16 +785,18 @@ def get_muted_device(config, params):
 
 def create_muted_device(config, params):
     endpoint = detection_cloud_region(config) + 'muted_devices'
-    body = {k: params.get(k) for k in ['account_uuid', 'cidr']}
+    body = {k: params.get(k) for k in ['account_uuid', 'cidr', 'description']}
     body.update(params.get('additional_fields') or {})
     return _ndr_call(config, endpoint, 'POST', None, body)
+
 
 def update_muted_device(config, params):
     muted_device_uuid = params.get('muted_device_uuid')
     endpoint = detection_cloud_region(config) + 'muted_devices/{muted_device_uuid}'.format(muted_device_uuid=muted_device_uuid)
-    body = {k: params.get(k) for k in ['account_uuid', 'cidr']}
+    body = {k: params.get(k) for k in ['cidr', 'description']}
     body.update(params.get('additional_fields') or {})
     return _ndr_call(config, endpoint, 'PUT', None, body)
+
 
 def delete_muted_device(config, params):
     muted_device_uuid = params.get('muted_device_uuid')
@@ -743,9 +822,10 @@ def create_excluded_device(config, params):
 def update_excluded_device(config, params):
     excluded_device_uuid = params.get('excluded_device_uuid')
     endpoint = detection_cloud_region(config) + 'excluded_devices/{excluded_device_uuid}'.format(excluded_device_uuid=excluded_device_uuid)
-    body = {k: params.get(k) for k in ['account_uuid', 'cidr', 'description']}
+    body = {k: params.get(k) for k in ['cidr', 'description']}
     body.update(params.get('additional_fields') or {})
     return _ndr_call(config, endpoint, 'PUT', None, body)
+
 
 def delete_excluded_device(config, params):
     excluded_device_uuid = params.get('excluded_device_uuid')
@@ -759,16 +839,22 @@ def list_subscriptions(config, params):
 
 def create_subscription(config, params):
     endpoint = detection_cloud_region(config) + 'subscriptions'
-    body = {k: params.get(k) for k in ['name', 'subscription_types', 'account_uuid']}
+    account = params.get('account_uuid')
+    body = {'name': params.get('name'), 'subscription_types': params.get('subscription_types'),
+            'enabled': True if params.get('enabled') is None else bool(params.get('enabled')),
+            'account_uuids': [account] if account else []}
     body.update(params.get('additional_fields') or {})
     return _ndr_call(config, endpoint, 'POST', None, body)
+
 
 def update_subscription(config, params):
     subscription_uuid = params.get('subscription_uuid')
     endpoint = detection_cloud_region(config) + 'subscriptions/{subscription_uuid}'.format(subscription_uuid=subscription_uuid)
     body = {k: params.get(k) for k in ['name', 'subscription_types']}
+    body['enabled'] = True if params.get('enabled') is None else bool(params.get('enabled'))
     body.update(params.get('additional_fields') or {})
     return _ndr_call(config, endpoint, 'PUT', None, body)
+
 
 def delete_subscription(config, params):
     subscription_uuid = params.get('subscription_uuid')
@@ -791,17 +877,22 @@ def get_ip_blacklist(config, params):
     return _ndr_call(config, endpoint, 'GET', None, None)
 
 def add_ip_blacklist(config, params):
+    # Body: {"account_uuid": ..., "ip_blacklist_entries": [{"ip": ..., "description": ...}]}
     endpoint = entity_tracking_cloud_region(config) + 'tracking/ip_blacklist'
-    body = {k: params.get(k) for k in ['account_uuid', 'ip']}
+    entry = {'ip': params.get('ip'), 'description': params.get('description')}
+    body = {'account_uuid': params.get('account_uuid'), 'ip_blacklist_entries': [entry]}
     body.update(params.get('additional_fields') or {})
     return _ndr_call(config, endpoint, 'POST', None, body)
 
+
 def update_ip_blacklist(config, params):
+    # Body: {"ip_blacklist_entry": {"ip": ..., "description": ...}}
     account_uuid = params.get('account_uuid')
     endpoint = entity_tracking_cloud_region(config) + 'tracking/ip_blacklist/{account_uuid}'.format(account_uuid=account_uuid)
-    body = {k: params.get(k) for k in ['ip']}
+    body = {'ip_blacklist_entry': {'ip': params.get('ip'), 'description': params.get('description')}}
     body.update(params.get('additional_fields') or {})
     return _ndr_call(config, endpoint, 'PUT', None, body)
+
 
 def delete_ip_blacklist(config, params):
     account_uuid = params.get('account_uuid')
@@ -810,15 +901,17 @@ def delete_ip_blacklist(config, params):
     return _ndr_call(config, endpoint, 'DELETE', None, None)
 
 def bulk_get_ip_tracking(config, params):
+    # Body is {"entities": [{"ip": ...}, ...]}; extra per-entity keys (e.g. event_time) can come via additional_fields.
     endpoint = entity_tracking_cloud_region(config) + 'tracking/bulk/get/ip'
-    body = {k: params.get(k) for k in ['ip_addresses']}
-    body.update(params.get('additional_fields') or {})
+    entity_extra = params.get('additional_fields') or {}
+    body = {'entities': [dict({'ip': ip}, **entity_extra) for ip in _string_list(params.get('ip_addresses'))]}
     return _ndr_call(config, endpoint, 'POST', None, body)
 
 def get_annotated_entities(config, params):
     endpoint = entity_v2_cloud_region(config) + 'annotated_entities'
-    query = {k: params.get(k) for k in ['account_uuid']}
+    query = {k: params.get(k) for k in ['account_uuid', 'limit', 'offset']}
     return _ndr_call(config, endpoint, 'GET', query, None)
+
 
 def get_annotated_values(config, params):
     endpoint = entity_v2_cloud_region(config) + 'annotated_values'
@@ -826,8 +919,9 @@ def get_annotated_values(config, params):
     return _ndr_call(config, endpoint, 'GET', query, None)
 
 def get_sensor_history(config, params):
+    # GET /v1/history accepts sensor_id, sort_order, offset and limit; it rejects account_uuid.
     endpoint = sensor_cloud_region(config) + 'history'
-    query = {k: params.get(k) for k in ['sensor_id', 'account_uuid']}
+    query = {k: params.get(k) for k in ['sensor_id', 'sort_order', 'offset', 'limit']}
     return _ndr_call(config, endpoint, 'GET', query, None)
 
 def update_sensor(config, params):
@@ -883,11 +977,13 @@ def update_investigation_status(config, params):
     return _ndr_call(config, endpoint, 'PUT', None, body)
 
 def bulk_read_investigations(config, params):
+    # Body: {"uuids": [...]} (max 100); include is a query parameter.
     endpoint = investigation_cloud_region(config) + 'investigations/bulk/read'
     query = {k: params.get(k) for k in ['include']}
-    body = {k: params.get(k) for k in ['investigation_uuids']}
+    body = {'uuids': _string_list(params.get('investigation_uuids'))}
     body.update(params.get('additional_fields') or {})
     return _ndr_call(config, endpoint, 'POST', query, body)
+
 
 def create_investigation_query(config, params):
     investigation_uuid = params.get('investigation_uuid')
@@ -903,11 +999,13 @@ def delete_investigation_query(config, params):
     return _ndr_call(config, endpoint, 'DELETE', None, None)
 
 def add_investigation_note(config, params):
+    # The documented field is "description" (the note text).
     investigation_uuid = params.get('investigation_uuid')
     endpoint = investigation_cloud_region(config) + 'investigations/{investigation_uuid}/notes'.format(investigation_uuid=investigation_uuid)
-    body = {k: params.get(k) for k in ['note']}
+    body = {'description': params.get('note')}
     body.update(params.get('additional_fields') or {})
     return _ndr_call(config, endpoint, 'POST', None, body)
+
 
 def delete_investigation_note(config, params):
     investigation_uuid = params.get('investigation_uuid')
@@ -916,8 +1014,9 @@ def delete_investigation_note(config, params):
     return _ndr_call(config, endpoint, 'DELETE', None, None)
 
 def list_playbooks(config, params):
+    # GET /v1/playbooks takes search/sort_by/sort_order/offset/limit (no account_uuid).
     endpoint = investigation_cloud_region(config) + 'playbooks'
-    query = {k: params.get(k) for k in ['account_uuid']}
+    query = {k: params.get(k) for k in ['search', 'sort_by', 'sort_order', 'offset', 'limit']}
     return _ndr_call(config, endpoint, 'GET', query, None)
 
 def get_playbook(config, params):

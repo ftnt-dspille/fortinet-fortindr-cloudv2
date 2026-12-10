@@ -1,3 +1,17 @@
+#### What's New in 1.2.4
+
+- Data Ingestion redesigned. The shipped per-rule loop (which mapped every alert from `rules[0]`) is replaced by the three-playbook ingestion chain. Fetch calls one operation, **Get Detection Alerts**, with the window, the detection-status filter and the cap. The operation pages FortiNDR, joins each detection to its own rule, normalises the filter values, and prepares FortiSOAR-ready alert fields (name, severity, status, description, MITRE ids). Create Record is a plain field map, upserted on the detection uuid, with status set on create only so analyst triage is never reset.
+- Get Detection Alerts: `max_results` is now a text field (matches the wizard's setting type); the sort field is `first_seen` (the FortiNDR detections API rejects `created`).
+
+#### What's Fixed
+
+- Investigation API host: the region host is `investigation.icebrg.io` (US) and `investigation.eu.fortindr.forticloud.com` (EU). The 1.2.3 hosts (`investigations.*`) do not resolve, so every Investigation operation failed.
+- Get Sensor History no longer sends `account_uuid` (the history endpoint rejects it).
+- List Playbooks no longer sends `account_uuid`; it takes search, sort, paging parameters.
+- Get Rules By UUID sends the bare UUID array the bulk endpoint expects.
+- Bulk Get IP Tracking sends `entities: [{ip}]` instead of a flat field.
+- Verified live against the FortiNDR Cloud API: Get Sensors, Get Detections, Get Detection Alerts, Get Telemetry, Get Entity, Get Annotations, Get Investigation, List Investigations, Get Playbook, Get Rules.
+
 #### What's New in 1.2.3
 
 Added 61 typed operations covering the gaps vs the official 2025 FortiNDR Cloud API:
@@ -11,7 +25,7 @@ Added 61 typed operations covering the gaps vs the official 2025 FortiNDR Cloud 
 - Investigation API: investigations CRUD + status + bulk read, queries (run an NDR hunt), notes, playbooks list/add/remove.
 
 Write operations accept any additional documented field via the `additional_fields` JSON input.
-Note: the Investigations region host (investigations.icebrg.io / investigations.eu.fortindr.forticloud.com) follows the documented per-service host pattern; confirm against the FortiNDR Cloud API Getting Started Guide for your tenant.
+Note: the Investigations region host was corrected in 1.2.4 (see that section).
 
 #### What's New in 1.2.2
 

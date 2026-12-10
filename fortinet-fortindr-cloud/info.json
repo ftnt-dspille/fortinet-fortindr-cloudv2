@@ -1,7 +1,7 @@
 {
   "name": "fortinet-fortindr-cloud",
   "label": "Fortinet FortiNDR Cloud",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "description": "Fortinet FortiNDR Cloud is a cloud-native network detection and response solution built for the rapid detection of threat activity, investigation of suspicious behavior, proactive hunting for potential risks, and directing a fast and effective response to active threats. This connector facilitates automated operation related to detection, entity, and sensors.",
   "publisher": "Fortinet",
   "cs_approved": true,
@@ -1246,10 +1246,11 @@
         {
           "title": "Max Results",
           "name": "max_results",
-          "type": "integer",
+          "type": "text",
           "description": "Cap on detections returned (0 = all in window).",
           "tooltip": "Cap on detections returned (0 = all in window).",
-          "required": false
+          "required": false,
+          "placeholder": "For example: 1000"
         },
         {
           "title": "Page Size",
@@ -2903,12 +2904,15 @@
           "required": false
         },
         {
-          "title": "Additional Fields",
-          "name": "additional_fields",
-          "type": "json",
-          "description": "Any other documented fields for this call, as a JSON object. Merged into the request body.",
-          "tooltip": "Any other documented fields for this call, as a JSON object. Merged into the request body.",
-          "required": false
+          "name": "rule_account_uuid",
+          "title": "Rule Account UUID",
+          "type": "text",
+          "editable": true,
+          "visible": true,
+          "required": false,
+          "description": "Only include rule sub-objects for this account UUID.",
+          "tooltip": "Only include rule sub-objects for this account UUID.",
+          "placeholder": "00000000-0000-0000-0000-000000000000"
         }
       ]
     },
@@ -3803,12 +3807,37 @@
           "required": false
         },
         {
-          "title": "Account UUID",
-          "name": "account_uuid",
+          "name": "sort_order",
+          "title": "Sort Order",
           "type": "text",
-          "description": "Account UUID.",
-          "tooltip": "Account UUID.",
-          "required": true
+          "editable": true,
+          "visible": true,
+          "required": false,
+          "description": "Sort direction for the history records: asc or desc. Default: desc.",
+          "tooltip": "Sort direction for the history records: asc or desc. Default: desc.",
+          "placeholder": "desc"
+        },
+        {
+          "name": "offset",
+          "title": "Offset",
+          "type": "text",
+          "editable": true,
+          "visible": true,
+          "required": false,
+          "description": "Number of records to skip. Default: 0.",
+          "tooltip": "Number of records to skip. Default: 0.",
+          "placeholder": "0"
+        },
+        {
+          "name": "limit",
+          "title": "Limit",
+          "type": "text",
+          "editable": true,
+          "visible": true,
+          "required": false,
+          "description": "Maximum number of records to return (default 100, max 1000).",
+          "tooltip": "Maximum number of records to return (default 100, max 1000).",
+          "placeholder": "100"
         }
       ]
     },
@@ -4297,12 +4326,59 @@
       "output_schema": {},
       "parameters": [
         {
-          "title": "Account UUID",
-          "name": "account_uuid",
+          "name": "search",
+          "title": "Search",
           "type": "text",
-          "description": "Account UUID.",
-          "tooltip": "Account UUID.",
-          "required": true
+          "editable": true,
+          "visible": true,
+          "required": false,
+          "description": "Case-insensitive contains search of the playbook name.",
+          "tooltip": "Case-insensitive contains search of the playbook name.",
+          "placeholder": "For example: Phishing"
+        },
+        {
+          "name": "sort_by",
+          "title": "Sort By",
+          "type": "text",
+          "editable": true,
+          "visible": true,
+          "required": false,
+          "description": "Field to sort by: name or created (default created).",
+          "tooltip": "Field to sort by: name or created (default created).",
+          "placeholder": "created"
+        },
+        {
+          "name": "sort_order",
+          "title": "Sort Order",
+          "type": "text",
+          "editable": true,
+          "visible": true,
+          "required": false,
+          "description": "Sort direction: asc or desc (default desc).",
+          "tooltip": "Sort direction: asc or desc (default desc).",
+          "placeholder": "desc"
+        },
+        {
+          "name": "offset",
+          "title": "Offset",
+          "type": "text",
+          "editable": true,
+          "visible": true,
+          "required": false,
+          "description": "Number of records to skip. Default: 0.",
+          "tooltip": "Number of records to skip. Default: 0.",
+          "placeholder": "0"
+        },
+        {
+          "name": "limit",
+          "title": "Limit",
+          "type": "text",
+          "editable": true,
+          "visible": true,
+          "required": false,
+          "description": "Maximum number of records to return (default 100, max 1000).",
+          "tooltip": "Maximum number of records to return (default 100, max 1000).",
+          "placeholder": "100"
         }
       ]
     },

@@ -19,8 +19,8 @@ EU_Entity_Tracking = "https://entity.eu.fortindr.forticloud.com/v2/entity/"
 EU_Annotation = "https://entity.eu.fortindr.forticloud.com/v2/annotation/"
 EU_Annotation_Bulk = "https://entity.eu.fortindr.forticloud.com/v2/annotation_bulk/"
 
-US_Investigation = "https://investigations.icebrg.io/v1/"
-EU_Investigation = "https://investigations.eu.fortindr.forticloud.com/v1/"
+US_Investigation = "https://investigation.icebrg.io/v1/"
+EU_Investigation = "https://investigation.eu.fortindr.forticloud.com/v1/"
 US_EntityV2 = "https://entity.icebrg.io/v2/"
 EU_EntityV2 = "https://entity.eu.fortindr.forticloud.com/v2/"
 

@@ -1,7 +1,7 @@
 # FortiNDR Cloud API coverage (connector vs official 2025 reference)
 
 Source: official FNDN docs (file 460), downloaded to
-`~/PycharmProjects/fndn-fortiapi-specs/downloads/FortiNDR-Cloud/` — Detections,
+`~/PycharmProjects/fndn-fortiapi-specs/downloads/FortiNDR-Cloud/` - Detections,
 Investigation, Sensor, Entity API References. Auth is `IBToken <key>` (header; docs
 also show a `cookie: IBToken=`). Regions: US `*.icebrg.io`, EU `*.fortindr.forticloud.com`.
 
@@ -24,7 +24,7 @@ also show a `cookie: IBToken=`). Regions: US `*.icebrg.io`, EU `*.fortindr.forti
 - `get_detection_rule_indicators` -> GET /v1/indicators/rule_counts is the documented
   Indicators endpoint (not a bug). The /v1/rules/*_counts endpoints below are additional.
 
-## GAPS — no typed operation (reachable only via execute_an_api_call)
+## GAPS - no typed operation (reachable only via execute_an_api_call)
 
 ### Detection tuning / response (high value for SOAR playbooks)
 - Detection mute/unmute: PUT /v1/detections/{uuid}/mute, /unmute  (only resolve exists)
@@ -39,7 +39,7 @@ also show a `cookie: IBToken=`). Regions: US `*.icebrg.io`, EU `*.fortindr.forti
 - Subscriptions (alert delivery): GET/POST /v1/subscriptions,
   PUT/DELETE /v1/subscriptions/{uuid}, PUT .../{enable,disable}
 
-### Investigation API — ENTIRE family uncovered (run NDR queries from SOAR)
+### Investigation API - ENTIRE family uncovered (run NDR queries from SOAR)
 - Investigations: GET/POST /v1/investigations, GET/PUT/DELETE /v1/investigations/{uuid},
   PUT /v1/investigations/{uuid}/status, POST /v1/investigations/bulk/read
 - Notes:   POST/DELETE /v1/investigations/{uuid}/notes[/{uuid}]
@@ -55,8 +55,8 @@ also show a `cookie: IBToken=`). Regions: US `*.icebrg.io`, EU `*.fortindr.forti
 - GET /v1/history ; PUT /v1/sensors/ (update) ; sensor tags PUT/DELETE /v1/sensors/{id}/tags/{tag}
 
 ## Recommended adds (priority for a FortiSOC use case)
-1. Detection mute/unmute + rule enable/disable/mute — alert triage & tuning from playbooks.
+1. Detection mute/unmute + rule enable/disable/mute - alert triage & tuning from playbooks.
 2. Fix `get_detection_rule_indicators` endpoint.
-3. Rule/detection count ops — dashboards and enrichment.
-4. Investigation + Query ops — pivot from an alert into an NDR hunt.
-5. Subscriptions — manage what FortiNDR pushes.
+3. Rule/detection count ops - dashboards and enrichment.
+4. Investigation + Query ops - pivot from an alert into an NDR hunt.
+5. Subscriptions - manage what FortiNDR pushes.
