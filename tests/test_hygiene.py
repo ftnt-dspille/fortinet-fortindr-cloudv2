@@ -18,7 +18,7 @@ _UUID = re.compile(r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{
 _PLACEHOLDER_UUID = re.compile(r"^00000000-0000-(4000-8000|0000-0000)-")
 # The compiled playbook collection carries workflow IDs generated from step names: not account data.
 _GENERATED_ID_FILES = {"fortinet-fortindr-cloud/playbooks/playbooks.json"}
-_DASHES = re.compile("[–—]")
+_DASHES = re.compile("[\u2013\u2014]")
 
 
 def _tracked_text_files():

@@ -57,7 +57,7 @@ def test_picker_parameters_are_select_type():
 
 
 @pytest.mark.parametrize("raw,bare", [
-    ("Rule one [11111111-2222-4333-8444-555555555555]", "11111111-2222-4333-8444-555555555555"),
+    ("Rule one [00000000-0000-4000-8000-000000000001]", "00000000-0000-4000-8000-000000000001"),
     ("plain-id", "plain-id"),
     ("Name with [brackets] but no trailing id", "Name with [brackets] but no trailing id"),
 ])
