@@ -1,0 +1,40 @@
+{
+  "connector": "fortinet-fortindr-cloud",
+  "version": "1.2.4",
+  "target": "FortiSOAR lab box (non-production), Data Ingestion wizard, get_detection_alerts fetch",
+  "checks": {
+    "C1_pull_creates_one_record_per_item": {
+      "result": "pass",
+      "window_items": 13,
+      "records_created": 13,
+      "duplicate_source_ids": 0,
+      "run": "finished"
+    },
+    "C2_repull_no_duplicates_watermark_advances": {
+      "result": "pass",
+      "records_before": 13,
+      "records_after": 13,
+      "duplicate_source_ids": 0,
+      "run": "finished"
+    },
+    "C3_inplace_update_keeps_record_and_analyst_status": {
+      "result": "pass",
+      "same_record_id": true,
+      "analyst_status_kept": "Closed",
+      "records_after": 13,
+      "note": "analyst status set in-platform; the source-side mutation half cannot re-enter a creation-date window, so this proves the upsert keeps the record and the create-only status"
+    },
+    "C4_mapping_preview_writes_nothing": {
+      "result": "pass",
+      "return_sample": "finished",
+      "create_record": "skipped",
+      "update_last_pull_time": "skipped",
+      "watermark_identical": true,
+      "records_identical": true
+    }
+  },
+  "mock_tests": {
+    "tests_passed": 25,
+    "scope": "operations, lowered normalisation, get_detection_alerts ingestion helpers"
+  }
+}

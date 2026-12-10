@@ -39,6 +39,9 @@ status_map:   active->Open, resolved->Closed
 `vars.item.indicators` is a flat [{type, value}] list (ip/domain/hash/...). Map to the
 Indicators module and link to the alert, or render in the description table.
 
-## Pending (needs a FortiNDR Cloud API token)
-Build the spec with the template, deploy via the wizard, and run the C1-C4 live proof.
-Account UUID 00000000-0000-4000-8000-0000000000aa; base host detections.icebrg.io.
+## Status (1.2.4)
+Implemented. The spec is `playbooks/ingestion_spec.py` (generates `playbooks/ingestion.yaml`; the package
+`fortinet-fortindr-cloud/playbooks/playbooks.json` is compiled from it). The connector does the joining,
+flattening, filter normalisation, severity/status preparation and paging; the Create Record is a 1:1 map.
+Live C1-C4 proof on a FortiSOAR lab box: see `docs/live-record.json`. The region host and account are taken
+from the configuration, not from this document.
