@@ -334,6 +334,19 @@ def get_detections(config, params):
     return response
 
 
+def _whole_number(value, label, default=0):
+    """Text parameter -> non-negative int; blank -> default; anything else -> ConnectorError."""
+    if value is None or str(value).strip() == '':
+        return default
+    try:
+        number = int(str(value).strip())
+    except ValueError:
+        raise ConnectorError('{0} must be a whole number, got {1!r}'.format(label, value))
+    if number < 0:
+        raise ConnectorError('{0} must not be negative'.format(label))
+    return number
+
+
 def get_detection_alerts(config, params):
     """One windowed, enriched pull for Data Ingestion.
 
@@ -343,8 +356,8 @@ def get_detection_alerts(config, params):
     """
     ndr = FortiNDR(config)
     endpoint = detection_cloud_region(config) + 'detections'
-    max_results = int(params.get('max_results') or 0) or None
-    page_size = int(params.get('page_size') or 1000)
+    max_results = _whole_number(params.get('max_results'), 'Max results') or None
+    page_size = _whole_number(params.get('page_size'), 'Page size', 1000)
     base = {
         'account_uuid': config.get('account_uuid') or params.get('account_uuid') or '',
         'status': _lowered(params.get('status')) or ['active'],
@@ -1127,3 +1140,64 @@ operations = {
     'add_investigation_playbook': add_investigation_playbook,
     'delete_investigation_playbook': delete_investigation_playbook,
 }
+
+
+# ---- Dropdown (picker) sources ---------------------------------------------
+# A picker returns "label [uuid]" strings. The bare id is parsed back out of
+# every *_uuid / sensor_id parameter before the operation runs (see
+# _with_bare_ids), so a picked value and a typed UUID behave the same.
+_PICKER_LIMIT = 100
+
+
+def _picker_labels(items, id_key, label_key, limit=_PICKER_LIMIT):
+    labels = []
+    for item in (items or [])[:limit]:
+        if not isinstance(item, dict) or not item.get(id_key):
+            continue
+        labels.append('{0} [{1}]'.format(item.get(label_key) or item[id_key], item[id_key]))
+    return labels
+
+
+def _picker(list_fn, list_field, id_key, label_key):
+    def picker(config, params):
+        resp = list_fn(config, {}) or {}
+        items = resp.get(list_field, []) if isinstance(resp, dict) else []
+        return _picker_labels(items, id_key, label_key)
+    return picker
+
+
+list_rule_options = _picker(get_detection_rules, 'rules', 'uuid', 'name')
+list_sensor_options = _picker(get_sensors, 'sensors', 'sensor_id', 'hostname')
+list_investigation_options = _picker(list_investigations, 'investigations', 'uuid', 'name')
+list_playbook_options = _picker(list_playbooks, 'playbooks', 'uuid', 'name')
+list_subscription_options = _picker(list_subscriptions, 'subscriptions', 'uuid', 'name')
+list_muted_device_options = _picker(list_muted_devices, 'muted_devices', 'uuid', 'cidr')
+
+operations.update({
+    'list_rule_options': list_rule_options,
+    'list_sensor_options': list_sensor_options,
+    'list_investigation_options': list_investigation_options,
+    'list_playbook_options': list_playbook_options,
+    'list_subscription_options': list_subscription_options,
+    'list_muted_device_options': list_muted_device_options,
+})
+
+
+def _bare_id(value):
+    """'Label [id]' (a picker value) -> 'id'; anything else unchanged."""
+    if isinstance(value, str) and value.endswith(']') and ' [' in value:
+        return value[value.rindex(' [') + 2:-1]
+    return value
+
+
+def _with_bare_ids(fn):
+    def wrapped(config, params):
+        for key in list(params.keys()):
+            if key == 'sensor_id' or key.endswith('_uuid'):
+                params[key] = _bare_id(params[key])
+        return fn(config, params)
+    wrapped.__name__ = getattr(fn, '__name__', 'op')
+    return wrapped
+
+
+operations = {name: _with_bare_ids(fn) for name, fn in operations.items()}

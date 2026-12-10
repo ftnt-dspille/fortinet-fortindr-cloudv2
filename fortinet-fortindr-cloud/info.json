@@ -85,9 +85,10 @@
           "required": false,
           "editable": true,
           "visible": true,
-          "type": "text",
+          "type": "select",
           "name": "sensor_id",
-          "tooltip": "Only pull PCAPs captured on the specified sensor."
+          "tooltip": "Only pull PCAPs captured on the specified sensor.",
+          "apiOperation": "list_sensor_options"
         },
         {
           "title": "Created Start DateTime",
@@ -209,7 +210,35 @@
             }
           }
         }
-      ]
+      ],
+      "output_schema": {
+        "pcaptasks": [
+          {
+            "account_code": "",
+            "actual_end_time": "",
+            "actual_start_time": "",
+            "bpf": "",
+            "created": "",
+            "created_email": "",
+            "created_uuid": "",
+            "description": "",
+            "files": [],
+            "has_files": false,
+            "name": "",
+            "requested_end_time": "",
+            "requested_start_time": "",
+            "sensor_ids": [],
+            "status": "",
+            "task_data": "",
+            "task_type": "",
+            "task_uuid": "",
+            "updated": "",
+            "updated_email": "",
+            "updated_uuid": ""
+          }
+        ],
+        "result_count": 0
+      }
     },
     {
       "operation": "download_pcap_task_file",
@@ -240,7 +269,9 @@
           "tooltip": "Specify the name of the file based on which you want to download pcap task from FortiNDR cloud."
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "message": ""
+      }
     },
     {
       "operation": "terminate_pcap_task",
@@ -302,9 +333,10 @@
           "required": false,
           "editable": true,
           "visible": true,
-          "type": "text",
+          "type": "select",
           "name": "sensor_id",
-          "tooltip": "Fetch the specified sensor."
+          "tooltip": "Fetch the specified sensor.",
+          "apiOperation": "list_sensor_options"
         },
         {
           "title": "Account Code",
@@ -371,9 +403,10 @@
           "required": false,
           "editable": true,
           "visible": true,
-          "type": "text",
+          "type": "select",
           "name": "sensor_id",
-          "tooltip": "Fetch telemetry for the specified sensor."
+          "tooltip": "Fetch telemetry for the specified sensor.",
+          "apiOperation": "list_sensor_options"
         },
         {
           "title": "Account Code",
@@ -605,9 +638,10 @@
           "required": false,
           "editable": true,
           "visible": true,
-          "type": "text",
+          "type": "select",
           "name": "sensor_id",
-          "description": "Specify the ID of the sensor based on which you want to retrieve telemetry packetstats from FortiNDR Cloud."
+          "description": "Specify the ID of the sensor based on which you want to retrieve telemetry packetstats from FortiNDR Cloud.",
+          "apiOperation": "list_sensor_options"
         },
         {
           "title": "Interval",
@@ -893,9 +927,10 @@
           "required": false,
           "editable": true,
           "visible": true,
-          "type": "text",
+          "type": "select",
           "name": "rule_uuid",
-          "description": "Specify the UUID of the rule based on which you want to retrieve detections from FortiNDR Cloud."
+          "description": "Specify the UUID of the rule based on which you want to retrieve detections from FortiNDR Cloud.",
+          "apiOperation": "list_rule_options"
         },
         {
           "title": "Sensor ID",
@@ -903,9 +938,10 @@
           "required": false,
           "editable": true,
           "visible": true,
-          "type": "text",
+          "type": "select",
           "name": "sensor_id",
-          "description": "Specify the ID of the sensor based on which you want to retrieve detections from FortiNDR Cloud."
+          "description": "Specify the ID of the sensor based on which you want to retrieve detections from FortiNDR Cloud.",
+          "apiOperation": "list_sensor_options"
         },
         {
           "title": "Status",
@@ -1222,10 +1258,11 @@
         {
           "title": "Rule UUID",
           "name": "rule_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Optional: only detections for this rule.",
           "tooltip": "Optional: only detections for this rule.",
-          "required": false
+          "required": false,
+          "apiOperation": "list_rule_options"
         },
         {
           "title": "Device IP",
@@ -1637,9 +1674,10 @@
           "required": false,
           "editable": true,
           "visible": true,
-          "type": "text",
+          "type": "select",
           "name": "rule_uuid",
-          "tooltip": "UUID of the associated rule that produced the indicator. Note: Get \"Rule UUID\" value from \"Get All Detections List\" operation response."
+          "tooltip": "UUID of the associated rule that produced the indicator. Note: Get \"Rule UUID\" value from \"Get All Detections List\" operation response.",
+          "apiOperation": "list_rule_options"
         },
         {
           "title": "Detection Muted",
@@ -2002,9 +2040,10 @@
           "required": true,
           "editable": true,
           "visible": true,
-          "type": "text",
+          "type": "select",
           "name": "rule_uuid",
-          "tooltip": "Only include rule sub-objects for a specific account. Note: Get \"Rule UUID\" value from \"Get All Detections List\" operation response."
+          "tooltip": "Only include rule sub-objects for a specific account. Note: Get \"Rule UUID\" value from \"Get All Detections List\" operation response.",
+          "apiOperation": "list_rule_options"
         },
         {
           "title": "Rule Account UUID",
@@ -2080,9 +2119,10 @@
           "required": true,
           "editable": true,
           "visible": true,
-          "type": "text",
+          "type": "select",
           "name": "rule_uuid",
-          "tooltip": "Specify the UUID of the rule based on which you want to retrieve detection rule events from FortiNDR cloud. Note: Get \"Rule UUID\" value from \"Get All Detections List\" operation response."
+          "tooltip": "Specify the UUID of the rule based on which you want to retrieve detection rule events from FortiNDR cloud. Note: Get \"Rule UUID\" value from \"Get All Detections List\" operation response.",
+          "apiOperation": "list_rule_options"
         },
         {
           "title": "Limit",
@@ -2541,7 +2581,9 @@
           "description": "(Optional) Specify data, as JSON, to be sent as the request payload (typically for POST or PUT requests)."
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "message": ""
+      }
     },
     {
       "operation": "mute_detection",
@@ -2549,7 +2591,9 @@
       "description": "PUT detections/{detection_uuid}/mute - Mute Detection on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "mute_detection",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Detection UUID",
@@ -2575,7 +2619,9 @@
       "description": "PUT detections/{detection_uuid}/unmute - Unmute Detection on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "unmute_detection",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Detection UUID",
@@ -2593,7 +2639,9 @@
       "description": "POST rules - Create Rule on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "create_rule",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Account UUID",
@@ -2699,15 +2747,18 @@
       "description": "PUT rules/{rule_uuid} - Update Rule on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "update_rule",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Rule UUID",
           "name": "rule_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Rule UUID.",
           "tooltip": "Rule UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_rule_options"
         },
         {
           "title": "Name",
@@ -2805,15 +2856,18 @@
       "description": "DELETE rules/{rule_uuid} - Delete Rule on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "delete_rule",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Rule UUID",
           "name": "rule_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Rule UUID.",
           "tooltip": "Rule UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_rule_options"
         }
       ]
     },
@@ -2823,15 +2877,18 @@
       "description": "PUT rules/{rule_uuid}/enable - Enable Rule on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "enable_rule",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Rule UUID",
           "name": "rule_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Rule UUID.",
           "tooltip": "Rule UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_rule_options"
         }
       ]
     },
@@ -2841,15 +2898,18 @@
       "description": "PUT rules/{rule_uuid}/disable - Disable Rule on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "disable_rule",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Rule UUID",
           "name": "rule_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Rule UUID.",
           "tooltip": "Rule UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_rule_options"
         }
       ]
     },
@@ -2859,15 +2919,18 @@
       "description": "PUT rules/{rule_uuid}/share - Share Rule on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "share_rule",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Rule UUID",
           "name": "rule_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Rule UUID.",
           "tooltip": "Rule UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_rule_options"
         },
         {
           "title": "Shared Account UUIDs",
@@ -2893,7 +2956,66 @@
       "description": "POST rules/bulk/get/uuid - Get Rules By UUID on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "get_rules_by_uuid",
-      "output_schema": {},
+      "output_schema": {
+        "accounts": [
+          {
+            "name": "",
+            "uuid": ""
+          }
+        ],
+        "rules": [
+          {
+            "account_uuid": "",
+            "auto_resolution_minutes": 0,
+            "category": "",
+            "confidence": "",
+            "created": "",
+            "created_user_uuid": "",
+            "critical_updated": "",
+            "description": "",
+            "device_ip_fields": [
+              ""
+            ],
+            "enabled": false,
+            "indicator_fields": [
+              ""
+            ],
+            "mitre_classification": "",
+            "name": "",
+            "primary_attack_id": "",
+            "query_signature": "",
+            "rule_accounts": [
+              {
+                "account_uuid": "",
+                "auto_resolution_minutes": "",
+                "detection_count": 0,
+                "detection_muted_count": 0,
+                "detection_resolved_count": 0,
+                "first_seen": "",
+                "last_seen": "",
+                "muted": false,
+                "muted_comment": "",
+                "muted_timestamp": "",
+                "muted_user_uuid": "",
+                "query_filter": "",
+                "tags": []
+              }
+            ],
+            "run_account_uuids": "",
+            "secondary_attack_id": "",
+            "severity": "",
+            "shared_account_uuids": "",
+            "source_excludes": [
+              ""
+            ],
+            "specificity": "",
+            "tags": [],
+            "updated": "",
+            "updated_user_uuid": "",
+            "uuid": ""
+          }
+        ]
+      },
       "parameters": [
         {
           "title": "Rule UUIDs",
@@ -2922,15 +3044,18 @@
       "description": "PUT rules/{rule_uuid}/account/{account_uuid}/mute - Mute Rule For Account on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "mute_rule_for_account",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Rule UUID",
           "name": "rule_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Rule UUID.",
           "tooltip": "Rule UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_rule_options"
         },
         {
           "title": "Account UUID",
@@ -2956,15 +3081,18 @@
       "description": "PUT rules/{rule_uuid}/account/{account_uuid}/unmute - Unmute Rule For Account on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "unmute_rule_for_account",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Rule UUID",
           "name": "rule_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Rule UUID.",
           "tooltip": "Rule UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_rule_options"
         },
         {
           "title": "Account UUID",
@@ -2982,15 +3110,20 @@
       "description": "GET rules/{rule_uuid}/muted_devices - Get Rule Muted Devices on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "get_rule_muted_devices",
-      "output_schema": {},
+      "output_schema": {
+        "muted_devices": [],
+        "result_count": 0,
+        "total_count": 0
+      },
       "parameters": [
         {
           "title": "Rule UUID",
           "name": "rule_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Rule UUID.",
           "tooltip": "Rule UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_rule_options"
         }
       ]
     },
@@ -3000,15 +3133,18 @@
       "description": "POST rules/{rule_uuid}/muted_devices - Create Rule Muted Device on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "create_rule_muted_device",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Rule UUID",
           "name": "rule_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Rule UUID.",
           "tooltip": "Rule UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_rule_options"
         },
         {
           "title": "Account UUID",
@@ -3042,15 +3178,18 @@
       "description": "PUT rules/{rule_uuid}/muted_devices/{rule_muted_device_uuid} - Update Rule Muted Device on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "update_rule_muted_device",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Rule UUID",
           "name": "rule_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Rule UUID.",
           "tooltip": "Rule UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_rule_options"
         },
         {
           "title": "Rule Muted Device UUID",
@@ -3092,15 +3231,18 @@
       "description": "DELETE rules/{rule_uuid}/muted_devices/{rule_muted_device_uuid} - Delete Rule Muted Device on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "delete_rule_muted_device",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Rule UUID",
           "name": "rule_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Rule UUID.",
           "tooltip": "Rule UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_rule_options"
         },
         {
           "title": "Rule Muted Device UUID",
@@ -3118,7 +3260,15 @@
       "description": "GET rules/active_detection_counts - Get Active Detection Counts on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "get_active_detection_counts",
-      "output_schema": {},
+      "output_schema": {
+        "active_detection_counts": [
+          {
+            "count": 0,
+            "timestamp": ""
+          }
+        ],
+        "result_count": 0
+      },
       "parameters": [
         {
           "title": "Account UUID",
@@ -3136,7 +3286,16 @@
       "description": "GET rules/detected_resolved_counts - Get Detected Resolved Counts on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "get_detected_resolved_counts",
-      "output_schema": {},
+      "output_schema": {
+        "detected_resolved_counts": [
+          {
+            "count": 0,
+            "status": "",
+            "timestamp": ""
+          }
+        ],
+        "result_count": 0
+      },
       "parameters": [
         {
           "title": "Account UUID",
@@ -3154,15 +3313,24 @@
       "description": "GET rules/{rule_uuid}/device_counts - Get Rule Device Counts on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "get_rule_device_counts",
-      "output_schema": {},
+      "output_schema": {
+        "device_counts": [
+          {
+            "count": 0,
+            "timestamp": ""
+          }
+        ],
+        "result_count": 0
+      },
       "parameters": [
         {
           "title": "Rule UUID",
           "name": "rule_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Rule UUID.",
           "tooltip": "Rule UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_rule_options"
         }
       ]
     },
@@ -3172,15 +3340,19 @@
       "description": "GET rules/{rule_uuid}/event_counts - Get Rule Event Counts on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "get_rule_event_counts",
-      "output_schema": {},
+      "output_schema": {
+        "event_counts": [],
+        "result_count": 0
+      },
       "parameters": [
         {
           "title": "Rule UUID",
           "name": "rule_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Rule UUID.",
           "tooltip": "Rule UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_rule_options"
         }
       ]
     },
@@ -3190,7 +3362,22 @@
       "description": "GET muted_devices - List Muted Devices on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "list_muted_devices",
-      "output_schema": {},
+      "output_schema": {
+        "muted_devices": [
+          {
+            "account_uuid": "",
+            "cidr": "",
+            "created": "",
+            "created_user_uuid": "",
+            "description": "",
+            "updated": "",
+            "updated_user_uuid": "",
+            "uuid": ""
+          }
+        ],
+        "result_count": 0,
+        "total_count": 0
+      },
       "parameters": [
         {
           "title": "Account UUID",
@@ -3208,15 +3395,18 @@
       "description": "GET muted_devices/{muted_device_uuid} - Get Muted Device on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "get_muted_device",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Muted Device UUID",
           "name": "muted_device_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Muted Device UUID.",
           "tooltip": "Muted Device UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_muted_device_options"
         }
       ]
     },
@@ -3226,7 +3416,9 @@
       "description": "POST muted_devices - Create Muted Device on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "create_muted_device",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Account UUID",
@@ -3260,15 +3452,18 @@
       "description": "PUT muted_devices/{muted_device_uuid} - Update Muted Device on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "update_muted_device",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Muted Device UUID",
           "name": "muted_device_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Muted Device UUID.",
           "tooltip": "Muted Device UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_muted_device_options"
         },
         {
           "title": "Account UUID",
@@ -3302,15 +3497,18 @@
       "description": "DELETE muted_devices/{muted_device_uuid} - Delete Muted Device on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "delete_muted_device",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Muted Device UUID",
           "name": "muted_device_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Muted Device UUID.",
           "tooltip": "Muted Device UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_muted_device_options"
         }
       ]
     },
@@ -3320,7 +3518,11 @@
       "description": "GET excluded_devices - List Excluded Devices on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "list_excluded_devices",
-      "output_schema": {},
+      "output_schema": {
+        "excluded_devices": [],
+        "result_count": 0,
+        "total_count": 0
+      },
       "parameters": [
         {
           "title": "Account UUID",
@@ -3338,7 +3540,9 @@
       "description": "GET excluded_devices/{excluded_device_uuid} - Get Excluded Device on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "get_excluded_device",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Excluded Device UUID",
@@ -3356,7 +3560,9 @@
       "description": "POST excluded_devices - Create Excluded Device on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "create_excluded_device",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Account UUID",
@@ -3398,7 +3604,9 @@
       "description": "PUT excluded_devices/{excluded_device_uuid} - Update Excluded Device on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "update_excluded_device",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Excluded Device UUID",
@@ -3448,7 +3656,9 @@
       "description": "DELETE excluded_devices/{excluded_device_uuid} - Delete Excluded Device on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "delete_excluded_device",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Excluded Device UUID",
@@ -3466,7 +3676,31 @@
       "description": "GET subscriptions - List Subscriptions on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "list_subscriptions",
-      "output_schema": {},
+      "output_schema": {
+        "result_count": 0,
+        "subscriptions": [
+          {
+            "account_uuids": [
+              ""
+            ],
+            "categories": [],
+            "confidences": [],
+            "created": "",
+            "digest_time": "",
+            "digest_time_zone": "",
+            "enabled": false,
+            "include_resolved_detections": false,
+            "name": "",
+            "severities": [],
+            "subscription_types": [
+              ""
+            ],
+            "updated": "",
+            "uuid": ""
+          }
+        ],
+        "total_count": 0
+      },
       "parameters": [
         {
           "title": "Account UUID",
@@ -3484,7 +3718,9 @@
       "description": "POST subscriptions - Create Subscription on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "create_subscription",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Name",
@@ -3526,15 +3762,18 @@
       "description": "PUT subscriptions/{subscription_uuid} - Update Subscription on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "update_subscription",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Subscription UUID",
           "name": "subscription_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Subscription UUID.",
           "tooltip": "Subscription UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_subscription_options"
         },
         {
           "title": "Name",
@@ -3568,15 +3807,18 @@
       "description": "DELETE subscriptions/{subscription_uuid} - Delete Subscription on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "delete_subscription",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Subscription UUID",
           "name": "subscription_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Subscription UUID.",
           "tooltip": "Subscription UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_subscription_options"
         }
       ]
     },
@@ -3586,15 +3828,18 @@
       "description": "PUT subscriptions/{subscription_uuid}/enable - Enable Subscription on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "enable_subscription",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Subscription UUID",
           "name": "subscription_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Subscription UUID.",
           "tooltip": "Subscription UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_subscription_options"
         }
       ]
     },
@@ -3604,15 +3849,18 @@
       "description": "PUT subscriptions/{subscription_uuid}/disable - Disable Subscription on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "disable_subscription",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Subscription UUID",
           "name": "subscription_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Subscription UUID.",
           "tooltip": "Subscription UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_subscription_options"
         }
       ]
     },
@@ -3622,7 +3870,12 @@
       "description": "GET tracking/ip_blacklist/{account_uuid} - Get IP Blacklist on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "get_ip_blacklist",
-      "output_schema": {},
+      "output_schema": {
+        "ip_blacklist": {
+          "account_uuid": "",
+          "ip_blacklist_entries": []
+        }
+      },
       "parameters": [
         {
           "title": "Account UUID",
@@ -3640,7 +3893,9 @@
       "description": "POST tracking/ip_blacklist - Add IP Blacklist on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "add_ip_blacklist",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Account UUID",
@@ -3674,7 +3929,9 @@
       "description": "PUT tracking/ip_blacklist/{account_uuid} - Update IP Blacklist on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "update_ip_blacklist",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Account UUID",
@@ -3708,7 +3965,9 @@
       "description": "DELETE tracking/ip_blacklist/{account_uuid}/{ip} - Delete IP Blacklist on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "delete_ip_blacklist",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Account UUID",
@@ -3734,7 +3993,14 @@
       "description": "POST tracking/bulk/get/ip - Bulk Get IP Tracking on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "bulk_get_ip_tracking",
-      "output_schema": {},
+      "output_schema": {
+        "entity_tracking_bulk_response": {
+          "dhcp": [],
+          "limit": 0,
+          "offset": 0,
+          "total": 0
+        }
+      },
       "parameters": [
         {
           "title": "IP Addresses",
@@ -3760,7 +4026,28 @@
       "description": "GET annotated_entities - Get Annotated Entities on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "get_annotated_entities",
-      "output_schema": {},
+      "output_schema": {
+        "account_entity_annotations": [
+          {
+            "account_code": "",
+            "annotations": [
+              {
+                "name": "",
+                "values": [
+                  ""
+                ]
+              }
+            ],
+            "entity": {
+              "entity": "",
+              "entity_type": ""
+            }
+          }
+        ],
+        "limit": 0,
+        "offset": 0,
+        "total": 0
+      },
       "parameters": [
         {
           "title": "Account UUID",
@@ -3778,7 +4065,23 @@
       "description": "GET annotated_values - Get Annotated Values on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "get_annotated_values",
-      "output_schema": {},
+      "output_schema": {
+        "limit": 0,
+        "offset": 0,
+        "total": 0,
+        "values": [
+          {
+            "account_code": "",
+            "annotation_uuid": "",
+            "created": "",
+            "created_user_uuid": "",
+            "description": "",
+            "name": "",
+            "updated": "",
+            "value": ""
+          }
+        ]
+      },
       "parameters": [
         {
           "title": "Account UUID",
@@ -3796,15 +4099,34 @@
       "description": "GET history - Get Sensor History on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "get_sensor_history",
-      "output_schema": {},
+      "output_schema": {
+        "histories": [
+          {
+            "account_uuid": "",
+            "action": "",
+            "comment": "",
+            "sensor_id": "",
+            "timestamp": "",
+            "user_account_uuid": "",
+            "user_uuid": ""
+          }
+        ],
+        "limit": 0,
+        "offset": 0,
+        "result_count": 0,
+        "sort_by": "",
+        "sort_order": "",
+        "total_count": 0
+      },
       "parameters": [
         {
           "title": "Sensor Id",
           "name": "sensor_id",
-          "type": "text",
+          "type": "select",
           "description": "Sensor Id.",
           "tooltip": "Sensor Id.",
-          "required": false
+          "required": false,
+          "apiOperation": "list_sensor_options"
         },
         {
           "name": "sort_order",
@@ -3847,15 +4169,18 @@
       "description": "PUT sensors/ - Update Sensor on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "update_sensor",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Sensor Id",
           "name": "sensor_id",
-          "type": "text",
+          "type": "select",
           "description": "Sensor Id.",
           "tooltip": "Sensor Id.",
-          "required": false
+          "required": false,
+          "apiOperation": "list_sensor_options"
         },
         {
           "title": "Additional Fields",
@@ -3873,15 +4198,18 @@
       "description": "PUT sensors/{sensor_id}/tags/{tag} - Add Sensor Tag on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "add_sensor_tag",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Sensor Id",
           "name": "sensor_id",
-          "type": "text",
+          "type": "select",
           "description": "Sensor Id.",
           "tooltip": "Sensor Id.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_sensor_options"
         },
         {
           "title": "Tag",
@@ -3899,15 +4227,18 @@
       "description": "DELETE sensors/{sensor_id}/tags/{tag} - Delete Sensor Tag on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "delete_sensor_tag",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Sensor Id",
           "name": "sensor_id",
-          "type": "text",
+          "type": "select",
           "description": "Sensor Id.",
           "tooltip": "Sensor Id.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_sensor_options"
         },
         {
           "title": "Tag",
@@ -3925,7 +4256,38 @@
       "description": "GET investigations - List Investigations on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "list_investigations",
-      "output_schema": {},
+      "output_schema": {
+        "investigations": [
+          {
+            "account_uuid": "",
+            "complete_query_count": 0,
+            "created": "",
+            "created_user_uuid": "",
+            "description": "",
+            "elements": [],
+            "error_query_count": 0,
+            "name": "",
+            "private": false,
+            "query_account_uuids": [
+              ""
+            ],
+            "queued_query_count": 0,
+            "running_query_count": 0,
+            "status": "",
+            "total_query_count": 0,
+            "type": "",
+            "updated": "",
+            "updated_user_uuid": "",
+            "uuid": ""
+          }
+        ],
+        "limit": 0,
+        "offset": 0,
+        "result_count": 0,
+        "sort_by": "",
+        "sort_order": "",
+        "total_count": 0
+      },
       "parameters": [
         {
           "title": "Account UUID",
@@ -3975,15 +4337,39 @@
       "description": "GET investigations/{investigation_uuid} - Get Investigation on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "get_investigation",
-      "output_schema": {},
+      "output_schema": {
+        "investigation": {
+          "account_uuid": "",
+          "complete_query_count": 0,
+          "created": "",
+          "created_user_uuid": "",
+          "description": "",
+          "elements": [],
+          "error_query_count": 0,
+          "name": "",
+          "private": false,
+          "query_account_uuids": [
+            ""
+          ],
+          "queued_query_count": 0,
+          "running_query_count": 0,
+          "status": "",
+          "total_query_count": 0,
+          "type": "",
+          "updated": "",
+          "updated_user_uuid": "",
+          "uuid": ""
+        }
+      },
       "parameters": [
         {
           "title": "Investigation UUID",
           "name": "investigation_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Investigation UUID.",
           "tooltip": "Investigation UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_investigation_options"
         }
       ]
     },
@@ -3993,7 +4379,9 @@
       "description": "POST investigations - Create Investigation on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "create_investigation",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Account UUID",
@@ -4043,15 +4431,18 @@
       "description": "PUT investigations/{investigation_uuid} - Update Investigation on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "update_investigation",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Investigation UUID",
           "name": "investigation_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Investigation UUID.",
           "tooltip": "Investigation UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_investigation_options"
         },
         {
           "title": "Name",
@@ -4085,15 +4476,18 @@
       "description": "DELETE investigations/{investigation_uuid} - Delete Investigation on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "delete_investigation",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Investigation UUID",
           "name": "investigation_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Investigation UUID.",
           "tooltip": "Investigation UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_investigation_options"
         }
       ]
     },
@@ -4103,15 +4497,18 @@
       "description": "PUT investigations/{investigation_uuid}/status - Update Investigation Status on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "update_investigation_status",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Investigation UUID",
           "name": "investigation_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Investigation UUID.",
           "tooltip": "Investigation UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_investigation_options"
         },
         {
           "title": "Status",
@@ -4129,7 +4526,9 @@
       "description": "POST investigations/bulk/read - Bulk Read Investigations on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "bulk_read_investigations",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Include",
@@ -4163,15 +4562,18 @@
       "description": "POST investigations/{investigation_uuid}/queries - Create Investigation Query on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "create_investigation_query",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Investigation UUID",
           "name": "investigation_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Investigation UUID.",
           "tooltip": "Investigation UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_investigation_options"
         },
         {
           "title": "Query",
@@ -4237,15 +4639,18 @@
       "description": "DELETE investigations/{investigation_uuid}/queries/{query_uuid} - Delete Investigation Query on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "delete_investigation_query",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Investigation UUID",
           "name": "investigation_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Investigation UUID.",
           "tooltip": "Investigation UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_investigation_options"
         },
         {
           "title": "Query UUID",
@@ -4263,15 +4668,18 @@
       "description": "POST investigations/{investigation_uuid}/notes - Add Investigation Note on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "add_investigation_note",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Investigation UUID",
           "name": "investigation_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Investigation UUID.",
           "tooltip": "Investigation UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_investigation_options"
         },
         {
           "title": "Note",
@@ -4297,15 +4705,18 @@
       "description": "DELETE investigations/{investigation_uuid}/notes/{note_uuid} - Delete Investigation Note on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "delete_investigation_note",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Investigation UUID",
           "name": "investigation_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Investigation UUID.",
           "tooltip": "Investigation UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_investigation_options"
         },
         {
           "title": "Note UUID",
@@ -4323,7 +4734,54 @@
       "description": "GET playbooks - List Playbooks on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "list_playbooks",
-      "output_schema": {},
+      "output_schema": {
+        "limit": 0,
+        "offset": 0,
+        "playbooks": [
+          {
+            "account_uuid": "",
+            "attack_ids": "",
+            "categories": [],
+            "created": "",
+            "created_user_uuid": "",
+            "description": "",
+            "from_interval": {
+              "relative_to_event": false,
+              "type": "",
+              "value": 0
+            },
+            "name": "",
+            "queries": [
+              {
+                "description": "",
+                "limit": "",
+                "name": "",
+                "query": "",
+                "query_language": "",
+                "sort_by": "",
+                "sort_order": ""
+              }
+            ],
+            "shared": false,
+            "tags": [
+              ""
+            ],
+            "to_interval": {
+              "relative_to_event": false,
+              "type": "",
+              "value": 0
+            },
+            "updated": "",
+            "updated_user_uuid": "",
+            "uuid": "",
+            "variables": []
+          }
+        ],
+        "result_count": 0,
+        "sort_by": "",
+        "sort_order": "",
+        "total_count": 0
+      },
       "parameters": [
         {
           "name": "search",
@@ -4388,15 +4846,55 @@
       "description": "GET playbooks/{playbook_uuid} - Get Playbook on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "get_playbook",
-      "output_schema": {},
+      "output_schema": {
+        "playbook": {
+          "account_uuid": "",
+          "attack_ids": "",
+          "categories": [],
+          "created": "",
+          "created_user_uuid": "",
+          "description": "",
+          "from_interval": {
+            "relative_to_event": false,
+            "type": "",
+            "value": 0
+          },
+          "name": "",
+          "queries": [
+            {
+              "description": "",
+              "limit": "",
+              "name": "",
+              "query": "",
+              "query_language": "",
+              "sort_by": "",
+              "sort_order": ""
+            }
+          ],
+          "shared": false,
+          "tags": [
+            ""
+          ],
+          "to_interval": {
+            "relative_to_event": false,
+            "type": "",
+            "value": 0
+          },
+          "updated": "",
+          "updated_user_uuid": "",
+          "uuid": "",
+          "variables": []
+        }
+      },
       "parameters": [
         {
           "title": "Playbook UUID",
           "name": "playbook_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Playbook UUID.",
           "tooltip": "Playbook UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_playbook_options"
         }
       ]
     },
@@ -4406,23 +4904,27 @@
       "description": "POST investigations/{investigation_uuid}/playbooks - Add Investigation Playbook on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "add_investigation_playbook",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Investigation UUID",
           "name": "investigation_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Investigation UUID.",
           "tooltip": "Investigation UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_investigation_options"
         },
         {
           "title": "Playbook UUID",
           "name": "playbook_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Playbook UUID.",
           "tooltip": "Playbook UUID.",
-          "required": false
+          "required": false,
+          "apiOperation": "list_playbook_options"
         },
         {
           "title": "Additional Fields",
@@ -4440,25 +4942,119 @@
       "description": "DELETE investigations/{investigation_uuid}/playbooks/{playbook_uuid} - Delete Investigation Playbook on FortiNDR Cloud.",
       "category": "investigation",
       "annotation": "delete_investigation_playbook",
-      "output_schema": {},
+      "output_schema": {
+        "message": ""
+      },
       "parameters": [
         {
           "title": "Investigation UUID",
           "name": "investigation_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Investigation UUID.",
           "tooltip": "Investigation UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_investigation_options"
         },
         {
           "title": "Playbook UUID",
           "name": "playbook_uuid",
-          "type": "text",
+          "type": "select",
           "description": "Playbook UUID.",
           "tooltip": "Playbook UUID.",
-          "required": true
+          "required": true,
+          "apiOperation": "list_playbook_options"
         }
       ]
+    },
+    {
+      "operation": "list_rule_options",
+      "title": "Get Rule Options (dropdown)",
+      "description": "Lists detection rules for the Rule dropdown.",
+      "category": "investigation",
+      "annotation": "list_rule_options",
+      "enabled": true,
+      "visible": false,
+      "parameters": [],
+      "output_schema": {
+        "items": [
+          ""
+        ]
+      }
+    },
+    {
+      "operation": "list_sensor_options",
+      "title": "Get Sensor Options (dropdown)",
+      "description": "Lists sensors for the Sensor dropdown.",
+      "category": "investigation",
+      "annotation": "list_sensor_options",
+      "enabled": true,
+      "visible": false,
+      "parameters": [],
+      "output_schema": {
+        "items": [
+          ""
+        ]
+      }
+    },
+    {
+      "operation": "list_investigation_options",
+      "title": "Get Investigation Options (dropdown)",
+      "description": "Lists investigations for the Investigation dropdown.",
+      "category": "investigation",
+      "annotation": "list_investigation_options",
+      "enabled": true,
+      "visible": false,
+      "parameters": [],
+      "output_schema": {
+        "items": [
+          ""
+        ]
+      }
+    },
+    {
+      "operation": "list_playbook_options",
+      "title": "Get Playbook Options (dropdown)",
+      "description": "Lists playbooks for the Playbook dropdown.",
+      "category": "investigation",
+      "annotation": "list_playbook_options",
+      "enabled": true,
+      "visible": false,
+      "parameters": [],
+      "output_schema": {
+        "items": [
+          ""
+        ]
+      }
+    },
+    {
+      "operation": "list_subscription_options",
+      "title": "Get Subscription Options (dropdown)",
+      "description": "Lists subscriptions for the Subscription dropdown.",
+      "category": "investigation",
+      "annotation": "list_subscription_options",
+      "enabled": true,
+      "visible": false,
+      "parameters": [],
+      "output_schema": {
+        "items": [
+          ""
+        ]
+      }
+    },
+    {
+      "operation": "list_muted_device_options",
+      "title": "Get Muted Device Options (dropdown)",
+      "description": "Lists muted devices for the Muted device dropdown.",
+      "category": "investigation",
+      "annotation": "list_muted_device_options",
+      "enabled": true,
+      "visible": false,
+      "parameters": [],
+      "output_schema": {
+        "items": [
+          ""
+        ]
+      }
     }
   ]
 }

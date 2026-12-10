@@ -1,3 +1,16 @@
+## What's New in 1.2.4 (continued)
+
+- Dropdowns: rule, sensor, investigation, playbook, subscription and muted-device parameters now pick from live lists (hidden `list_*_options` sources). Picked values are sent as the bare id.
+- Output schemas: every operation declares an output schema (19 from captured responses; 45 write operations carry the generic message envelope until their live response is captured).
+- Input checks: detection-alert `max_results` and `page_size` reject non-numeric values with a clear error.
+- Test suite: contract table for every operation, schema and picker checks, use-case paths UC1-UC3, read-only live suite (skipped without credentials), release hygiene guard, coverage measured at 92 percent.
+
+## What's Fixed (continued)
+
+- Sensor and investigation write bodies follow the reference (see the earlier fixes above).
+- Unknown operation names return a clear error; the execute log line names the operation.
+- Use-case playbooks render a missing source IP as empty, so a contain action is not attempted on an alert without an IP.
+
 #### What's New in 1.2.4
 
 - Data Ingestion redesigned. The shipped per-rule loop (which mapped every alert from `rules[0]`) is replaced by the three-playbook ingestion chain. Fetch calls one operation, **Get Detection Alerts**, with the window, the detection-status filter and the cap. The operation pages FortiNDR, joins each detection to its own rule, normalises the filter values, and prepares FortiSOAR-ready alert fields (name, severity, status, description, MITRE ids). Create Record is a plain field map, upserted on the detection uuid, with status set on create only so analyst triage is never reset.

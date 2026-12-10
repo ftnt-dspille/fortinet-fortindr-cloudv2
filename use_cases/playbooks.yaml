@@ -16,7 +16,7 @@ playbooks:
       - name: Set Context
         type: set_variable
         vars:
-          device_ip: "{{ vars.input.records[0].sourceIp }}"
+          device_ip: "{{ vars.input.records[0].sourceIp or '' }}"
           rule_name: "{{ vars.input.records[0].name }}"
           ttl: "12 Hour"
         next: Have Device IP
@@ -59,7 +59,7 @@ playbooks:
       - name: Set Context
         type: set_variable
         vars:
-          device_ip: "{{ vars.input.records[0].sourceIp }}"
+          device_ip: "{{ vars.input.records[0].sourceIp or '' }}"
         next: Unblock at FortiGate
       - name: Unblock at FortiGate
         type: connector
@@ -90,7 +90,7 @@ playbooks:
       - name: Set Context
         type: set_variable
         vars:
-          device_ip: "{{ vars.input.records[0].sourceIp }}"
+          device_ip: "{{ vars.input.records[0].sourceIp or '' }}"
           rule_name: "{{ vars.input.records[0].name }}"
         next: Find Collector
       - name: Find Collector
@@ -138,7 +138,7 @@ playbooks:
         next: Set Context
       - name: Set Context
         type: set_variable
-        vars: {device_ip: "{{ vars.input.records[0].sourceIp }}"}
+        vars: {device_ip: "{{ vars.input.records[0].sourceIp or '' }}"}
         next: Find Collector
       - name: Find Collector
         type: connector
@@ -187,7 +187,7 @@ playbooks:
         type: set_variable
         vars:
           account_uuid: "{{ vars.input.params.account_uuid }}"
-          device_ip: "{{ vars.input.records[0].sourceIp }}"
+          device_ip: "{{ vars.input.records[0].sourceIp or '' }}"
           indicator: "{{ vars.input.params.hunt_indicator or vars.input.records[0].sourceIp }}"
           rule_name: "{{ vars.input.records[0].name }}"
         next: Create Investigation

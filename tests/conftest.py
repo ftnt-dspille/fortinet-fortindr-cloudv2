@@ -23,6 +23,7 @@ def _load_operations():
         debug=lambda *a, **k: None, info=lambda *a, **k: None,
         error=lambda *a, **k: None, exception=lambda *a, **k: None)
     core.ConnectorError = type("ConnectorError", (Exception,), {})
+    core.Connector = type("Connector", (), {})
     for name in ("connectors", "connectors.core", "django"):
         sys.modules.setdefault(name, types.ModuleType(name))
     sys.modules["connectors.core.connector"] = core

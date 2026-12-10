@@ -16,7 +16,9 @@ class FortiNDR(Connector):
         logger.debug("Invoking {0} Operation".format(operation))
         try:
             action = operations.get(operation)
-            logger.info('Executing action {0}'.format)
+            if action is None:
+                raise ConnectorError("Unknown operation: {0}".format(operation))
+            logger.info('Executing action {0}'.format(operation))
             return action(config, params)
         except Exception as Err:
             logger.exception("Exception in execute function: {0} ".format(str(Err)))

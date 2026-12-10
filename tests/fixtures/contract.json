@@ -1,0 +1,378 @@
+{
+  "add_annotation": {
+    "method": "POST",
+    "path": "/v2/annotation/"
+  },
+  "add_investigation_note": {
+    "method": "POST",
+    "path": "/v1/investigations/x/notes"
+  },
+  "add_investigation_playbook": {
+    "method": "POST",
+    "path": "/v1/investigations/x/playbooks"
+  },
+  "add_ip_blacklist": {
+    "method": "POST",
+    "path": "/v2/entity/tracking/ip_blacklist"
+  },
+  "add_or_replace_entities_to_annotation": {
+    "method": "POST",
+    "path": "/v2/annotation/x/entity"
+  },
+  "add_sensor_tag": {
+    "method": "PUT",
+    "path": "/v1/sensors/x/tags/x"
+  },
+  "bulk_get_ip_tracking": {
+    "method": "POST",
+    "path": "/v2/entity/tracking/bulk/get/ip"
+  },
+  "bulk_read_investigations": {
+    "method": "POST",
+    "path": "/v1/investigations/bulk/read"
+  },
+  "create_excluded_device": {
+    "method": "POST",
+    "path": "/v1/excluded_devices"
+  },
+  "create_investigation": {
+    "method": "POST",
+    "path": "/v1/investigations"
+  },
+  "create_investigation_query": {
+    "method": "POST",
+    "path": "/v1/investigations/x/queries"
+  },
+  "create_muted_device": {
+    "method": "POST",
+    "path": "/v1/muted_devices"
+  },
+  "create_rule": {
+    "method": "POST",
+    "path": "/v1/rules"
+  },
+  "create_rule_muted_device": {
+    "method": "POST",
+    "path": "/v1/rules/x/muted_devices"
+  },
+  "create_subscription": {
+    "method": "POST",
+    "path": "/v1/subscriptions"
+  },
+  "delete_annotation": {
+    "method": "DELETE",
+    "path": "/v2/annotation/x"
+  },
+  "delete_excluded_device": {
+    "method": "DELETE",
+    "path": "/v1/excluded_devices/x"
+  },
+  "delete_investigation": {
+    "method": "DELETE",
+    "path": "/v1/investigations/x"
+  },
+  "delete_investigation_note": {
+    "method": "DELETE",
+    "path": "/v1/investigations/x/notes/x"
+  },
+  "delete_investigation_playbook": {
+    "method": "DELETE",
+    "path": "/v1/investigations/x/playbooks/x"
+  },
+  "delete_investigation_query": {
+    "method": "DELETE",
+    "path": "/v1/investigations/x/queries/x"
+  },
+  "delete_ip_blacklist": {
+    "method": "DELETE",
+    "path": "/v2/entity/tracking/ip_blacklist/x/x"
+  },
+  "delete_muted_device": {
+    "method": "DELETE",
+    "path": "/v1/muted_devices/x"
+  },
+  "delete_pcap_task": {
+    "method": "DELETE",
+    "path": "/v1/pcaptasks/x"
+  },
+  "delete_rule": {
+    "method": "DELETE",
+    "path": "/v1/rules/x"
+  },
+  "delete_rule_muted_device": {
+    "method": "DELETE",
+    "path": "/v1/rules/x/muted_devices/x"
+  },
+  "delete_sensor_tag": {
+    "method": "DELETE",
+    "path": "/v1/sensors/x/tags/x"
+  },
+  "delete_subscription": {
+    "method": "DELETE",
+    "path": "/v1/subscriptions/x"
+  },
+  "disable_rule": {
+    "method": "PUT",
+    "path": "/v1/rules/x/disable"
+  },
+  "disable_subscription": {
+    "method": "PUT",
+    "path": "/v1/subscriptions/x/disable"
+  },
+  "download_pcap_task_file": {
+    "method": "GET",
+    "path": "/v1/pcaptasks/x/download/file"
+  },
+  "enable_rule": {
+    "method": "PUT",
+    "path": "/v1/rules/x/enable"
+  },
+  "enable_subscription": {
+    "method": "PUT",
+    "path": "/v1/subscriptions/x/enable"
+  },
+  "execute_an_api_call": {
+    "method": "X",
+    "path": "x"
+  },
+  "get_active_detection_counts": {
+    "method": "GET",
+    "path": "/v1/rules/active_detection_counts"
+  },
+  "get_annotated_entities": {
+    "method": "GET",
+    "path": "/v2/annotated_entities"
+  },
+  "get_annotated_values": {
+    "method": "GET",
+    "path": "/v2/annotated_values"
+  },
+  "get_detected_resolved_counts": {
+    "method": "GET",
+    "path": "/v1/rules/detected_resolved_counts"
+  },
+  "get_detection_alerts": {
+    "method": "GET",
+    "path": "/v1/detections"
+  },
+  "get_detection_events": {
+    "method": "GET",
+    "path": "/v1/events"
+  },
+  "get_detection_rule_details": {
+    "method": "GET",
+    "path": "/v1/rules/x"
+  },
+  "get_detection_rule_events": {
+    "method": "GET",
+    "path": "/v1/rules/x/events"
+  },
+  "get_detection_rule_indicators": {
+    "method": "GET",
+    "path": "/v1/indicators/rule_counts"
+  },
+  "get_detection_rules": {
+    "method": "GET",
+    "path": "/v1/rules"
+  },
+  "get_detections": {
+    "method": "GET",
+    "path": "/v1/detections"
+  },
+  "get_devices_with_detection": {
+    "method": "GET",
+    "path": "/v1/devices"
+  },
+  "get_entity_pdns": {
+    "method": "GET",
+    "path": "/v1/entity/x/pdns"
+  },
+  "get_entity_summary": {
+    "method": "GET",
+    "path": "/v1/entity/x/summary"
+  },
+  "get_entity_tracking": {
+    "method": "GET",
+    "path": "/v2/entity/tracking/hostname/x"
+  },
+  "get_excluded_device": {
+    "method": "GET",
+    "path": "/v1/excluded_devices/x"
+  },
+  "get_investigation": {
+    "method": "GET",
+    "path": "/v1/investigations/x"
+  },
+  "get_ip_blacklist": {
+    "method": "GET",
+    "path": "/v2/entity/tracking/ip_blacklist/x"
+  },
+  "get_muted_device": {
+    "method": "GET",
+    "path": "/v1/muted_devices/x"
+  },
+  "get_pcap_tasks": {
+    "method": "GET",
+    "path": "/v1/pcaptasks/x"
+  },
+  "get_playbook": {
+    "method": "GET",
+    "path": "/v1/playbooks/x"
+  },
+  "get_rule_device_counts": {
+    "method": "GET",
+    "path": "/v1/rules/x/device_counts"
+  },
+  "get_rule_event_counts": {
+    "method": "GET",
+    "path": "/v1/rules/x/event_counts"
+  },
+  "get_rule_muted_devices": {
+    "method": "GET",
+    "path": "/v1/rules/x/muted_devices"
+  },
+  "get_rules_by_uuid": {
+    "method": "POST",
+    "path": "/v1/rules/bulk/get/uuid"
+  },
+  "get_sensor_history": {
+    "method": "GET",
+    "path": "/v1/history"
+  },
+  "get_sensors": {
+    "method": "GET",
+    "path": "/v1/sensors"
+  },
+  "get_telemetry_bandwidth": {
+    "method": "GET",
+    "path": "/v1/telemetry/network_usage"
+  },
+  "get_telemetry_events": {
+    "method": "GET",
+    "path": "/v1/telemetry/events"
+  },
+  "get_telemetry_packetstats": {
+    "method": "GET",
+    "path": "/v1/telemetry/packetstats"
+  },
+  "list_excluded_devices": {
+    "method": "GET",
+    "path": "/v1/excluded_devices"
+  },
+  "list_investigation_options": {
+    "method": "GET",
+    "path": "/v1/investigations"
+  },
+  "list_investigations": {
+    "method": "GET",
+    "path": "/v1/investigations"
+  },
+  "list_muted_device_options": {
+    "method": "GET",
+    "path": "/v1/muted_devices"
+  },
+  "list_muted_devices": {
+    "method": "GET",
+    "path": "/v1/muted_devices"
+  },
+  "list_playbook_options": {
+    "method": "GET",
+    "path": "/v1/playbooks"
+  },
+  "list_playbooks": {
+    "method": "GET",
+    "path": "/v1/playbooks"
+  },
+  "list_rule_options": {
+    "method": "GET",
+    "path": "/v1/rules"
+  },
+  "list_sensor_options": {
+    "method": "GET",
+    "path": "/v1/sensors"
+  },
+  "list_subscription_options": {
+    "method": "GET",
+    "path": "/v1/subscriptions"
+  },
+  "list_subscriptions": {
+    "method": "GET",
+    "path": "/v1/subscriptions"
+  },
+  "modify_annotation": {
+    "method": "PUT",
+    "path": "/v2/annotation/x"
+  },
+  "mute_detection": {
+    "method": "PUT",
+    "path": "/v1/detections/x/mute"
+  },
+  "mute_rule_for_account": {
+    "method": "PUT",
+    "path": "/v1/rules/x/account/x/mute"
+  },
+  "resolve_detection": {
+    "method": "PUT",
+    "path": "/v1/detections/x/resolve"
+  },
+  "retrieve_annotation_for_entities": {
+    "method": "POST",
+    "path": "/v2/annotation_bulk/annotation_by_entity"
+  },
+  "retrieve_annotations": {
+    "method": "GET",
+    "path": "/v2/annotation/"
+  },
+  "share_rule": {
+    "method": "PUT",
+    "path": "/v1/rules/x/share"
+  },
+  "terminate_pcap_task": {
+    "method": "PUT",
+    "path": "/v1/pcaptasks/x/terminate"
+  },
+  "unmute_detection": {
+    "method": "PUT",
+    "path": "/v1/detections/x/unmute"
+  },
+  "unmute_rule_for_account": {
+    "method": "PUT",
+    "path": "/v1/rules/x/account/x/unmute"
+  },
+  "update_excluded_device": {
+    "method": "PUT",
+    "path": "/v1/excluded_devices/x"
+  },
+  "update_investigation": {
+    "method": "PUT",
+    "path": "/v1/investigations/x"
+  },
+  "update_investigation_status": {
+    "method": "PUT",
+    "path": "/v1/investigations/x/status"
+  },
+  "update_ip_blacklist": {
+    "method": "PUT",
+    "path": "/v2/entity/tracking/ip_blacklist/x"
+  },
+  "update_muted_device": {
+    "method": "PUT",
+    "path": "/v1/muted_devices/x"
+  },
+  "update_rule": {
+    "method": "PUT",
+    "path": "/v1/rules/x"
+  },
+  "update_rule_muted_device": {
+    "method": "PUT",
+    "path": "/v1/rules/x/muted_devices/x"
+  },
+  "update_sensor": {
+    "method": "PUT",
+    "path": "/v1/sensors/"
+  },
+  "update_subscription": {
+    "method": "PUT",
+    "path": "/v1/subscriptions/x"
+  }
+}
