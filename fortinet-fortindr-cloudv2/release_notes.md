@@ -1,3 +1,7 @@
+## What's New in 1.2.7
+
+- Version bump only (install-flow proof). The runtime and the ingestion playbooks are unchanged apart from the version stamp. 1.2.7 was installed on the test box from the source folder, which replaced 1.2.6 in place: one version on the box, the configuration and the Data Ingestion list kept.
+
 ## What's New in 1.2.6
 
 - Data Ingestion: the connector appears in the Data Ingestion list again. The cause was a republish, which strips the ingestion flag from the installed record. This release was installed from its bundle, and the README now says to install by upload.
