@@ -24,14 +24,14 @@ playbooks:
         type: decision
         conditions:
           - display: "Device IP present"
-            when: "{{ vars.device_ip != None and vars.device_ip != '' }}"
+            when: "{{ vars.device_ip is not none and vars.device_ip != '' }}"
             next: Block at FortiGate
         default: No IP
       - name: Block at FortiGate
         type: connector
         connector: fortigate-firewall
         operation: block_ip_new
-        config: "FortiGate (fortisoar-config)"
+        config: "FortiGate config (set to your FortiGate config name)"
         params:
           method: "Quarantine Based"
           ip_addresses: "{{ vars.device_ip }}"
@@ -65,7 +65,7 @@ playbooks:
         type: connector
         connector: fortigate-firewall
         operation: unblock_ip
-        config: "FortiGate (fortisoar-config)"
+        config: "FortiGate config (set to your FortiGate config name)"
         params:
           method: "Quarantine Based"
           ip_addresses: "{{ vars.device_ip }}"
@@ -97,7 +97,7 @@ playbooks:
         type: connector
         connector: fortinet-fortiedr
         operation: get_collector_list
-        config: "FortiEDR"
+        config: "FortiEDR config (set to your FortiEDR config name)"
         params:
           ips: "{{ vars.device_ip }}"
         next: Collector Found
@@ -112,7 +112,7 @@ playbooks:
         type: connector
         connector: fortinet-fortiedr
         operation: isolate_collector
-        config: "FortiEDR"
+        config: "FortiEDR config (set to your FortiEDR config name)"
         params:
           type: "Name"
           devices: "{{ vars.steps['Find Collector'].data[0].name }}"
@@ -144,7 +144,7 @@ playbooks:
         type: connector
         connector: fortinet-fortiedr
         operation: get_collector_list
-        config: "FortiEDR"
+        config: "FortiEDR config (set to your FortiEDR config name)"
         params: {ips: "{{ vars.device_ip }}"}
         next: Collector Found
       - name: Collector Found
@@ -158,7 +158,7 @@ playbooks:
         type: connector
         connector: fortinet-fortiedr
         operation: unisolate_collector
-        config: "FortiEDR"
+        config: "FortiEDR config (set to your FortiEDR config name)"
         params:
           type: "Name"
           devices: "{{ vars.steps['Find Collector'].data[0].name }}"
@@ -195,7 +195,7 @@ playbooks:
         type: connector
         connector: fortinet-fortindr-cloud
         operation: create_investigation
-        config: "FortiNDR Cloud"
+        config: "FortiNDR Cloud config (set to your FortiNDR config name)"
         params:
           account_uuid: "{{ vars.account_uuid }}"
           name: "SOAR hunt: {{ vars.rule_name }}"
@@ -206,7 +206,7 @@ playbooks:
         type: connector
         connector: fortinet-fortindr-cloud
         operation: create_investigation_query
-        config: "FortiNDR Cloud"
+        config: "FortiNDR Cloud config (set to your FortiNDR config name)"
         params:
           investigation_uuid: "{{ vars.steps['Create Investigation'].data.investigation.uuid }}"
           name: "Activity for {{ vars.indicator }}"
@@ -219,7 +219,7 @@ playbooks:
         type: connector
         connector: fortinet-fortindr-cloud
         operation: add_investigation_note
-        config: "FortiNDR Cloud"
+        config: "FortiNDR Cloud config (set to your FortiNDR config name)"
         params:
           investigation_uuid: "{{ vars.steps['Create Investigation'].data.investigation.uuid }}"
           note: "Created by FortiSOAR from alert '{{ vars.rule_name }}' for indicator {{ vars.indicator }}."
