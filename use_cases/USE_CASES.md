@@ -1,6 +1,6 @@
 # FortiNDR Cloud SOAR use cases (for soarshelf)
 
-Three analyst-triggered playbooks (collection "Use Case - FortiNDR Cloud"), each an alert
+Three analyst-triggered playbooks (collection "Use Case - FortiNDR Cloud v2"), each an alert
 Execute-menu action. Source of truth: `use_cases/playbooks.yaml`. Orchestrates FortiNDR Cloud
 with the products already configured on the FortiSOC instance.
 

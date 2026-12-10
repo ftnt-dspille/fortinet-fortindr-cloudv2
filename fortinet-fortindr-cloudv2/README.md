@@ -104,7 +104,8 @@ the next run reads the same window again.
 ## Use cases
 
 The use-case playbook definitions are in the repository under `use_cases/`. They are not
-part of the connector package, so import them as needed. Each one is started from an alert.
+part of the connector package, so import them as needed. They go into the collection
+"Use Case - FortiNDR Cloud v2". Each one is started from an alert.
 
 | Use case | What it does | You need |
 |---|---|---|
@@ -134,3 +135,11 @@ part of the connector package, so import them as needed. Each one is started fro
 - **Investigation creation.** The response shape of Create Investigation was not captured
   live. The hunt use case reads the new investigation's UUID from it, so check the first run.
 - **Sensor update.** Update Sensor is part of the reference but has not been run against a tenant.
+- **Data Ingestion list.** On a FortiSOAR 8.0.1 test box, a connector installed from a package
+  file did not appear in the Data Ingestion list, and its Summary tab has no ingestion entry.
+  The connector record's `ingestion_supported` stayed false, even though the package's
+  `info.json` sets it to true. The install path drops that key from `info.json`. Connectors
+  installed from Content Hub do get the flag. No supported API sets it, so the ingestion
+  wizard is not reachable from the list for a package install. The ingestion runs still work
+  when the data-import row is bound to the configuration; the Fetch and Ingest playbooks
+  were run and wrote alerts.

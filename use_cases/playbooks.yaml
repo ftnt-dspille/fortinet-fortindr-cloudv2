@@ -1,10 +1,11 @@
 version: "1.0"
+collection: "Use Case - FortiNDR Cloud v2"
 playbooks:
   # ============================================================
   # UC1 - Contain the offending device at FortiGate
   # ============================================================
   - name: "FortiNDR Cloud > Contain Device at FortiGate"
-    collection: "Use Case - FortiNDR Cloud"
+    collection: "Use Case - FortiNDR Cloud v2"
     tags: [FortiNDR, FortiGate, Containment]
     steps:
       - name: Start
@@ -47,7 +48,7 @@ playbooks:
         type: end
 
   - name: "FortiNDR Cloud > Release Device at FortiGate"
-    collection: "Use Case - FortiNDR Cloud"
+    collection: "Use Case - FortiNDR Cloud v2"
     tags: [FortiNDR, FortiGate, Containment]
     steps:
       - name: Start
@@ -78,7 +79,7 @@ playbooks:
   # UC2 - Isolate the host via FortiEDR
   # ============================================================
   - name: "FortiNDR Cloud > Isolate Host via FortiEDR"
-    collection: "Use Case - FortiNDR Cloud"
+    collection: "Use Case - FortiNDR Cloud v2"
     tags: [FortiNDR, FortiEDR, Containment]
     steps:
       - name: Start
@@ -127,7 +128,7 @@ playbooks:
         type: end
 
   - name: "FortiNDR Cloud > De-isolate Host via FortiEDR"
-    collection: "Use Case - FortiNDR Cloud"
+    collection: "Use Case - FortiNDR Cloud v2"
     tags: [FortiNDR, FortiEDR, Containment]
     steps:
       - name: Start
@@ -171,7 +172,7 @@ playbooks:
   # UC3 - Hunt from an alert using the FortiNDR Investigation API
   # ============================================================
   - name: "FortiNDR Cloud > Hunt from Alert (Investigation)"
-    collection: "Use Case - FortiNDR Cloud"
+    collection: "Use Case - FortiNDR Cloud v2"
     tags: [FortiNDR, Investigation, Hunt]
     steps:
       - name: Start
