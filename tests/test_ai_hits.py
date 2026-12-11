@@ -86,7 +86,8 @@ def test_hits_are_capped_at_fifty_and_flagged_truncated():
 
 def test_empty_input_is_zero_hits():
     out = OPS.classify_ai_hits([], DOMAINS)
-    assert out == {"hit_count": 0, "hits": [], "truncated": False, "domains_seen": []}
+    assert out == {"hit_count": 0, "hits": [], "truncated": False, "domains_seen": [],
+                   "username": "", "hostname": ""}
 
 
 # --- find_ai_service_hits (the operation) ------------------------------------
@@ -129,3 +130,12 @@ def test_custom_ai_domains_replace_the_built_in_list(monkeypatch):
     out, _ = _run(monkeypatch, {"device_ip": "198.51.100.3", "ai_domains": "Example-AI.test"}, dets)
     assert out["domains_seen"] == ["example-ai.test"]
     assert out["hit_count"] == 1
+
+
+def test_username_and_hostname_come_from_the_first_hit_that_has_them():
+    first = dict(_det("d1", rule_name="ChatGPT Upload"), username="", hostname="")
+    second = dict(_det("d2", rule_name="Generative AI Upload"), username="jdoe", hostname="host-1")
+    out = OPS.classify_ai_hits([first, second], DOMAINS)
+    assert out["username"] == "jdoe"
+    assert out["hostname"] == "host-1"
+    assert out["hits"][1]["username"] == "jdoe"

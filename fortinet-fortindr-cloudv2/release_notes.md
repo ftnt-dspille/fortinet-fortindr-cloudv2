@@ -1,3 +1,7 @@
+## What's New in 1.2.9
+
+- Find AI Service Hits returns `username` and `hostname` (from the first hit that has them). FortiNDR-ingested alert records leave userName and hostName empty; the user and host are in the detection, so the Shadow AI playbook now takes them from this operation.
+
 ## What's New in 1.2.8
 
 - New operation: Find AI Service Hits (`find_ai_service_hits`). Lists a device's detections that match an AI service (a rule name or category naming a generative-AI service, or an indicator on an AI service domain). Used by the Shadow AI use case. Classification runs in the connector (`classify_ai_hits`); the playbook only reads `hit_count` and `hits`.

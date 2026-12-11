@@ -426,10 +426,15 @@ def classify_ai_hits(detections, domains):
                 'last_seen': det.get('last_seen'),
                 'matched_on': matched[0],
                 'matched_value': matched[1],
+                'username': det.get('username') or '',
+                'hostname': det.get('hostname') or '',
             })
     domains_seen = sorted({h['matched_value'] for h in hits if h['matched_on'] == 'indicator'})
+    # FortiNDR alert records do not carry the user or host, so the first hit that has them is the source.
+    username = next((h['username'] for h in hits if h['username']), '')
+    hostname = next((h['hostname'] for h in hits if h['hostname']), '')
     return {'hit_count': len(hits), 'hits': hits[:50], 'truncated': len(hits) > 50,
-            'domains_seen': domains_seen}
+            'domains_seen': domains_seen, 'username': username, 'hostname': hostname}
 
 
 def find_ai_service_hits(config, params):

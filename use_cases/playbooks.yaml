@@ -258,8 +258,8 @@ playbooks:
         vars:
           device_ip: "{{ vars.input.records[0].sourceIp or '' }}"
           alert_name: "{{ vars.input.records[0].name }}"
-          hostname: "{{ vars.input.records[0].hostname or '' }}"
-          username: "{{ vars.input.records[0].username or '' }}"
+          hostname: "{{ vars.input.records[0].hostName or '' }}"
+          username: "{{ vars.input.records[0].userName or '' }}"
         next: Have Device IP
       - name: Have Device IP
         type: decision
@@ -292,7 +292,7 @@ playbooks:
         type: decision
         conditions:
           - display: "The alert names a user"
-            when: "{{ vars.username != '' }}"
+            when: "{{ vars.steps['Find AI Hits'].data.username != '' }}"
             next: Resolve User
         default: Resolve Device
       - name: Resolve User
@@ -301,7 +301,7 @@ playbooks:
         operation: find_user
         config: "FortiDLP default"
         params:
-          query: "{{ vars.username }}"
+          query: "{{ vars.steps['Find AI Hits'].data.username }}"
         next: Resolve Device
       - name: Resolve Device
         type: connector
@@ -309,7 +309,7 @@ playbooks:
         operation: find_device
         config: "FortiDLP default"
         params:
-          hostname: "{{ vars.hostname }}"
+          hostname: "{{ vars.steps['Find AI Hits'].data.hostname or vars.hostname }}"
         next: Correlate DLP
       - name: Correlate DLP
         type: connector
@@ -320,6 +320,7 @@ playbooks:
           juid: "{{ vars.steps['Resolve User'].data.users[0].juid if vars.steps['Resolve User'] is defined and vars.steps['Resolve User'].data.users else '' }}"
           agent_uuid: "{{ vars.steps['Resolve Device'].data.devices[0].agent_uuid if vars.steps['Resolve Device'].data.devices else '' }}"
           start: "{{ vars.steps['Find AI Hits'].data.hits[0].first_seen }}"
+          end: "{{ vars.steps['Find AI Hits'].data.hits[0].last_seen }}"
         next: Exposure Confirmed
       - name: Exposure Confirmed
         type: decision
@@ -369,7 +370,6 @@ playbooks:
           agent_uuid: "{{ vars.steps['Correlate DLP'].data.hits[0].agent_uuid }}"
           juid: "{{ vars.steps['Correlate DLP'].data.hits[0].juid }}"
           message: "Your company blocks unapproved AI apps for data protection. Contact IT if you need approved access."
-        post_comment: "User notified of the AI app block."
         next: Done
       - name: Allowed Use
         type: set_variable

@@ -21,7 +21,8 @@ DLP = "fortinet-fortidlp"
 NDR = "fortinet-fortindr-cloudv2"
 
 DETECTIONS_AI = [{"uuid": "d1", "rule_name": "Generative AI Upload", "rule_category": "Exfil",
-                  "status": "active", "first_seen": "2026-12-01T10:00:00Z", "indicators": []},
+                  "status": "active", "first_seen": "2026-12-01T10:00:00Z", "indicators": [],
+                  "username": "jdoe", "hostname": "host-1"},
                  {"uuid": "d2", "rule_name": "Port Scan", "rule_category": "Recon", "status": "active",
                   "first_seen": "2026-12-01T10:02:00Z",
                   "indicators": [{"type": "dns.query", "value": "chatgpt.com"}]}]
@@ -96,8 +97,7 @@ class Run:
             name = nxt
 
 
-RECORD = {"sourceIp": "198.51.100.3", "name": "host-1 : Generative AI Upload", "hostname": "host-1",
-          "username": "jdoe"}
+RECORD = {"sourceIp": "198.51.100.3", "name": "host-1 : Generative AI Upload", "hostName": "", "userName": ""}
 EXPOSED = {"find_user": lambda p: {"source": "fixture", "count": 1,
                                    "users": [{"juid": "juid-1", "name": "J Doe", "email": "j@example.test"}]},
            "find_device": lambda p: {"source": "fixture", "count": 1,
@@ -131,7 +131,9 @@ def test_no_ai_detection_tags_nothing_and_stops_before_fortidlp():
 
 
 def test_ai_detection_without_a_user_skips_user_lookup():
-    run = Run(dict(RECORD, username=""), dlp=_dlp_with({}), approve=True).go()
+    no_user = [{"uuid": "d1", "rule_name": "ChatGPT Upload", "rule_category": "Exfil", "status": "active",
+                "first_seen": "2026-12-01T10:00:00Z", "indicators": [], "username": "", "hostname": "host-1"}]
+    run = Run(RECORD, detections=no_user, dlp=_dlp_with({}), approve=True).go()
     assert "Resolve User" not in run.path and "Resolve Device" in run.path
     assert "find_user" not in [op for op, _ in run.calls]
 
@@ -164,7 +166,7 @@ def test_exposure_and_analyst_approval_blocks_and_notifies_the_user():
     assert block["juid"] == "juid-1"
     notify = dict(run.calls)["notify_user"]
     assert notify["juid"] == "juid-1"
-    assert "Blocked chatgpt.com" in run.comments[-2]
+    assert "Blocked chatgpt.com" in run.comments[-1]
 
 
 def test_exposure_and_analyst_rejection_closes_as_allowed_use_without_blocking():
