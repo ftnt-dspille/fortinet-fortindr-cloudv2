@@ -353,22 +353,26 @@ playbooks:
       - name: Block AI App
         type: connector
         connector: fortinet-fortidlp
-        operation: agent_action_request
+        operation: add_labels_to_agents
         config: "FortiDLP default"
         params:
-          uuid: "{{ vars.steps['Resolve Device'].data.agents[0].uuid }}"
-          trigger: {"block_browser_request": {}}
-        post_comment: "Blocked browser requests on {{ vars.device_ip }} via FortiDLP after analyst approval (AI app block; action shape not yet proven live)."
+          filter: "hostname={{ vars.steps['Resolve Device'].data.agents[0].hostname }}"
+          labels: "baef424b-b3c3-4e8e-8c9f-d088a60db5b8"
+        post_comment: "Blocked GenAI prompts with sensitive content on {{ vars.device_ip }}: FortiDLP agent label shadow-ai-blocked added (policy group Shadow AI - Block)."
         next: Notify User
       - name: Notify User
-        type: connector
-        connector: fortinet-fortidlp
-        operation: agent_action_request
-        config: "FortiDLP default"
-        params:
-          uuid: "{{ vars.steps['Resolve Device'].data.agents[0].uuid }}"
-          trigger: {"message": {"title": "Unapproved AI app", "body": "Your company blocks unapproved AI apps for data protection. Contact IT if you need approved access."}}
-        next: Done
+        type: set_variable
+        vars: {note: "No user message is sent by this playbook; the notice is this comment and the analyst contacts the user."}
+        post_comment: "Shadow AI: the app is blocked for the user on {{ vars.device_ip }}. The user is not messaged automatically; the analyst tells them and points them to approved AI tools."
+        next: Revert Note
+      - name: Revert Note
+        type: manual_input
+        title: "Unblock later: remove the label"
+        description: "To unblock, remove label shadow-ai-blocked (baef424b-b3c3-4e8e-8c9f-d088a60db5b8) from the agent with POST /api/v2/agents/labels/remove, body {\"filter\": [\"hostname=<host>\"], \"labels\": [\"baef424b-b3c3-4e8e-8c9f-d088a60db5b8\"]}. No hub operation exists for it. Confirm here once removed."
+        options:
+          - display: Reverted
+            primary: true
+            next: Done
       - name: Allowed Use
         type: set_variable
         vars: {note: "Analyst rejected the block."}
