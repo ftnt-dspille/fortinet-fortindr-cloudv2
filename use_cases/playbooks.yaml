@@ -356,7 +356,7 @@ playbooks:
         operation: add_labels_to_agents
         config: "FortiDLP default"
         params:
-          filter: "hostname={{ vars.steps['Resolve Device'].data.agents[0].hostname }}"
+          filter: "hostname={{ vars.hostname }}"
           labels: "baef424b-b3c3-4e8e-8c9f-d088a60db5b8"
         post_comment: "Blocked GenAI prompts with sensitive content on {{ vars.device_ip }}: FortiDLP agent label shadow-ai-blocked added (policy group Shadow AI - Block)."
         next: Notify User
