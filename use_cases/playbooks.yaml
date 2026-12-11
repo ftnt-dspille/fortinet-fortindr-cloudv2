@@ -295,54 +295,55 @@ playbooks:
             when: "{{ vars.steps['Find AI Hits'].data.username != '' }}"
             next: Resolve User
         default: Resolve Device
+      # FortiDLP steps use the official Content Hub fortinet-fortidlp 1.1.0 ops.
+      # Filter field names follow the hub's own examples (name=, hostname=, status=); not yet
+      # proven against a populated tenant (the lab tenant has no users, agents or incidents).
       - name: Resolve User
         type: connector
         connector: fortinet-fortidlp
-        operation: find_user
+        operation: get_users_list
         config: "FortiDLP default"
         params:
-          query: "{{ vars.steps['Find AI Hits'].data.username }}"
+          filter: "name={{ vars.steps['Find AI Hits'].data.username }}"
         next: Resolve Device
       - name: Resolve Device
         type: connector
         connector: fortinet-fortidlp
-        operation: find_device
+        operation: get_agents_list
         config: "FortiDLP default"
         params:
-          hostname: "{{ vars.steps['Find AI Hits'].data.hostname or vars.hostname }}"
-        next: Correlate DLP
-      - name: Correlate DLP
+          filter: "hostname={{ vars.steps['Find AI Hits'].data.hostname or vars.hostname }}"
+        next: Find Exposure
+      - name: Find Exposure
         type: connector
         connector: fortinet-fortidlp
-        operation: correlate_ai_exposure
+        operation: get_incidents_list
         config: "FortiDLP default"
         params:
-          juid: "{{ vars.steps['Resolve User'].data.users[0].juid if vars.steps['Resolve User'] is defined and vars.steps['Resolve User'].data.users else '' }}"
-          agent_uuid: "{{ vars.steps['Resolve Device'].data.devices[0].agent_uuid if vars.steps['Resolve Device'].data.devices else '' }}"
-          start: "{{ vars.steps['Find AI Hits'].data.hits[0].first_seen }}"
-          end: "{{ vars.steps['Find AI Hits'].data.hits[0].last_seen }}"
+          filter: "name={{ vars.steps['Find AI Hits'].data.username }}"
+          include_users: true
         next: Exposure Confirmed
       - name: Exposure Confirmed
         type: decision
         conditions:
-          - display: "FortiDLP saw sensitive data sent to an AI destination"
-            when: "{{ vars.steps['Correlate DLP'].data.exposure }}"
+          - display: "FortiDLP has an incident for this user"
+            when: "{{ vars.steps['Find Exposure'].data.incidents | length > 0 }}"
             next: Enrich Alert
         default: AI Use Only
       - name: AI Use Only
         type: set_variable
-        vars: {note: "AI use without data exposure."}
-        post_comment: "Shadow AI (low): AI-service use on {{ vars.device_ip }} ({{ vars.steps['Find AI Hits'].data.domains_seen | join(', ') or 'rule match' }}). FortiDLP saw no sensitive data sent to AI destinations in the window."
+        vars: {note: "AI use without a FortiDLP incident."}
+        post_comment: "Shadow AI (low): AI-service use on {{ vars.device_ip }} ({{ vars.steps['Find AI Hits'].data.domains_seen | join(', ') or 'rule match' }}). FortiDLP has no incident for this user."
         next: Done
       - name: Enrich Alert
         type: set_variable
         vars: {note: "Evidence attached for analyst approval."}
-        post_comment: "Shadow AI evidence. NDR: {{ vars.steps['Find AI Hits'].data.hit_count }} AI-service detection(s), domains {{ vars.steps['Find AI Hits'].data.domains_seen | join(', ') or 'by rule name' }}. DLP: {{ vars.steps['Correlate DLP'].data.hit_count }} sensitive event(s) to {{ vars.steps['Correlate DLP'].data.destinations | join(', ') }}; classifiers {{ vars.steps['Correlate DLP'].data.classifiers | join(', ') }}."
+        post_comment: "Shadow AI evidence. NDR: {{ vars.steps['Find AI Hits'].data.hit_count }} AI-service detection(s), domains {{ vars.steps['Find AI Hits'].data.domains_seen | join(', ') or 'by rule name' }}. DLP: {{ vars.steps['Find Exposure'].data.incidents | length }} FortiDLP incident(s) for this user."
         next: Analyst Approval
       - name: Analyst Approval
         type: manual_input
         title: "Block this AI app for the user?"
-        description: "FortiNDR saw AI-service use from {{ vars.device_ip }} and FortiDLP saw sensitive data sent to {{ vars.steps['Correlate DLP'].data.destinations | join(', ') }}. Approve to block the app and notify the user. Reject to close it as allowed use."
+        description: "FortiNDR saw AI-service use from {{ vars.device_ip }} and FortiDLP has an incident for this user. Approve to block the app on the device and notify the user. Reject to close it as allowed use."
         options:
           - display: Approve block
             primary: true
@@ -352,24 +353,21 @@ playbooks:
       - name: Block AI App
         type: connector
         connector: fortinet-fortidlp
-        operation: block_application
+        operation: agent_action_request
         config: "FortiDLP default"
         params:
-          agent_uuid: "{{ vars.steps['Correlate DLP'].data.hits[0].agent_uuid }}"
-          juid: "{{ vars.steps['Correlate DLP'].data.hits[0].juid }}"
-          application: "{{ vars.steps['Correlate DLP'].data.destinations[0] }}"
-          reason: "Shadow AI: sensitive data to an unapproved AI app (FortiSOAR alert {{ vars.alert_name }})"
-        post_comment: "Blocked {{ vars.steps['Correlate DLP'].data.destinations[0] }} for the user on {{ vars.device_ip }} via FortiDLP (approved by analyst)."
+          uuid: "{{ vars.steps['Resolve Device'].data.agents[0].uuid }}"
+          trigger: {"block_browser_request": {}}
+        post_comment: "Blocked browser requests on {{ vars.device_ip }} via FortiDLP after analyst approval (AI app block; action shape not yet proven live)."
         next: Notify User
       - name: Notify User
         type: connector
         connector: fortinet-fortidlp
-        operation: notify_user
+        operation: agent_action_request
         config: "FortiDLP default"
         params:
-          agent_uuid: "{{ vars.steps['Correlate DLP'].data.hits[0].agent_uuid }}"
-          juid: "{{ vars.steps['Correlate DLP'].data.hits[0].juid }}"
-          message: "Your company blocks unapproved AI apps for data protection. Contact IT if you need approved access."
+          uuid: "{{ vars.steps['Resolve Device'].data.agents[0].uuid }}"
+          trigger: {"message": {"title": "Unapproved AI app", "body": "Your company blocks unapproved AI apps for data protection. Contact IT if you need approved access."}}
         next: Done
       - name: Allowed Use
         type: set_variable

@@ -1,8 +1,8 @@
 """UC4 Shadow AI: NDR + DLP paths in use_cases/playbooks.yaml, walked by a small interpreter.
 
 FortiNDR steps call the real operation (find_ai_service_hits, classified in code, HTTP stubbed
-by a canned detection list). FortiDLP steps are stubs, since the FortiDLP connector is a separate
-repo; their output shapes follow the fortinet-fortidlp 1.0.0 output_schema. manual_input picks
+by a canned detection list). FortiDLP steps are stubs, since the FortiDLP connector is the official Content Hub
+fortinet-fortidlp 1.1.0; their output shapes follow the hub's list operations. manual_input picks
 the option the test names (approve or reject). Every branch is walked once.
 """
 import pathlib
@@ -98,17 +98,11 @@ class Run:
 
 
 RECORD = {"sourceIp": "198.51.100.3", "name": "host-1 : Generative AI Upload", "hostName": "", "userName": ""}
-EXPOSED = {"find_user": lambda p: {"source": "fixture", "count": 1,
-                                   "users": [{"juid": "juid-1", "name": "J Doe", "email": "j@example.test"}]},
-           "find_device": lambda p: {"source": "fixture", "count": 1,
-                                     "devices": [{"agent_uuid": "agent-1", "hostname": "host-1"}]},
-           "correlate_ai_exposure": lambda p: {"source": "fixture", "exposure": True, "hit_count": 2,
-                                               "destinations": ["chatgpt.com"], "classifiers": ["PII"],
-                                               "hits": [{"agent_uuid": "agent-1", "juid": "juid-1",
-                                                         "destination": "chatgpt.com", "classifiers": ["PII"],
-                                                         "timestamp": "t", "kind": "upload"}]},
-           "block_application": lambda p: {"source": "fixture", "status": "ok", "action_uuid": "a-1"},
-           "notify_user": lambda p: {"source": "fixture", "status": "ok", "action_uuid": "n-1"}}
+ONE_INCIDENT = {"incidents": [{"id": "i-1", "status": "NEW", "users": [{"uuid": "u-1"}]}]}
+EXPOSED = {"get_users_list": lambda p: {"users": [{"uuid": "u-1", "name": "J Doe"}]},
+           "get_agents_list": lambda p: {"agents": [{"uuid": "agent-1", "hostname": "host-1"}]},
+           "get_incidents_list": lambda p: ONE_INCIDENT,
+           "agent_action_request": lambda p: {"action_uuid": "a-1"}}
 
 
 def _dlp_with(overrides):
@@ -135,47 +129,44 @@ def test_ai_detection_without_a_user_skips_user_lookup():
                 "first_seen": "2026-12-01T10:00:00Z", "indicators": [], "username": "", "hostname": "host-1"}]
     run = Run(RECORD, detections=no_user, dlp=_dlp_with({}), approve=True).go()
     assert "Resolve User" not in run.path and "Resolve Device" in run.path
-    assert "find_user" not in [op for op, _ in run.calls]
+    assert "get_users_list" not in [op for op, _ in run.calls]
 
 
-def test_ai_detection_with_user_resolves_user_then_device_then_correlates():
+def test_ai_detection_with_user_resolves_user_then_device_then_finds_exposure():
     run = Run(RECORD, dlp=_dlp_with({}), approve=True).go()
-    assert run.path[run.path.index("Have User"):run.path.index("Have User") + 3] == \
-        ["Have User", "Resolve User", "Resolve Device"]
-    correlate = dict(run.calls)["correlate_ai_exposure"]
-    assert correlate["juid"] == "juid-1"
-    assert correlate["agent_uuid"] == "agent-1"
-    assert correlate["start"] == "2026-12-01T10:00:00Z"
+    assert run.path[run.path.index("Have User"):run.path.index("Have User") + 4] == \
+        ["Have User", "Resolve User", "Resolve Device", "Find Exposure"]
+    calls = dict(run.calls)
+    assert calls["get_users_list"]["filter"] == "name=jdoe"
+    assert calls["get_agents_list"]["filter"] == "hostname=host-1"
 
 
-def test_no_dlp_exposure_is_tagged_low_and_not_blocked():
-    dlp = _dlp_with({"correlate_ai_exposure": lambda p: {"source": "fixture", "exposure": False, "hit_count": 0,
-                                                         "destinations": [], "classifiers": [], "hits": []}})
+def test_no_dlp_incident_is_tagged_low_and_not_blocked():
+    dlp = _dlp_with({"get_incidents_list": lambda p: {"incidents": []}})
     run = Run(RECORD, dlp=dlp).go()
     assert run.path[-2:] == ["AI Use Only", "Done"]
-    assert all(op not in ("block_application", "notify_user") for op, _ in run.calls)
+    assert all(op != "agent_action_request" for op, _ in run.calls)
     assert "Shadow AI (low)" in run.comments[-1]
 
 
 def test_exposure_and_analyst_approval_blocks_and_notifies_the_user():
     run = Run(RECORD, dlp=_dlp_with({}), approve=True).go()
     assert run.path[-5:] == ["Enrich Alert", "Analyst Approval", "Block AI App", "Notify User", "Done"]
-    block = dict(run.calls)["block_application"]
-    assert block["application"] == "chatgpt.com"
-    assert block["agent_uuid"] == "agent-1"
-    assert block["juid"] == "juid-1"
-    notify = dict(run.calls)["notify_user"]
-    assert notify["juid"] == "juid-1"
-    assert "Blocked chatgpt.com" in run.comments[-1]
+    actions = [p for op, p in run.calls if op == "agent_action_request"]
+    assert len(actions) == 2
+    assert all(a["uuid"] == "agent-1" for a in actions)
+    assert "block_browser_request" in actions[0]["trigger"]
+    assert "message" in actions[1]["trigger"]
+    assert "Blocked browser requests" in run.comments[-1]
 
 
 def test_exposure_and_analyst_rejection_closes_as_allowed_use_without_blocking():
     run = Run(RECORD, dlp=_dlp_with({}), approve=False).go()
     assert run.path[-3:] == ["Analyst Approval", "Allowed Use", "Done"]
-    assert all(op not in ("block_application", "notify_user") for op, _ in run.calls)
+    assert all(op != "agent_action_request" for op, _ in run.calls)
     assert "closed as allowed use" in run.comments[-1].lower()
 
 
 def test_playbook_calls_exactly_the_fortidlp_operations_it_needs():
     dlp_ops = {s["operation"] for s in PB["steps"] if s.get("type") == "connector" and s["connector"] == DLP}
-    assert dlp_ops == {"find_user", "find_device", "correlate_ai_exposure", "block_application", "notify_user"}
+    assert dlp_ops == {"get_users_list", "get_agents_list", "get_incidents_list", "agent_action_request"}
