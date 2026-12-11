@@ -272,7 +272,7 @@ playbooks:
         type: connector
         connector: fortinet-fortindr-cloudv2
         operation: find_ai_service_hits
-        config: "FortiNDR Cloud config (set to your FortiNDR config name)"
+        config: "FortiNDR Cloud"
         params:
           device_ip: "{{ vars.device_ip }}"
         next: Is AI Hit
@@ -299,7 +299,7 @@ playbooks:
         type: connector
         connector: fortinet-fortidlp
         operation: find_user
-        config: "FortiDLP config (set to your FortiDLP config name)"
+        config: "FortiDLP default"
         params:
           query: "{{ vars.username }}"
         next: Resolve Device
@@ -307,7 +307,7 @@ playbooks:
         type: connector
         connector: fortinet-fortidlp
         operation: find_device
-        config: "FortiDLP config (set to your FortiDLP config name)"
+        config: "FortiDLP default"
         params:
           hostname: "{{ vars.hostname }}"
         next: Correlate DLP
@@ -315,7 +315,7 @@ playbooks:
         type: connector
         connector: fortinet-fortidlp
         operation: correlate_ai_exposure
-        config: "FortiDLP config (set to your FortiDLP config name)"
+        config: "FortiDLP default"
         params:
           juid: "{{ vars.steps['Resolve User'].data.users[0].juid if vars.steps['Resolve User'] is defined and vars.steps['Resolve User'].data.users else '' }}"
           agent_uuid: "{{ vars.steps['Resolve Device'].data.devices[0].agent_uuid if vars.steps['Resolve Device'].data.devices else '' }}"
@@ -352,7 +352,7 @@ playbooks:
         type: connector
         connector: fortinet-fortidlp
         operation: block_application
-        config: "FortiDLP config (set to your FortiDLP config name)"
+        config: "FortiDLP default"
         params:
           agent_uuid: "{{ vars.steps['Correlate DLP'].data.hits[0].agent_uuid }}"
           juid: "{{ vars.steps['Correlate DLP'].data.hits[0].juid }}"
@@ -364,7 +364,7 @@ playbooks:
         type: connector
         connector: fortinet-fortidlp
         operation: notify_user
-        config: "FortiDLP config (set to your FortiDLP config name)"
+        config: "FortiDLP default"
         params:
           agent_uuid: "{{ vars.steps['Correlate DLP'].data.hits[0].agent_uuid }}"
           juid: "{{ vars.steps['Correlate DLP'].data.hits[0].juid }}"
