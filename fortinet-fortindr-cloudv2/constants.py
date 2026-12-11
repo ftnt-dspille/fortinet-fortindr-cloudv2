@@ -91,3 +91,14 @@ Resolution = {
     "False Positive": "false_positive",
     "Unknown": "unknown"
 }
+
+# Shadow AI correlation (find_ai_service_hits). Domains are public generative-AI service names;
+# rule patterns match a detection's rule name or category (lower-cased substring match).
+AI_SERVICE_DOMAINS = (
+    "chat.openai.com", "chatgpt.com", "openai.com", "claude.ai", "anthropic.com",
+    "gemini.google.com", "bard.google.com", "copilot.microsoft.com", "perplexity.ai",
+    "poe.com", "character.ai", "deepseek.com", "mistral.ai", "huggingface.co",
+)
+AI_RULE_PATTERNS = (
+    "generative ai", "genai", "llm", "chatgpt", "openai", "anthropic", "gemini", "copilot", "ai/ml",
+)

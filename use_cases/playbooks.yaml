@@ -239,3 +239,142 @@ playbooks:
         next: Done
       - name: Done
         type: end
+
+  # ============================================================
+  # UC4 - Shadow AI: NDR detection confirmed by DLP data exposure
+  # (FortiNDR Cloud detects, FortiDLP confirms exposure and enforces,
+  #  FortiSOAR correlates, asks an analyst, and acts.)
+  # ============================================================
+  - name: "FortiNDR Cloud > Shadow AI: NDR + DLP"
+    collection: "Use Case - FortiNDR Cloud v2"
+    tags: [FortiNDR, FortiDLP, ShadowAI, Approval]
+    steps:
+      - name: Start
+        type: start_on_create
+        module: alerts
+        next: Set Context
+      - name: Set Context
+        type: set_variable
+        vars:
+          device_ip: "{{ vars.input.records[0].sourceIp or '' }}"
+          alert_name: "{{ vars.input.records[0].name }}"
+          hostname: "{{ vars.input.records[0].hostname or '' }}"
+          username: "{{ vars.input.records[0].username or '' }}"
+        next: Have Device IP
+      - name: Have Device IP
+        type: decision
+        conditions:
+          - display: "Alert has a device IP"
+            when: "{{ vars.device_ip != '' }}"
+            next: Find AI Hits
+        default: Done
+      - name: Find AI Hits
+        type: connector
+        connector: fortinet-fortindr-cloudv2
+        operation: find_ai_service_hits
+        config: "FortiNDR Cloud config (set to your FortiNDR config name)"
+        params:
+          device_ip: "{{ vars.device_ip }}"
+        next: Is AI Hit
+      - name: Is AI Hit
+        type: decision
+        conditions:
+          - display: "The device raised an AI-service detection"
+            when: "{{ vars.steps['Find AI Hits'].data.hit_count > 0 }}"
+            next: Have User
+        default: Not AI
+      - name: Not AI
+        type: set_variable
+        vars: {note: "No AI-service detection for this device."}
+        post_comment: "Shadow AI check: no AI-service detection for {{ vars.device_ip }}. No action."
+        next: Done
+      - name: Have User
+        type: decision
+        conditions:
+          - display: "The alert names a user"
+            when: "{{ vars.username != '' }}"
+            next: Resolve User
+        default: Resolve Device
+      - name: Resolve User
+        type: connector
+        connector: fortinet-fortidlp
+        operation: find_user
+        config: "FortiDLP config (set to your FortiDLP config name)"
+        params:
+          query: "{{ vars.username }}"
+        next: Resolve Device
+      - name: Resolve Device
+        type: connector
+        connector: fortinet-fortidlp
+        operation: find_device
+        config: "FortiDLP config (set to your FortiDLP config name)"
+        params:
+          hostname: "{{ vars.hostname }}"
+        next: Correlate DLP
+      - name: Correlate DLP
+        type: connector
+        connector: fortinet-fortidlp
+        operation: correlate_ai_exposure
+        config: "FortiDLP config (set to your FortiDLP config name)"
+        params:
+          juid: "{{ vars.steps['Resolve User'].data.users[0].juid if vars.steps['Resolve User'] is defined and vars.steps['Resolve User'].data.users else '' }}"
+          agent_uuid: "{{ vars.steps['Resolve Device'].data.devices[0].agent_uuid if vars.steps['Resolve Device'].data.devices else '' }}"
+          start: "{{ vars.steps['Find AI Hits'].data.hits[0].first_seen }}"
+        next: Exposure Confirmed
+      - name: Exposure Confirmed
+        type: decision
+        conditions:
+          - display: "FortiDLP saw sensitive data sent to an AI destination"
+            when: "{{ vars.steps['Correlate DLP'].data.exposure }}"
+            next: Enrich Alert
+        default: AI Use Only
+      - name: AI Use Only
+        type: set_variable
+        vars: {note: "AI use without data exposure."}
+        post_comment: "Shadow AI (low): AI-service use on {{ vars.device_ip }} ({{ vars.steps['Find AI Hits'].data.domains_seen | join(', ') or 'rule match' }}). FortiDLP saw no sensitive data sent to AI destinations in the window."
+        next: Done
+      - name: Enrich Alert
+        type: set_variable
+        vars: {note: "Evidence attached for analyst approval."}
+        post_comment: "Shadow AI evidence. NDR: {{ vars.steps['Find AI Hits'].data.hit_count }} AI-service detection(s), domains {{ vars.steps['Find AI Hits'].data.domains_seen | join(', ') or 'by rule name' }}. DLP: {{ vars.steps['Correlate DLP'].data.hit_count }} sensitive event(s) to {{ vars.steps['Correlate DLP'].data.destinations | join(', ') }}; classifiers {{ vars.steps['Correlate DLP'].data.classifiers | join(', ') }}."
+        next: Analyst Approval
+      - name: Analyst Approval
+        type: manual_input
+        title: "Block this AI app for the user?"
+        description: "FortiNDR saw AI-service use from {{ vars.device_ip }} and FortiDLP saw sensitive data sent to {{ vars.steps['Correlate DLP'].data.destinations | join(', ') }}. Approve to block the app and notify the user. Reject to close it as allowed use."
+        options:
+          - display: Approve block
+            primary: true
+            next: Block AI App
+          - display: Reject (allowed use)
+            next: Allowed Use
+      - name: Block AI App
+        type: connector
+        connector: fortinet-fortidlp
+        operation: block_application
+        config: "FortiDLP config (set to your FortiDLP config name)"
+        params:
+          agent_uuid: "{{ vars.steps['Correlate DLP'].data.hits[0].agent_uuid }}"
+          juid: "{{ vars.steps['Correlate DLP'].data.hits[0].juid }}"
+          application: "{{ vars.steps['Correlate DLP'].data.destinations[0] }}"
+          reason: "Shadow AI: sensitive data to an unapproved AI app (FortiSOAR alert {{ vars.alert_name }})"
+        post_comment: "Blocked {{ vars.steps['Correlate DLP'].data.destinations[0] }} for the user on {{ vars.device_ip }} via FortiDLP (approved by analyst)."
+        next: Notify User
+      - name: Notify User
+        type: connector
+        connector: fortinet-fortidlp
+        operation: notify_user
+        config: "FortiDLP config (set to your FortiDLP config name)"
+        params:
+          agent_uuid: "{{ vars.steps['Correlate DLP'].data.hits[0].agent_uuid }}"
+          juid: "{{ vars.steps['Correlate DLP'].data.hits[0].juid }}"
+          message: "Your company blocks unapproved AI apps for data protection. Contact IT if you need approved access."
+        post_comment: "User notified of the AI app block."
+        next: Done
+      - name: Allowed Use
+        type: set_variable
+        vars: {note: "Analyst rejected the block."}
+        post_comment: "Shadow AI: analyst rejected the block. Closed as allowed use."
+        next: Done
+      - name: Done
+        type: end

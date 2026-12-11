@@ -395,6 +395,74 @@ def get_detection_alerts(config, params):
     return {'alerts': alerts, 'count': len(alerts)}
 
 
+def classify_ai_hits(detections, domains):
+    """Pure classification of detections into Shadow AI hits.
+
+    A detection is a hit when its rule name or category matches an AI rule pattern (matched_on
+    'rule'), or when one of its indicator values is one of the AI domains or a subdomain of one
+    (matched_on 'indicator'). A detection counts once; rule matches win over indicator matches.
+    """
+    hits = []
+    for det in detections or []:
+        text = ' '.join(str(det.get(k) or '') for k in ('rule_name', 'rule_category')).lower()
+        pattern = next((p for p in AI_RULE_PATTERNS if p in text), None)
+        matched = None
+        if pattern:
+            matched = ('rule', pattern)
+        else:
+            for ind in det.get('indicators') or []:
+                value = str(ind.get('value') or '').lower().rstrip('.')
+                domain = next((d for d in domains if value == d or value.endswith('.' + d)), None)
+                if domain:
+                    matched = ('indicator', domain)
+                    break
+        if matched:
+            hits.append({
+                'detection_uuid': det.get('uuid'),
+                'rule_name': det.get('rule_name'),
+                'rule_category': det.get('rule_category'),
+                'status': det.get('status'),
+                'first_seen': det.get('first_seen'),
+                'last_seen': det.get('last_seen'),
+                'matched_on': matched[0],
+                'matched_value': matched[1],
+            })
+    domains_seen = sorted({h['matched_value'] for h in hits if h['matched_on'] == 'indicator'})
+    return {'hit_count': len(hits), 'hits': hits[:50], 'truncated': len(hits) > 50,
+            'domains_seen': domains_seen}
+
+
+def find_ai_service_hits(config, params):
+    """Shadow AI correlation: which AI-service detections a device raised in a window.
+
+    One detections call filtered by device_ip (rules and indicators included), classified in
+    code by classify_ai_hits. The result always carries source='live'.
+    """
+    ndr = FortiNDR(config)
+    device_ip = str(params.get('device_ip') or '').strip()
+    if not device_ip:
+        raise ConnectorError('Device IP is required to find AI-service hits')
+    domains = [d.lower() for d in (_lowered(params.get('ai_domains')) or [])] or list(AI_SERVICE_DOMAINS)
+    query = {
+        'account_uuid': config.get('account_uuid') or params.get('account_uuid') or '',
+        'device_ip': device_ip,
+        'include': ['rules', 'indicators'],
+        'created_start_date': params.get('created_start_date') or '',
+        'created_end_date': params.get('created_end_date') or '',
+        'status': _lowered(params.get('status')) or '',
+        'sort_by': 'first_seen',
+        'sort_order': 'asc',
+        'limit': 1000,
+    }
+    endpoint = detection_cloud_region(config) + 'detections'
+    resp = ndr.make_rest_call(endpoint, params=build_payload(query)) or {}
+    detections = resp.get('detections') or []
+    result = classify_ai_hits(detections, domains)
+    result.update({'device_ip': device_ip, 'source': 'live', 'scanned': len(detections),
+                   'page_full': len(detections) >= 1000})
+    return result
+
+
 # FortiNDR rule severity (lower-cased) -> FortiSOAR Severity picklist item.
 ALERT_SEVERITY = {'critical': 'Critical', 'high': 'High', 'moderate': 'Medium', 'medium': 'Medium', 'low': 'Low'}
 # FortiNDR detection status (lower-cased) -> FortiSOAR AlertStatus picklist item.
@@ -1069,6 +1137,7 @@ operations = {
     'get_entity_pdns': get_entity_pdns,
     'get_detections': get_detections,
     'get_detection_alerts': get_detection_alerts,
+    'find_ai_service_hits': find_ai_service_hits,
     'resolve_detection': resolve_detection,
     'get_detection_rules': get_detection_rules,
     'get_detection_rule_details': get_detection_rule_details,

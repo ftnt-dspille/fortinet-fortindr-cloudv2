@@ -135,6 +135,10 @@
     "method": "X",
     "path": "x"
   },
+  "find_ai_service_hits": {
+    "method": "GET",
+    "path": "/v1/detections"
+  },
   "get_active_detection_counts": {
     "method": "GET",
     "path": "/v1/rules/active_detection_counts"

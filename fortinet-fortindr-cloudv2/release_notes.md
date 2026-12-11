@@ -1,3 +1,8 @@
+## What's New in 1.2.8
+
+- New operation: Find AI Service Hits (`find_ai_service_hits`). Lists a device's detections that match an AI service (a rule name or category naming a generative-AI service, or an indicator on an AI service domain). Used by the Shadow AI use case. Classification runs in the connector (`classify_ai_hits`); the playbook only reads `hit_count` and `hits`.
+- No change to the existing operations, the ingestion playbooks or the configuration.
+
 ## What's New in 1.2.7
 
 - Version bump only (install-flow proof). The runtime and the ingestion playbooks are unchanged apart from the version stamp. 1.2.7 was installed on the test box from the source folder, which replaced 1.2.6 in place: one version on the box, the configuration and the Data Ingestion list kept.

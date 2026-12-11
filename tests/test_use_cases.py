@@ -28,7 +28,8 @@ NAMES = {"contain": "FortiNDR Cloud > Contain Device at FortiGate",
          "release": "FortiNDR Cloud > Release Device at FortiGate",
          "isolate": "FortiNDR Cloud > Isolate Host via FortiEDR",
          "deisolate": "FortiNDR Cloud > De-isolate Host via FortiEDR",
-         "hunt": "FortiNDR Cloud > Hunt from Alert (Investigation)"}
+         "hunt": "FortiNDR Cloud > Hunt from Alert (Investigation)",
+         "shadow": "FortiNDR Cloud > Shadow AI: NDR + DLP"}
 
 
 def _render(value, ctx):
@@ -121,7 +122,7 @@ def _block_stub(calls):
 def test_graph_is_well_formed(name):
     pb = PLAYBOOKS[name]
     steps = {s["name"]: s for s in pb["steps"]}
-    assert steps["Start"]["type"] == "start"
+    assert steps["Start"]["type"] in ("start", "start_on_create")
     ends = [s for s in pb["steps"] if s["type"] == "end"]
     assert ends, "a playbook must end"
     for s in pb["steps"]:

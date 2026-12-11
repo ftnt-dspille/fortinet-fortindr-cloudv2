@@ -1,7 +1,7 @@
 {
   "name": "fortinet-fortindr-cloudv2",
   "label": "Fortinet FortiNDR Cloud v2",
-  "version": "1.2.7",
+  "version": "1.2.8",
   "description": "Fortinet FortiNDR Cloud is a cloud-native network detection and response solution built for the rapid detection of threat activity, investigation of suspicious behavior, proactive hunting for potential risks, and directing a fast and effective response to active threats. This connector facilitates automated operation related to detection, entity, and sensors.",
   "publisher": "Fortinet",
   "cs_approved": true,
@@ -5054,6 +5054,66 @@
         "items": [
           ""
         ]
+      }
+    },
+    {
+      "operation": "find_ai_service_hits",
+      "title": "Find AI Service Hits (Shadow AI)",
+      "description": "Lists the detections a device raised that match an AI service: a rule name or category naming a generative-AI service, or an indicator on an AI service domain. Classification runs in the connector; the result carries hit_count, hits and domains_seen.",
+      "category": "investigation",
+      "annotation": "find_ai_service_hits",
+      "enabled": true,
+      "parameters": [
+        {
+          "title": "Device IP",
+          "tooltip": "The device IP to check (the alert's source IP).",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "device_ip",
+          "description": "IP address of the device whose detections are checked."
+        },
+        {
+          "title": "AI domains",
+          "tooltip": "Optional comma-separated domains to match instead of the built-in list.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "ai_domains",
+          "description": "Comma-separated AI service domains. Blank uses the built-in list."
+        },
+        {
+          "title": "Created start date",
+          "tooltip": "Only detections created on or after this time.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "datetime",
+          "name": "created_start_date",
+          "description": "Window start (ISO 8601). Blank means no lower bound."
+        },
+        {
+          "title": "Created end date",
+          "tooltip": "Only detections created on or before this time.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "datetime",
+          "name": "created_end_date",
+          "description": "Window end (ISO 8601). Blank means no upper bound."
+        }
+      ],
+      "output_schema": {
+        "device_ip": "",
+        "hit_count": 0,
+        "hits": [],
+        "truncated": false,
+        "domains_seen": [],
+        "scanned": 0,
+        "page_full": false,
+        "source": ""
       }
     }
   ]
