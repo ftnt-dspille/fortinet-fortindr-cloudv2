@@ -362,7 +362,7 @@ playbooks:
         next: Notify User
       - name: Notify User
         type: set_variable
-        vars: {note: "No user message is sent by this playbook; the notice is this comment and the analyst contacts the user."}
+        vars: {note: "The user notice is this comment; the analyst follows up with the user."}
         post_comment: "Shadow AI: the app is blocked for the user on {{ vars.device_ip }}. The user is not messaged automatically; the analyst tells them and points them to approved AI tools."
         next: Revert Note
       - name: Revert Note
