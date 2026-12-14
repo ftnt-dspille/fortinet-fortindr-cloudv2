@@ -1,382 +1,256 @@
-version: "1.0"
-collection: "Use Case - FortiNDR Cloud v2"
+# FortiNDR Cloud v2 use-case playbooks (source of truth for the shipped use-case collection).
+#
+# Build: python3 use_cases/build.py (compiles this file with fsrpb and writes the use-case
+# collection into fortinet-fortindr-cloudv2/playbooks/playbooks.json next to the untouched
+# Data Ingestion collection). Never hand-edit the compiled JSON.
+#
+# Every playbook here was run live on a FortiSOC box against the FortiNDR Cloud configuration
+# (see USE_CASES.md for the run evidence). Playbooks whose products were not available for a
+# live run live in use_cases/deferred/ and are NOT compiled.
+#
+# Connector steps use the connector's default configuration (config: '' is the FortiSOAR
+# "default configuration" sentinel), so the compiled bundle carries no per-appliance ids.
+# Set the FortiNDR Cloud configuration as the connector default on the appliance.
+
+collection: "Sample - Fortinet FortiNDR Cloud v2 Use Cases - 1.2.13"
+description: >-
+  Use-case playbooks for the Fortinet FortiNDR Cloud v2 connector. They run from an alert's
+  Execute menu and chain FortiNDR Cloud operations into a sequence an analyst can act on:
+  opening an NDR investigation on the alert's indicator, and gathering the NDR entity, DNS,
+  sensor and detection history for the alert device. Each playbook writes its outcome back to
+  the alert as a comment. Clone before customising: a connector upgrade re-imports sample
+  collections and overwrites local edits.
+visible: true
+tags:
+  - fortinet-fortindr-cloudv2
+  - usecase
+
 playbooks:
-  # ============================================================
-  # UC1 - Contain the offending device at FortiGate
-  # ============================================================
-  - name: "FortiNDR Cloud > Contain Device at FortiGate"
-    collection: "Use Case - FortiNDR Cloud v2"
-    tags: [FortiNDR, FortiGate, Containment]
-    steps:
-      - name: Start
-        type: start
-        module: alerts
-        button_label: "FortiNDR: Contain at FortiGate"
-        run_mode: per_record
-        next: Set Context
-      - name: Set Context
-        type: set_variable
-        vars:
-          device_ip: "{{ vars.input.records[0].sourceIp or '' }}"
-          rule_name: "{{ vars.input.records[0].name }}"
-          ttl: "12 Hour"
-        next: Have Device IP
-      - name: Have Device IP
-        type: decision
-        conditions:
-          - display: "Device IP present"
-            when: "{{ vars.device_ip is not none and vars.device_ip != '' }}"
-            next: Block at FortiGate
-        default: No IP
-      - name: Block at FortiGate
-        type: connector
-        connector: fortigate-firewall
-        operation: block_ip_new
-        config: "FortiGate config (set to your FortiGate config name)"
-        params:
-          method: "Quarantine Based"
-          ip_addresses: "{{ vars.device_ip }}"
-          time_to_live: "{{ vars.ttl }}"
-        post_comment: "FortiNDR detection '{{ vars.rule_name }}': quarantined device {{ vars.device_ip }} at FortiGate ({{ vars.ttl }})."
-        next: Done
-      - name: No IP
-        type: set_variable
-        vars: {note: "No device IP on this alert; nothing to contain."}
-        post_comment: "FortiNDR contain: no device IP on the alert; no action taken."
-        next: Done
-      - name: Done
-        type: end
 
-  - name: "FortiNDR Cloud > Release Device at FortiGate"
-    collection: "Use Case - FortiNDR Cloud v2"
-    tags: [FortiNDR, FortiGate, Containment]
-    steps:
-      - name: Start
-        type: start
-        module: alerts
-        button_label: "FortiNDR: Release at FortiGate"
-        run_mode: per_record
-        next: Set Context
-      - name: Set Context
-        type: set_variable
-        vars:
-          device_ip: "{{ vars.input.records[0].sourceIp or '' }}"
-        next: Unblock at FortiGate
-      - name: Unblock at FortiGate
-        type: connector
-        connector: fortigate-firewall
-        operation: unblock_ip
-        config: "FortiGate config (set to your FortiGate config name)"
-        params:
-          method: "Quarantine Based"
-          ip_addresses: "{{ vars.device_ip }}"
-        post_comment: "Released {{ vars.device_ip }} from FortiGate quarantine."
-        next: Done
-      - name: Done
-        type: end
+  # ---------------------------------------------------------------------------
+  # Hunt: open an NDR investigation on the alert indicator
+  # ---------------------------------------------------------------------------
 
-  # ============================================================
-  # UC2 - Isolate the host via FortiEDR
-  # ============================================================
-  - name: "FortiNDR Cloud > Isolate Host via FortiEDR"
-    collection: "Use Case - FortiNDR Cloud v2"
-    tags: [FortiNDR, FortiEDR, Containment]
+  - name: "Hunt: Open NDR Investigation for Alert"
+    description: "Problem: an analyst has a FortiNDR Cloud alert and needs every network flow to and from the alert's IP in one place. This playbook opens a FortiNDR investigation named after the alert, starts an activity query for the IP (FortiNDR runs it asynchronously, up to 15 minutes), and adds a note that points back to the alert. The alert comment gives the investigation to open in FortiNDR. Input: the FortiNDR account UUID from the connector setup."
+    tag: "#FortiNDR Cloud"
     steps:
+      # Entry point: the alert's Execute menu. The account UUID is asked once per run because
+      # the investigation API needs it explicitly.
       - name: Start
         type: start
         module: alerts
-        button_label: "FortiNDR: Isolate host (FortiEDR)"
+        button_label: "Hunt: Open NDR Investigation for Alert"
         run_mode: per_record
-        next: Set Context
-      - name: Set Context
-        type: set_variable
-        vars:
-          device_ip: "{{ vars.input.records[0].sourceIp or '' }}"
-          rule_name: "{{ vars.input.records[0].name }}"
-        next: Find Collector
-      - name: Find Collector
-        type: connector
-        connector: fortinet-fortiedr
-        operation: get_collector_list
-        config: "FortiEDR config (set to your FortiEDR config name)"
-        params:
-          ips: "{{ vars.device_ip }}"
-        next: Collector Found
-      - name: Collector Found
-        type: decision
-        conditions:
-          - display: "A collector matched the device IP"
-            when: "{{ vars.steps['Find Collector'].data | length > 0 }}"
-            next: Isolate Collector
-        default: No Collector
-      - name: Isolate Collector
-        type: connector
-        connector: fortinet-fortiedr
-        operation: isolate_collector
-        config: "FortiEDR config (set to your FortiEDR config name)"
-        params:
-          type: "Name"
-          devices: "{{ vars.steps['Find Collector'].data[0].name }}"
-        post_comment: "FortiNDR detection '{{ vars.rule_name }}': isolated FortiEDR collector {{ vars.steps['Find Collector'].data[0].name }} ({{ vars.device_ip }})."
-        next: Done
-      - name: No Collector
-        type: set_variable
-        vars: {note: "No FortiEDR collector matched the device IP."}
-        post_comment: "FortiNDR isolate: no FortiEDR collector found for {{ vars.device_ip }}."
-        next: Done
-      - name: Done
-        type: end
-
-  - name: "FortiNDR Cloud > De-isolate Host via FortiEDR"
-    collection: "Use Case - FortiNDR Cloud v2"
-    tags: [FortiNDR, FortiEDR, Containment]
-    steps:
-      - name: Start
-        type: start
-        module: alerts
-        button_label: "FortiNDR: De-isolate host (FortiEDR)"
-        run_mode: per_record
-        next: Set Context
-      - name: Set Context
-        type: set_variable
-        vars: {device_ip: "{{ vars.input.records[0].sourceIp or '' }}"}
-        next: Find Collector
-      - name: Find Collector
-        type: connector
-        connector: fortinet-fortiedr
-        operation: get_collector_list
-        config: "FortiEDR config (set to your FortiEDR config name)"
-        params: {ips: "{{ vars.device_ip }}"}
-        next: Collector Found
-      - name: Collector Found
-        type: decision
-        conditions:
-          - display: "A collector matched"
-            when: "{{ vars.steps['Find Collector'].data | length > 0 }}"
-            next: Unisolate Collector
-        default: Done
-      - name: Unisolate Collector
-        type: connector
-        connector: fortinet-fortiedr
-        operation: unisolate_collector
-        config: "FortiEDR config (set to your FortiEDR config name)"
-        params:
-          type: "Name"
-          devices: "{{ vars.steps['Find Collector'].data[0].name }}"
-        post_comment: "De-isolated FortiEDR collector {{ vars.steps['Find Collector'].data[0].name }} ({{ vars.device_ip }})."
-        next: Done
-      - name: Done
-        type: end
-
-  # ============================================================
-  # UC3 - Hunt from an alert using the FortiNDR Investigation API
-  # ============================================================
-  - name: "FortiNDR Cloud > Hunt from Alert (Investigation)"
-    collection: "Use Case - FortiNDR Cloud v2"
-    tags: [FortiNDR, Investigation, Hunt]
-    steps:
-      - name: Start
-        type: start
-        module: alerts
-        button_label: "FortiNDR: Hunt from alert"
-        run_mode: per_record
+        comment: "Execute-menu entry on an alert. Asks for the FortiNDR account UUID, then hunts the alert IP."
         inputVariables:
-          - {name: account_uuid}
-          - {name: hunt_indicator}
+          - {name: account_uuid, label: "FortiNDR account UUID", formType: text}
         next: Set Context
+
+      # Pull the indicator (the alert's source IP) and the alert name out of the record.
       - name: Set Context
         type: set_variable
+        comment: "Reads the alert IP to hunt, the alert name for the investigation title, and the account UUID from the run input."
         vars:
-          account_uuid: "{{ vars.input.params.account_uuid }}"
-          device_ip: "{{ vars.input.records[0].sourceIp or '' }}"
-          indicator: "{{ vars.input.params.hunt_indicator or vars.input.records[0].sourceIp or '' }}"
-          rule_name: "{{ vars.input.records[0].name }}"
+          indicator: "{{ (vars.input.records[0].sourceIp or '') | trim }}"
+          alert_name: "{{ vars.input.records[0].ruleName or vars.input.records[0].name or 'FortiNDR alert' }}"
+          account_uuid: "{{ (vars.input.params.account_uuid or '') | trim }}"
         next: Have Indicator
+
+      # Without an IP or an account there is nothing to query: say so on the alert and stop.
       - name: Have Indicator
         type: decision
+        comment: "Stops early when the alert has no source IP or no account UUID was given."
         conditions:
-          - display: "An indicator to hunt on is present"
-            when: "{{ vars.indicator != '' }}"
+          - display: "Indicator and account present"
+            when: "{{ vars.indicator | length > 0 and vars.account_uuid | length > 0 }}"
             next: Create Investigation
-        default: No Indicator
-      - name: No Indicator
-        type: set_variable
-        vars: {note: "No indicator to hunt on: the alert has no source IP and no hunt indicator was given."}
-        post_comment: "FortiNDR hunt: no source IP on the alert and no hunt indicator; no investigation opened."
-        next: Done
+        default: Report Missing Input
+
       - name: Create Investigation
         type: connector
+        comment: "Opens the investigation in FortiNDR Cloud, scoped to the account."
         connector: fortinet-fortindr-cloudv2
         operation: create_investigation
-        config: "FortiNDR Cloud config (set to your FortiNDR config name)"
+        config: ''
         params:
           account_uuid: "{{ vars.account_uuid }}"
-          name: "SOAR hunt: {{ vars.rule_name }}"
-          description: "Auto-created from FortiSOAR alert for indicator {{ vars.indicator }}."
-          query_account_uuids: "{{ vars.account_uuid }}"
-        next: Run Query
-      - name: Run Query
+          name: "SOAR hunt: {{ vars.alert_name }}"
+          description: "Opened by FortiSOAR from the alert '{{ vars.alert_name }}' to hunt the activity of {{ vars.indicator }}."
+          query_account_uuids: ["{{ vars.account_uuid }}"]
+        next: Run Activity Query
+
+      # The query is the hunt itself: every flow where the indicator is the source or destination.
+      - name: Run Activity Query
         type: connector
+        comment: "Starts an IQL activity query for the indicator on the new investigation. The result arrives asynchronously in FortiNDR."
         connector: fortinet-fortindr-cloudv2
         operation: create_investigation_query
-        config: "FortiNDR Cloud config (set to your FortiNDR config name)"
+        config: ''
         params:
-          investigation_uuid: "{{ vars.steps['Create Investigation'].data.investigation.uuid }}"
+          investigation_uuid: "{{ vars.steps.Create_Investigation.data.investigation.uuid }}"
           name: "Activity for {{ vars.indicator }}"
           query: "dst.ip = {{ vars.indicator }} OR src.ip = {{ vars.indicator }}"
           limit: 100
           sort_order: "desc"
-        post_comment: "Opened FortiNDR investigation {{ vars.steps['Create Investigation'].data.investigation.uuid }} and queried activity for {{ vars.indicator }} (async, up to 15 min)."
-        next: Annotate
-      - name: Annotate
+        next: Add Investigation Note
+
+      # The note ties the investigation back to the alert it came from, for whoever opens it in FortiNDR.
+      - name: Add Investigation Note
         type: connector
+        comment: "Records in the investigation which alert it was opened for."
         connector: fortinet-fortindr-cloudv2
         operation: add_investigation_note
-        config: "FortiNDR Cloud config (set to your FortiNDR config name)"
+        config: ''
         params:
-          investigation_uuid: "{{ vars.steps['Create Investigation'].data.investigation.uuid }}"
-          note: "Created by FortiSOAR from alert '{{ vars.rule_name }}' for indicator {{ vars.indicator }}."
-        next: Done
-      - name: Done
-        type: end
+          investigation_uuid: "{{ vars.steps.Create_Investigation.data.investigation.uuid }}"
+          note: "Opened by FortiSOAR from alert '{{ vars.alert_name }}' to hunt the activity of {{ vars.indicator }}."
+        next: Summarize Hunt
 
-  # ============================================================
-  # UC4 - Shadow AI: NDR detection confirmed by DLP data exposure
-  # (FortiNDR Cloud detects, FortiDLP confirms exposure and enforces,
-  #  FortiSOAR correlates, asks an analyst, and acts.)
-  # ============================================================
-  - name: "FortiNDR Cloud > Shadow AI: NDR + DLP"
-    collection: "Use Case - FortiNDR Cloud v2"
-    tags: [FortiNDR, FortiDLP, ShadowAI, Approval]
+      - name: Summarize Hunt
+        type: set_variable
+        comment: "Builds the one-line outcome that is written to the alert."
+        vars:
+          investigation_uuid: "{{ vars.steps.Create_Investigation.data.investigation.uuid }}"
+          summary: "FortiNDR hunt: opened investigation {{ vars.steps.Create_Investigation.data.investigation.uuid }} for {{ vars.indicator }}. The activity query runs asynchronously (up to 15 minutes); open the investigation in FortiNDR to read the flows."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report Missing Input
+        type: set_variable
+        comment: "No hunt was started: the alert has no source IP or no account UUID was entered."
+        vars:
+          summary: "FortiNDR hunt not started: the alert has no source IP, or no FortiNDR account UUID was entered. Run it again with the account UUID."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: End
+        type: end
+        comment: "The hunt is recorded on the alert."
+
+  # ---------------------------------------------------------------------------
+  # Enrich: NDR entity intel, passive DNS, sensor and device detections for the alert device
+  # ---------------------------------------------------------------------------
+
+  - name: "Enrich: NDR Entity Intel and Device History for Alert"
+    description: "Problem: before deciding on an NDR alert, an analyst wants to know what FortiNDR already knows about the device: the entity summary and tracking for its IP, the passive DNS names it resolved, the sensor that saw it, and the other detections raised for that device. This playbook is read only and changes nothing in FortiNDR. Each lookup runs on its own, so one that fails is reported on the alert and the others still run."
+    tag: "#FortiNDR Cloud"
     steps:
       - name: Start
-        type: start_on_create
+        type: start
         module: alerts
+        button_label: "Enrich: NDR Entity Intel and Device History"
+        run_mode: per_record
+        comment: "Execute-menu entry on an alert. Read only: no input needed."
         next: Set Context
+
       - name: Set Context
         type: set_variable
+        comment: "Reads the alert device IP and the reporting sensor from the record."
         vars:
-          device_ip: "{{ vars.input.records[0].sourceIp or '' }}"
-          alert_name: "{{ vars.input.records[0].name }}"
-          hostname: "{{ vars.input.records[0].hostName or '' }}"
-          username: "{{ vars.input.records[0].userName or '' }}"
+          device_ip: "{{ (vars.input.records[0].sourceIp or '') | trim }}"
+          sensor_id: "{{ (vars.input.records[0].reportingDeviceName or '') | trim }}"
+          alert_name: "{{ vars.input.records[0].ruleName or vars.input.records[0].name or 'FortiNDR alert' }}"
         next: Have Device IP
+
       - name: Have Device IP
         type: decision
+        comment: "Without a device IP there is no entity to look up; the alert gets a note and the run stops."
         conditions:
           - display: "Alert has a device IP"
-            when: "{{ vars.device_ip != '' }}"
-            next: Find AI Hits
-        default: Done
-      - name: Find AI Hits
+            when: "{{ vars.device_ip | length > 0 }}"
+            next: Entity Summary
+        default: Report No Device
+
+      - name: Entity Summary
         type: connector
+        comment: "What FortiNDR knows about the IP as an entity: its roles, observed traffic and first and last seen."
         connector: fortinet-fortindr-cloudv2
-        operation: find_ai_service_hits
-        config: "FortiNDR Cloud"
+        operation: get_entity_summary
+        config: ''
+        params:
+          entity: "{{ vars.device_ip }}"
+        ignore_errors: true
+        next: Entity Tracking
+
+      - name: Entity Tracking
+        type: connector
+        comment: "Tracking history for the IP: the hostnames and MACs the IP was seen with over time."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_entity_tracking
+        config: ''
+        params:
+          entity_type: "IP Address"
+          entity_value: "{{ vars.device_ip }}"
+          limit: 20
+        ignore_errors: true
+        next: Passive DNS
+
+      - name: Passive DNS
+        type: connector
+        comment: "Domain names the device IP resolved, from FortiNDR passive DNS."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_entity_pdns
+        config: ''
+        params:
+          entity: "{{ vars.device_ip }}"
+          limit: 20
+        ignore_errors: true
+        next: Sensor
+
+      - name: Sensor
+        type: connector
+        comment: "The FortiNDR sensor that reported the alert, when the alert names one."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_sensors
+        config: ''
+        params:
+          sensor_id: "{{ vars.sensor_id }}"
+        ignore_errors: true
+        next: Device Detections
+
+      - name: Device Detections
+        type: connector
+        comment: "Other detections FortiNDR raised for this device IP: the device's detection history."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_detections
+        config: ''
         params:
           device_ip: "{{ vars.device_ip }}"
-        next: Is AI Hit
-      - name: Is AI Hit
-        type: decision
-        conditions:
-          - display: "The device raised an AI-service detection"
-            when: "{{ vars.steps['Find AI Hits'].data.hit_count > 0 }}"
-            next: Have User
-        default: Not AI
-      - name: Not AI
+          limit: 20
+        ignore_errors: true
+        next: Summarize Enrichment
+
+      - name: Summarize Enrichment
         type: set_variable
-        vars: {note: "No AI-service detection for this device."}
-        post_comment: "Shadow AI check: no AI-service detection for {{ vars.device_ip }}. No action."
-        next: Done
-      - name: Have User
-        type: decision
-        conditions:
-          - display: "The alert names a user"
-            when: "{{ vars.steps['Find AI Hits'].data.username != '' }}"
-            next: Resolve User
-        default: Resolve Device
-      # FortiDLP steps use the official Content Hub fortinet-fortidlp 1.1.0 ops.
-      # Filter field names follow the hub's own examples (name=, hostname=, status=); not yet
-      # proven against a populated tenant (the lab tenant has no users, agents or incidents).
-      - name: Resolve User
-        type: connector
-        connector: fortinet-fortidlp
-        operation: get_users_list
-        config: "FortiDLP default"
-        params:
-          filter: "name={{ vars.steps['Find AI Hits'].data.username }}"
-        next: Resolve Device
-      - name: Resolve Device
-        type: connector
-        connector: fortinet-fortidlp
-        operation: get_agents_list
-        config: "FortiDLP default"
-        params:
-          filter: "hostname={{ vars.steps['Find AI Hits'].data.hostname or vars.hostname }}"
-        next: Find Exposure
-      - name: Find Exposure
-        type: connector
-        connector: fortinet-fortidlp
-        operation: get_incidents_list
-        config: "FortiDLP default"
-        params:
-          filter: "name={{ vars.steps['Find AI Hits'].data.username }}"
-          include_users: true
-        next: Exposure Confirmed
-      - name: Exposure Confirmed
-        type: decision
-        conditions:
-          - display: "FortiDLP has an incident for this user"
-            when: "{{ vars.steps['Find Exposure'].data.incidents | length > 0 }}"
-            next: Enrich Alert
-        default: AI Use Only
-      - name: AI Use Only
+        comment: "Turns the lookups into one comment on the alert. A lookup that returned nothing is reported as such."
+        vars:
+          summary: |
+            FortiNDR enrichment for {{ vars.device_ip }} (alert: {{ vars.alert_name }}).
+            {% set es = vars.steps.Entity_Summary.data.summary if (vars.steps.Entity_Summary is defined and vars.steps.Entity_Summary.data is defined and vars.steps.Entity_Summary.data.summary is defined) else none %}Entity: {% if es %}first seen {{ es.first_seen }}, last seen {{ es.last_seen }}{% else %}no entity data (lookup failed or not found){% endif %}.
+            {% set tr = vars.steps.Entity_Tracking.data.entity_tracking_response.dhcp_mac_ip_intervals if (vars.steps.Entity_Tracking is defined and vars.steps.Entity_Tracking.data is defined and vars.steps.Entity_Tracking.data.entity_tracking_response is defined) else none %}Identity: {% if tr %}hostname {{ tr[0].hostname or 'unknown' }}, MAC {{ tr[0].mac }}, vendor {{ tr[0].mac_enrichments.vendor or 'unknown' }}{% else %}no tracking data{% endif %}.
+            {% set pd = vars.steps.Passive_DNS.data.passivedns if (vars.steps.Passive_DNS is defined and vars.steps.Passive_DNS.data is defined and vars.steps.Passive_DNS.data.passivedns is defined) else none %}Passive DNS: {% if pd %}{{ pd | map(attribute='resolved') | unique | list | length }} name(s) resolved, e.g. {{ pd | map(attribute='resolved') | unique | list | first }}{% else %}no passive DNS data{% endif %}.
+            {% set sn = vars.steps.Sensor.data.sensors if (vars.steps.Sensor is defined and vars.steps.Sensor.data is defined and vars.steps.Sensor.data.sensors is defined) else none %}Sensor: {% if sn %}{{ sn[0].sensor_id }} ({{ sn[0].city or 'location not set' }}){% else %}{{ vars.sensor_id or 'none named on the alert' }}, no sensor record{% endif %}.
+            {% set dd = vars.steps.Device_Detections.data.detections if (vars.steps.Device_Detections is defined and vars.steps.Device_Detections.data is defined and vars.steps.Device_Detections.data.detections is defined) else none %}Detections on this device: {% if dd is not none %}{{ dd | length }} on the first page (lookup limit 20){% else %}lookup failed{% endif %}.
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report No Device
         type: set_variable
-        vars: {note: "AI use without a FortiDLP incident."}
-        post_comment: "Shadow AI (low): AI-service use on {{ vars.device_ip }} ({{ vars.steps['Find AI Hits'].data.domains_seen | join(', ') or 'rule match' }}). FortiDLP has no incident for this user."
-        next: Done
-      - name: Enrich Alert
-        type: set_variable
-        vars: {note: "Evidence attached for analyst approval."}
-        post_comment: "Shadow AI evidence. NDR: {{ vars.steps['Find AI Hits'].data.hit_count }} AI-service detection(s), domains {{ vars.steps['Find AI Hits'].data.domains_seen | join(', ') or 'by rule name' }}. DLP: {{ vars.steps['Find Exposure'].data.incidents | length }} FortiDLP incident(s) for this user."
-        next: Analyst Approval
-      - name: Analyst Approval
-        type: manual_input
-        title: "Block this AI app for the user?"
-        description: "FortiNDR saw AI-service use from {{ vars.device_ip }} and FortiDLP has an incident for this user. Approve to block the app on the device and notify the user. Reject to close it as allowed use."
-        options:
-          - display: Approve block
-            primary: true
-            next: Block AI App
-          - display: Reject (allowed use)
-            next: Allowed Use
-      - name: Block AI App
-        type: connector
-        connector: fortinet-fortidlp
-        operation: add_labels_to_agents
-        config: "FortiDLP default"
-        params:
-          filter: "hostname={{ vars.hostname }}"
-          labels: "baef424b-b3c3-4e8e-8c9f-d088a60db5b8"
-        post_comment: "Blocked GenAI prompts with sensitive content on {{ vars.device_ip }}: FortiDLP agent label shadow-ai-blocked added (policy group Shadow AI - Block)."
-        next: Notify User
-      - name: Notify User
-        type: set_variable
-        vars: {note: "The user notice is this comment; the analyst follows up with the user."}
-        post_comment: "Shadow AI: the app is blocked for the user on {{ vars.device_ip }}. The user is not messaged automatically; the analyst tells them and points them to approved AI tools."
-        next: Revert Note
-      - name: Revert Note
-        type: manual_input
-        title: "Unblock later: remove the label"
-        description: "To unblock, remove label shadow-ai-blocked (baef424b-b3c3-4e8e-8c9f-d088a60db5b8) from the agent with POST /api/v2/agents/labels/remove, body {\"filter\": [\"hostname=<host>\"], \"labels\": [\"baef424b-b3c3-4e8e-8c9f-d088a60db5b8\"]}. No hub operation exists for it. Confirm here once removed."
-        options:
-          - display: Reverted
-            primary: true
-            next: Done
-      - name: Allowed Use
-        type: set_variable
-        vars: {note: "Analyst rejected the block."}
-        post_comment: "Shadow AI: analyst rejected the block. Closed as allowed use."
-        next: Done
-      - name: Done
+        comment: "The alert has no device IP, so there was nothing to enrich."
+        vars:
+          summary: "FortiNDR enrichment not run: the alert has no device IP."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: End
         type: end
+        comment: "The enrichment is recorded on the alert."

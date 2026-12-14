@@ -1,31 +1,57 @@
-# FortiNDR Cloud SOAR use cases (for soarshelf)
+# FortiNDR Cloud v2 use-case playbooks
 
-Three analyst-triggered playbooks (collection "Use Case - FortiNDR Cloud v2"), each an alert
-Execute-menu action. Source of truth: `use_cases/playbooks.yaml`. Orchestrates FortiNDR Cloud
-with the products already configured on the FortiSOC instance.
+Source: `use_cases/playbooks.yaml`. Build: `python3 use_cases/build.py --instance <pyfsr-instance>`
+(writes the collection into `fortinet-fortindr-cloudv2/playbooks/playbooks.json`, next to the
+untouched Data Ingestion collection). Collection: "Sample - Fortinet FortiNDR Cloud v2 Use Cases - 1.2.13".
 
-## 1. Contain Device at FortiGate  (FortiNDR -> FortiGate)
-Button "FortiNDR: Contain at FortiGate" on an alert. Reads the alert `sourceIp` (the detection's
-`device_ip`), quarantines it on FortiGate (`block_ip_new`, Quarantine Based, 12h default), comments.
-Companion "Release at FortiGate" (`unblock_ip`). Config: the FortiGate configuration.
+The collection is tagged `fortinet-fortindr-cloudv2` and `usecase` only. It carries none of the
+ingestion tags (`dataingestion`, `fetch`, `ingest`, `create`), so the Data Ingestion Wizard never offers it.
 
-## 2. Isolate Host via FortiEDR  (FortiNDR -> FortiEDR)
-Button "FortiNDR: Isolate host (FortiEDR)". Looks up the FortiEDR collector by the alert IP
-(`get_collector_list` ips=), and if found isolates it (`isolate_collector` type=Name). Companion
-"De-isolate host". Config: the FortiEDR configuration.
+Every connector step uses the connector's default configuration (`config: ''`). Set the FortiNDR Cloud
+configuration as the connector default on the appliance before running these playbooks.
 
-## 3. Hunt from Alert (Investigation)  (FortiNDR Investigation API)
-Button "FortiNDR: Hunt from alert" (inputs: account_uuid, optional hunt_indicator; defaults to the
-alert IP). Creates an NDR investigation (`create_investigation`), runs an async IQL query
-`dst.ip = <ind> OR src.ip = <ind>` (`create_investigation_query`), and adds a note
-(`add_investigation_note`). Showcases the new Investigation ops (1.2.3). Config: FortiNDR Cloud.
+## Shipped
 
-## Status / gate
-- Authoring validated (step wiring sound). Offline compile is blocked only by environment facts:
-  end steps compile to `cyops_utilities no_op` (hidden from the FortiSOC catalog but present at
-  runtime) and the connector configs must exist on the box.
-- BEFORE soarshelf (per the validate-before-shelf rule): once a FortiNDR Cloud API key exists,
-  create the "FortiNDR Cloud" config on the target instance, compile `--instance <alias>`, import the collection,
-  and live-run all three (+ companions). Then capture pictures and publish to soarshelf.
-- FortiGate config resolves on an agent; set `on_remote` to the correct agent at deploy if the
-  hub/agent ambiguity warning appears.
+### Hunt: Open NDR Investigation for Alert
+
+Execute-menu action on an alert. Asks for the FortiNDR account UUID, then:
+
+1. Reads the alert's source IP (the indicator) and rule name.
+2. Opens an investigation (`create_investigation`), named after the alert.
+3. Starts an IQL activity query for the indicator (`create_investigation_query`). FortiNDR runs it
+   asynchronously, for up to 15 minutes.
+4. Adds a note that ties the investigation to the alert (`add_investigation_note`).
+5. Comments the investigation UUID on the alert.
+
+Without a source IP or without an account UUID it comments the reason and opens nothing.
+
+Operations chained: `create_investigation`, `create_investigation_query`, `add_investigation_note`.
+
+### Enrich: NDR Entity Intel and Device History for Alert
+
+Execute-menu action on an alert. Read only, changes nothing in FortiNDR:
+
+1. Entity summary for the device IP (`get_entity_summary`).
+2. Entity tracking for the IP: hostname, MAC and vendor (`get_entity_tracking`).
+3. Passive DNS names the IP resolved (`get_entity_pdns`).
+4. The reporting sensor named on the alert (`get_sensors`).
+5. Other detections on the device IP (`get_detections`).
+
+Each lookup runs with `ignore_errors`, so a failed lookup is reported on the alert and the rest still run.
+Without a device IP it comments that nothing was enriched.
+
+Operations chained: `get_entity_summary`, `get_entity_tracking`, `get_entity_pdns`, `get_sensors`, `get_detections`.
+
+## Tests
+
+`tests/test_use_cases.py` walks every path of both shipped playbooks through a small interpreter, with the
+operations' HTTP calls answered by canned responses. Run with `python3 -m pytest -q tests`.
+
+## Deferred (not compiled)
+
+`use_cases/deferred/playbooks.yaml` holds the containment and Shadow AI designs. None of them could be run
+live on the lab box yet, so none ship. See the header of that file for what each needs:
+
+- Contain / Release at FortiGate
+- Isolate / De-isolate via FortiEDR
+- Shadow AI: NDR + DLP

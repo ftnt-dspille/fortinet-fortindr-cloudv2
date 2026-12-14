@@ -1,0 +1,322 @@
+# DEFERRED: not compiled into playbooks.json. These playbooks were not run live on the
+# FortiSOC box, so they do not ship until each is proven:
+#   - Contain / Release at FortiGate: the lab FortiGate configuration answers
+#     "Invalid endpoint or credentials" (its healthcheck fails), so no containment could run.
+#     Needs a working FortiGate configuration, then a live run on an own test address.
+#   - Isolate / De-isolate via FortiEDR: the lab FortiEDR has collectors but no throwaway
+#     test collector. Isolating a real collector is not allowed. Needs a test collector.
+#   - Shadow AI: NDR + DLP: the FortiDLP connector is not installed on the box, and the
+#     FortiDLP operation names (get_users_list, get_agents_list, get_incidents_list,
+#     add_labels_to_agents) are not verified against the connector source.
+# The label id in the Shadow AI block is a placeholder: look up the real FortiDLP label id on the
+# tenant when this is proven. Config names are placeholders too.
+version: "1.0"
+collection: "Use Case - FortiNDR Cloud v2"
+playbooks:
+  # ============================================================
+  # UC1 - Contain the offending device at FortiGate
+  # ============================================================
+  - name: "FortiNDR Cloud > Contain Device at FortiGate"
+    collection: "Use Case - FortiNDR Cloud v2"
+    tags: [FortiNDR, FortiGate, Containment]
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "FortiNDR: Contain at FortiGate"
+        run_mode: per_record
+        next: Set Context
+      - name: Set Context
+        type: set_variable
+        vars:
+          device_ip: "{{ vars.input.records[0].sourceIp or '' }}"
+          rule_name: "{{ vars.input.records[0].name }}"
+          ttl: "12 Hour"
+        next: Have Device IP
+      - name: Have Device IP
+        type: decision
+        conditions:
+          - display: "Device IP present"
+            when: "{{ vars.device_ip is not none and vars.device_ip != '' }}"
+            next: Block at FortiGate
+        default: No IP
+      - name: Block at FortiGate
+        type: connector
+        connector: fortigate-firewall
+        operation: block_ip_new
+        config: "FortiGate config (set to your FortiGate config name)"
+        params:
+          method: "Quarantine Based"
+          ip_addresses: "{{ vars.device_ip }}"
+          time_to_live: "{{ vars.ttl }}"
+        post_comment: "FortiNDR detection '{{ vars.rule_name }}': quarantined device {{ vars.device_ip }} at FortiGate ({{ vars.ttl }})."
+        next: Done
+      - name: No IP
+        type: set_variable
+        vars: {note: "No device IP on this alert; nothing to contain."}
+        post_comment: "FortiNDR contain: no device IP on the alert; no action taken."
+        next: Done
+      - name: Done
+        type: end
+
+  - name: "FortiNDR Cloud > Release Device at FortiGate"
+    collection: "Use Case - FortiNDR Cloud v2"
+    tags: [FortiNDR, FortiGate, Containment]
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "FortiNDR: Release at FortiGate"
+        run_mode: per_record
+        next: Set Context
+      - name: Set Context
+        type: set_variable
+        vars:
+          device_ip: "{{ vars.input.records[0].sourceIp or '' }}"
+        next: Unblock at FortiGate
+      - name: Unblock at FortiGate
+        type: connector
+        connector: fortigate-firewall
+        operation: unblock_ip
+        config: "FortiGate config (set to your FortiGate config name)"
+        params:
+          method: "Quarantine Based"
+          ip_addresses: "{{ vars.device_ip }}"
+        post_comment: "Released {{ vars.device_ip }} from FortiGate quarantine."
+        next: Done
+      - name: Done
+        type: end
+
+  # ============================================================
+  # UC2 - Isolate the host via FortiEDR
+  # ============================================================
+  - name: "FortiNDR Cloud > Isolate Host via FortiEDR"
+    collection: "Use Case - FortiNDR Cloud v2"
+    tags: [FortiNDR, FortiEDR, Containment]
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "FortiNDR: Isolate host (FortiEDR)"
+        run_mode: per_record
+        next: Set Context
+      - name: Set Context
+        type: set_variable
+        vars:
+          device_ip: "{{ vars.input.records[0].sourceIp or '' }}"
+          rule_name: "{{ vars.input.records[0].name }}"
+        next: Find Collector
+      - name: Find Collector
+        type: connector
+        connector: fortinet-fortiedr
+        operation: get_collector_list
+        config: "FortiEDR config (set to your FortiEDR config name)"
+        params:
+          ips: "{{ vars.device_ip }}"
+        next: Collector Found
+      - name: Collector Found
+        type: decision
+        conditions:
+          - display: "A collector matched the device IP"
+            when: "{{ vars.steps['Find Collector'].data | length > 0 }}"
+            next: Isolate Collector
+        default: No Collector
+      - name: Isolate Collector
+        type: connector
+        connector: fortinet-fortiedr
+        operation: isolate_collector
+        config: "FortiEDR config (set to your FortiEDR config name)"
+        params:
+          type: "Name"
+          devices: "{{ vars.steps['Find Collector'].data[0].name }}"
+        post_comment: "FortiNDR detection '{{ vars.rule_name }}': isolated FortiEDR collector {{ vars.steps['Find Collector'].data[0].name }} ({{ vars.device_ip }})."
+        next: Done
+      - name: No Collector
+        type: set_variable
+        vars: {note: "No FortiEDR collector matched the device IP."}
+        post_comment: "FortiNDR isolate: no FortiEDR collector found for {{ vars.device_ip }}."
+        next: Done
+      - name: Done
+        type: end
+
+  - name: "FortiNDR Cloud > De-isolate Host via FortiEDR"
+    collection: "Use Case - FortiNDR Cloud v2"
+    tags: [FortiNDR, FortiEDR, Containment]
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "FortiNDR: De-isolate host (FortiEDR)"
+        run_mode: per_record
+        next: Set Context
+      - name: Set Context
+        type: set_variable
+        vars: {device_ip: "{{ vars.input.records[0].sourceIp or '' }}"}
+        next: Find Collector
+      - name: Find Collector
+        type: connector
+        connector: fortinet-fortiedr
+        operation: get_collector_list
+        config: "FortiEDR config (set to your FortiEDR config name)"
+        params: {ips: "{{ vars.device_ip }}"}
+        next: Collector Found
+      - name: Collector Found
+        type: decision
+        conditions:
+          - display: "A collector matched"
+            when: "{{ vars.steps['Find Collector'].data | length > 0 }}"
+            next: Unisolate Collector
+        default: Done
+      - name: Unisolate Collector
+        type: connector
+        connector: fortinet-fortiedr
+        operation: unisolate_collector
+        config: "FortiEDR config (set to your FortiEDR config name)"
+        params:
+          type: "Name"
+          devices: "{{ vars.steps['Find Collector'].data[0].name }}"
+        post_comment: "De-isolated FortiEDR collector {{ vars.steps['Find Collector'].data[0].name }} ({{ vars.device_ip }})."
+        next: Done
+      - name: Done
+        type: end
+
+  # ============================================================
+  # UC4 - Shadow AI: NDR detection confirmed by DLP data exposure
+  # (FortiNDR Cloud detects, FortiDLP confirms exposure and enforces,
+  #  FortiSOAR correlates, asks an analyst, and acts.)
+  # ============================================================
+  - name: "FortiNDR Cloud > Shadow AI: NDR + DLP"
+    collection: "Use Case - FortiNDR Cloud v2"
+    tags: [FortiNDR, FortiDLP, ShadowAI, Approval]
+    steps:
+      - name: Start
+        type: start_on_create
+        module: alerts
+        next: Set Context
+      - name: Set Context
+        type: set_variable
+        vars:
+          device_ip: "{{ vars.input.records[0].sourceIp or '' }}"
+          alert_name: "{{ vars.input.records[0].name }}"
+          hostname: "{{ vars.input.records[0].hostName or '' }}"
+          username: "{{ vars.input.records[0].userName or '' }}"
+        next: Have Device IP
+      - name: Have Device IP
+        type: decision
+        conditions:
+          - display: "Alert has a device IP"
+            when: "{{ vars.device_ip != '' }}"
+            next: Find AI Hits
+        default: Done
+      - name: Find AI Hits
+        type: connector
+        connector: fortinet-fortindr-cloudv2
+        operation: find_ai_service_hits
+        config: "FortiNDR Cloud"
+        params:
+          device_ip: "{{ vars.device_ip }}"
+        next: Is AI Hit
+      - name: Is AI Hit
+        type: decision
+        conditions:
+          - display: "The device raised an AI-service detection"
+            when: "{{ vars.steps['Find AI Hits'].data.hit_count > 0 }}"
+            next: Have User
+        default: Not AI
+      - name: Not AI
+        type: set_variable
+        vars: {note: "No AI-service detection for this device."}
+        post_comment: "Shadow AI check: no AI-service detection for {{ vars.device_ip }}. No action."
+        next: Done
+      - name: Have User
+        type: decision
+        conditions:
+          - display: "The alert names a user"
+            when: "{{ vars.steps['Find AI Hits'].data.username != '' }}"
+            next: Resolve User
+        default: Resolve Device
+      # FortiDLP steps use the official Content Hub fortinet-fortidlp 1.1.0 ops.
+      # Filter field names follow the hub's own examples (name=, hostname=, status=); not yet
+      # proven against a populated tenant (the lab tenant has no users, agents or incidents).
+      - name: Resolve User
+        type: connector
+        connector: fortinet-fortidlp
+        operation: get_users_list
+        config: "FortiDLP default"
+        params:
+          filter: "name={{ vars.steps['Find AI Hits'].data.username }}"
+        next: Resolve Device
+      - name: Resolve Device
+        type: connector
+        connector: fortinet-fortidlp
+        operation: get_agents_list
+        config: "FortiDLP default"
+        params:
+          filter: "hostname={{ vars.steps['Find AI Hits'].data.hostname or vars.hostname }}"
+        next: Find Exposure
+      - name: Find Exposure
+        type: connector
+        connector: fortinet-fortidlp
+        operation: get_incidents_list
+        config: "FortiDLP default"
+        params:
+          filter: "name={{ vars.steps['Find AI Hits'].data.username }}"
+          include_users: true
+        next: Exposure Confirmed
+      - name: Exposure Confirmed
+        type: decision
+        conditions:
+          - display: "FortiDLP has an incident for this user"
+            when: "{{ vars.steps['Find Exposure'].data.incidents | length > 0 }}"
+            next: Enrich Alert
+        default: AI Use Only
+      - name: AI Use Only
+        type: set_variable
+        vars: {note: "AI use without a FortiDLP incident."}
+        post_comment: "Shadow AI (low): AI-service use on {{ vars.device_ip }} ({{ vars.steps['Find AI Hits'].data.domains_seen | join(', ') or 'rule match' }}). FortiDLP has no incident for this user."
+        next: Done
+      - name: Enrich Alert
+        type: set_variable
+        vars: {note: "Evidence attached for analyst approval."}
+        post_comment: "Shadow AI evidence. NDR: {{ vars.steps['Find AI Hits'].data.hit_count }} AI-service detection(s), domains {{ vars.steps['Find AI Hits'].data.domains_seen | join(', ') or 'by rule name' }}. DLP: {{ vars.steps['Find Exposure'].data.incidents | length }} FortiDLP incident(s) for this user."
+        next: Analyst Approval
+      - name: Analyst Approval
+        type: manual_input
+        title: "Block this AI app for the user?"
+        description: "FortiNDR saw AI-service use from {{ vars.device_ip }} and FortiDLP has an incident for this user. Approve to block the app on the device and notify the user. Reject to close it as allowed use."
+        options:
+          - display: Approve block
+            primary: true
+            next: Block AI App
+          - display: Reject (allowed use)
+            next: Allowed Use
+      - name: Block AI App
+        type: connector
+        connector: fortinet-fortidlp
+        operation: add_labels_to_agents
+        config: "FortiDLP default"
+        params:
+          filter: "hostname={{ vars.hostname }}"
+          labels: "00000000-0000-4000-8000-000000000001"
+        post_comment: "Blocked GenAI prompts with sensitive content on {{ vars.device_ip }}: FortiDLP agent label shadow-ai-blocked added (policy group Shadow AI - Block)."
+        next: Notify User
+      - name: Notify User
+        type: set_variable
+        vars: {note: "The user notice is this comment; the analyst follows up with the user."}
+        post_comment: "Shadow AI: the app is blocked for the user on {{ vars.device_ip }}. The user is not messaged automatically; the analyst tells them and points them to approved AI tools."
+        next: Revert Note
+      - name: Revert Note
+        type: manual_input
+        title: "Unblock later: remove the label"
+        description: "To unblock, remove label shadow-ai-blocked (00000000-0000-4000-8000-000000000001) from the agent with POST /api/v2/agents/labels/remove, body {\"filter\": [\"hostname=<host>\"], \"labels\": [\"00000000-0000-4000-8000-000000000001\"]}. No hub operation exists for it. Confirm here once removed."
+        options:
+          - display: Reverted
+            primary: true
+            next: Done
+      - name: Allowed Use
+        type: set_variable
+        vars: {note: "Analyst rejected the block."}
+        post_comment: "Shadow AI: analyst rejected the block. Closed as allowed use."
+        next: Done
+      - name: Done
+        type: end

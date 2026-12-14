@@ -13,7 +13,7 @@ import yaml
 from conftest import CONFIG, OPS
 from test_use_cases import _render
 
-USE_CASES = pathlib.Path(__file__).resolve().parents[1] / "use_cases" / "playbooks.yaml"
+USE_CASES = pathlib.Path(__file__).resolve().parents[1] / "use_cases" / "deferred" / "playbooks.yaml"
 NAME = "FortiNDR Cloud > Shadow AI: NDR + DLP"
 PB = {pb["name"]: pb for pb in yaml.safe_load(USE_CASES.read_text(encoding="utf-8"))["playbooks"]}[NAME]
 STEPS = {s["name"]: s for s in PB["steps"]}
@@ -102,7 +102,7 @@ ONE_INCIDENT = {"incidents": [{"id": "i-1", "status": "NEW", "users": [{"uuid": 
 EXPOSED = {"get_users_list": lambda p: {"users": [{"uuid": "u-1", "name": "J Doe"}]},
            "get_agents_list": lambda p: {"agents": [{"uuid": "agent-1", "hostname": "host-1"}]},
            "get_incidents_list": lambda p: ONE_INCIDENT,
-           "agent_action_request": lambda p: {"action_uuid": "a-1"}}
+           "add_labels_to_agents": lambda p: {"action_uuid": "a-1"}}
 
 
 def _dlp_with(overrides):
@@ -145,28 +145,27 @@ def test_no_dlp_incident_is_tagged_low_and_not_blocked():
     dlp = _dlp_with({"get_incidents_list": lambda p: {"incidents": []}})
     run = Run(RECORD, dlp=dlp).go()
     assert run.path[-2:] == ["AI Use Only", "Done"]
-    assert all(op != "agent_action_request" for op, _ in run.calls)
+    assert all(op != "add_labels_to_agents" for op, _ in run.calls)
     assert "Shadow AI (low)" in run.comments[-1]
 
 
 def test_exposure_and_analyst_approval_blocks_and_notifies_the_user():
     run = Run(RECORD, dlp=_dlp_with({}), approve=True).go()
-    assert run.path[-5:] == ["Enrich Alert", "Analyst Approval", "Block AI App", "Notify User", "Done"]
-    actions = [p for op, p in run.calls if op == "agent_action_request"]
-    assert len(actions) == 2
-    assert all(a["uuid"] == "agent-1" for a in actions)
-    assert "block_browser_request" in actions[0]["trigger"]
-    assert "message" in actions[1]["trigger"]
-    assert "Blocked browser requests" in run.comments[-1]
+    assert run.path[-6:] == ["Enrich Alert", "Analyst Approval", "Block AI App", "Notify User",
+                             "Revert Note", "Done"]
+    actions = [p for op, p in run.calls if op == "add_labels_to_agents"]
+    assert len(actions) == 1
+    assert "hostname=" in actions[0]["filter"]
+    assert "Blocked GenAI prompts" in run.comments[-2]
 
 
 def test_exposure_and_analyst_rejection_closes_as_allowed_use_without_blocking():
     run = Run(RECORD, dlp=_dlp_with({}), approve=False).go()
     assert run.path[-3:] == ["Analyst Approval", "Allowed Use", "Done"]
-    assert all(op != "agent_action_request" for op, _ in run.calls)
+    assert all(op != "add_labels_to_agents" for op, _ in run.calls)
     assert "closed as allowed use" in run.comments[-1].lower()
 
 
 def test_playbook_calls_exactly_the_fortidlp_operations_it_needs():
     dlp_ops = {s["operation"] for s in PB["steps"] if s.get("type") == "connector" and s["connector"] == DLP}
-    assert dlp_ops == {"get_users_list", "get_agents_list", "get_incidents_list", "agent_action_request"}
+    assert dlp_ops == {"get_users_list", "get_agents_list", "get_incidents_list", "add_labels_to_agents"}
