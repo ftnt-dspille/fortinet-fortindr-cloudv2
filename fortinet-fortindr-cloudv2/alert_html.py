@@ -73,12 +73,13 @@ def _section(title, body):
 
 
 def _col(grow, basis, inner):
-    """One column of a wrapping row: grows to fill the width, drops under its neighbour when narrow."""
-    return '<div style="flex:{0} 1 {1}px;min-width:0">{2}</div>'.format(grow, basis, inner)
+    """One column of a wrapping row. grow=0 sizes it to its content; grow>0 fills the width. Wraps when narrow."""
+    size = 'auto' if not grow else '{0}px'.format(basis)
+    return '<div style="flex:{0} 1 {1};min-width:0">{2}</div>'.format(grow, size, inner)
 
 
 def _row_of(*cols):
-    return '<div style="display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:14px">{0}</div>'.format(''.join(cols))
+    return '<div style="display:flex;flex-wrap:wrap;gap:8px 48px;margin-top:14px">{0}</div>'.format(''.join(cols))
 
 
 def render_alert_html(item, portal_url=''):
@@ -128,19 +129,26 @@ def render_alert_html(item, portal_url=''):
         more = ('<div style="padding:6px 8px;{0}">+{1} more in FortiNDR Cloud</div>'.format(
             MUTED, len(indicators) - 25) if len(indicators) > 25 else '')
         ind_html = _section('Indicators ({0})'.format(len(indicators)),
-                            '<table style="border-collapse:collapse;width:100%;font-size:13px;border:{0}">'
+                            '<table style="border-collapse:collapse;width:auto;font-size:13px;border:{0}">'
                             '{1}</table>{2}'.format(BORDER, rows, more))
 
-    body = _row_of(_col(1, 300, detection), _col(2, 420, ind_html)) if ind_html else _row_of(_col(1, 300, detection))
-
     rule_desc = (item.get('rule_description') or '').strip()
-    if rule_desc:
-        about, steps_title, steps = _rule_parts(_trim(rule_desc, RULE_DESCRIPTION_LIMIT))
-        cols = [_col(2, 420, _section('About this rule', '<div style="font-size:13px">{0}</div>'.format(about)))]
-        if steps:
-            cols.append(_col(1, 300, _section(steps_title or 'Next steps',
-                                              '<div style="font-size:13px">{0}</div>'.format(steps))))
-        body += _row_of(*cols)
+    about, steps_title, steps = _rule_parts(_trim(rule_desc, RULE_DESCRIPTION_LIMIT)) if rule_desc else ('', '', '')
+
+    # Row 1: Detection and Indicators size to their content, Next Steps takes the width that is left.
+    cols = [_col(0, 0, detection)]
+    if ind_html:
+        cols.append(_col(0, 0, ind_html))
+    if steps:
+        cols.append(_col(1, 320, _section(steps_title or 'Next steps',
+                                          '<div style="font-size:13px">{0}</div>'.format(steps))))
+    body = _row_of(*cols)
+
+    # Row 2: the rule explanation across the full width, flowing into columns of about 420px.
+    if about:
+        body += ('<div style="margin-top:14px">{0}</div>').format(_section(
+            'About this rule',
+            '<div style="font-size:13px;column-width:420px;column-gap:48px">{0}</div>'.format(about)))
 
     return ('<div style="font-family:inherit;font-size:14px;line-height:1.4;border-left:4px solid {0};'
             'padding:4px 0 4px 14px;width:auto">{1}{2}</div>').format(sev_color, top, body)

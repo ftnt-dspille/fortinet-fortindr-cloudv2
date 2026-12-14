@@ -1,3 +1,7 @@
+## What's New in 1.2.12
+
+- Alert description card: the Indicators table is sized to its content instead of stretching across the card. Next Steps now sits beside Indicators, and the rule explanation runs full width below in columns of about 420px, so wide screens have no large empty areas. Everything still wraps to a single column on a narrow window.
+
 ## What's New in 1.2.11
 
 - The alert description card uses the full width: Detection beside Indicators, and the rule explanation beside its Next Steps list. The columns wrap under each other on a narrow window. MITRE techniques moved up beside the severity and category pills, and the FortiNDR Cloud link sits in the title row.
