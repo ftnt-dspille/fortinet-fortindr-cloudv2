@@ -1,3 +1,8 @@
+## What's New in 1.2.13
+
+- Alert description card is built around FortiSOC's "View More" clip, which cuts a description at about 400 characters of visible text. Title, severity, category, confidence, MITRE technique, detection facts and the indicator table now all sit inside that first part, so the collapsed view is a complete triage summary and the cut lands in the rule explanation text.
+- Detection is more compact: empty hostname and user rows are left out, first and last seen share one line, and timestamps drop the microseconds. The rule explanation and the Next Steps list follow side by side. The multi-column text flow is gone.
+
 ## What's New in 1.2.12
 
 - Alert description card: the Indicators table is sized to its content instead of stretching across the card. Next Steps now sits beside Indicators, and the rule explanation runs full width below in columns of about 420px, so wide screens have no large empty areas. Everything still wraps to a single column on a narrow window.

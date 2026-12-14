@@ -19,6 +19,10 @@ CELL_LABEL = 'border:0;padding:5px 14px 5px 0;white-space:nowrap;vertical-align:
 CELL_VALUE = 'border:0;padding:5px 16px 5px 0;vertical-align:top;word-break:break-word'
 MONO = 'font-family:SFMono-Regular,Menlo,Consolas,monospace;font-size:12px'
 RULE_DESCRIPTION_LIMIT = 3200
+# FortiSOC clips a description at about 400 characters of VISIBLE text (tags do not count) behind a
+# "View More" link. Everything an analyst needs to triage sits before that point; the rule explanation
+# comes next, so the clip lands inside prose, where a cut reads naturally.
+SUMMARY_TEXT_BUDGET = 400
 
 
 def _e(value):
@@ -82,21 +86,27 @@ def _row_of(*cols):
     return '<div style="display:flex;flex-wrap:wrap;gap:8px 48px;margin-top:14px">{0}</div>'.format(''.join(cols))
 
 
+def _ts(iso):
+    """2026-12-14T09:14:56.269594Z -> 2026-12-14 09:14:56 (UTC); anything else is shown as given."""
+    m = re.match(r'^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2}:\d{2})', str(iso or ''))
+    return '{0} {1}'.format(m.group(1), m.group(2)) if m else str(iso or 'unknown')
+
+
 def render_alert_html(item, portal_url=''):
     """item: the enriched detection dict get_detection_alerts returns for one alert."""
     sev = str(item.get('severity') or 'Medium')
     sev_color = SEV_COLORS.get(sev.lower(), SEV_COLORS['medium'])
     rule_name = item.get('rule_name') or 'FortiNDR Cloud detection'
 
+    mitre = item.get('mitre_attack_ids') or []
     pills = ''.join([
         _pill(sev, sev_color, solid=True),
-        _pill('Category: ' + item['rule_category']) if item.get('rule_category') else '',
-        _pill('Confidence: ' + item['rule_confidence']) if item.get('rule_confidence') else '',
+        _pill(item['rule_category']) if item.get('rule_category') else '',
+        _pill(item['rule_confidence'] + ' confidence') if item.get('rule_confidence') else '',
         _pill(item['status'].capitalize()) if item.get('status') else ''])
-    mitre = item.get('mitre_attack_ids') or []
     pills += ''.join(
         '<a href="https://attack.mitre.org/techniques/{0}/" target="_blank" style="text-decoration:none;'
-        'color:inherit">{1}</a>'.format(_e(m.replace('.', '/')), _pill('MITRE ' + m)) for m in mitre)
+        'color:inherit">{1}</a>'.format(_e(m.replace('.', '/')), _pill(m)) for m in mitre)
     link = ''
     if item.get('detection_url') or portal_url:
         link = ('<a href="{0}" target="_blank" style="font-size:13px;font-weight:600;white-space:nowrap">'
@@ -105,24 +115,28 @@ def render_alert_html(item, portal_url=''):
            '<div style="font-size:16px;font-weight:700">{0}</div>{1}</div>'
            '<div style="margin-top:8px">{2}</div>').format(_e(rule_name), link, pills)
 
+    # Detection: compact, and rows with nothing to say are left out rather than shown as dashes.
     device = item.get('device_ip') or ''
-    dash = '\u2014'
-    facts = ''.join([
-        _row('Device', '<span style="{0}">{1}</span>'.format(MONO, _e(device)) if device else dash),
-        _row('Hostname', _e(item.get('hostname')) if item.get('hostname') else dash),
-        _row('User', _e(item.get('username')) if item.get('username') else dash),
-        _row('Sensor', _e(item.get('sensor_id')) if item.get('sensor_id') else dash),
-        _row('Events', _e(item.get('event_count', 0))),
-        _row('First seen', _e(item.get('first_seen') or 'unknown')),
-        _row('Last seen', _e(item.get('last_seen') or 'unknown')),
-    ])
+    host = item.get('hostname') or ''
+    who = '<span style="{0}">{1}</span>'.format(MONO, _e(device)) if device else ''
+    if host:
+        who += (' ' if who else '') + _e(host)
+    first, last = _ts(item.get('first_seen')), _ts(item.get('last_seen'))
+    seen = first if first == last else '{0} to {1}'.format(first, last)
+    rows = [('Device', who)] if who else []
+    if item.get('username'):
+        rows.append(('User', _e(item['username'])))
+    if item.get('sensor_id'):
+        rows.append(('Sensor', _e(item['sensor_id'])))
+    rows.append(('Events', _e(item.get('event_count', 0))))
+    rows.append(('Seen (UTC)', _e(seen)))
     detection = _section('Detection', '<table style="border:0;border-collapse:collapse;font-size:13px;width:auto">'
-                                      '{0}</table>'.format(facts))
+                                      '{0}</table>'.format(''.join(_row(k, v) for k, v in rows)))
 
     indicators = item.get('indicators') or []
     ind_html = ''
     if indicators:
-        rows = ''.join(
+        irows = ''.join(
             '<tr><td style="padding:5px 12px 5px 8px;border:0;border-top:{0};white-space:nowrap;width:1%;{1}">{2}</td>'
             '<td style="padding:5px 8px;border:0;border-top:{0};{3};word-break:break-all">{4}</td></tr>'.format(
                 BORDER, MUTED, _e(i.get('type')), MONO, _e(i.get('value'))) for i in indicators[:25])
@@ -130,25 +144,27 @@ def render_alert_html(item, portal_url=''):
             MUTED, len(indicators) - 25) if len(indicators) > 25 else '')
         ind_html = _section('Indicators ({0})'.format(len(indicators)),
                             '<table style="border-collapse:collapse;width:auto;font-size:13px;border:{0}">'
-                            '{1}</table>{2}'.format(BORDER, rows, more))
+                            '{1}</table>{2}'.format(BORDER, irows, more))
 
+    # Row 1 is everything needed to triage and sizes to its content. Row 2 is the rule explanation
+    # (prose first, so the View More clip lands inside it) with the Next Steps list beside it.
+    body = _row_of(*([_col(0, 0, detection)] + ([_col(0, 0, ind_html)] if ind_html else [])))
     rule_desc = (item.get('rule_description') or '').strip()
     about, steps_title, steps = _rule_parts(_trim(rule_desc, RULE_DESCRIPTION_LIMIT)) if rule_desc else ('', '', '')
-
-    # Row 1: Detection and Indicators size to their content, Next Steps takes the width that is left.
-    cols = [_col(0, 0, detection)]
-    if ind_html:
-        cols.append(_col(0, 0, ind_html))
-    if steps:
-        cols.append(_col(1, 320, _section(steps_title or 'Next steps',
-                                          '<div style="font-size:13px">{0}</div>'.format(steps))))
-    body = _row_of(*cols)
-
-    # Row 2: the rule explanation across the full width, flowing into columns of about 420px.
+    cols = []
     if about:
-        body += ('<div style="margin-top:14px">{0}</div>').format(_section(
-            'About this rule',
-            '<div style="font-size:13px;column-width:420px;column-gap:48px">{0}</div>'.format(about)))
+        cols.append(_col(3, 420, _section('About this rule', '<div style="font-size:13px">{0}</div>'.format(about))))
+    if steps:
+        cols.append(_col(2, 300, _section(steps_title or 'Next steps',
+                                          '<div style="font-size:13px">{0}</div>'.format(steps))))
+    if cols:
+        body += _row_of(*cols)
 
     return ('<div style="font-family:inherit;font-size:14px;line-height:1.4;border-left:4px solid {0};'
             'padding:4px 0 4px 14px;width:auto">{1}{2}</div>').format(sev_color, top, body)
+
+
+def visible_text(html_text):
+    """The text a reader sees: tags removed, entities decoded, whitespace collapsed (what the clip counts)."""
+    from html import unescape
+    return re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', html_text))).strip()

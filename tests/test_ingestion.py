@@ -199,3 +199,29 @@ def test_replays_live_capture_shape(http):
         assert a["alert_status"] in ("Open", "Closed")
         assert a["alert_name"]
         json.dumps(a)  # JSON-serialisable for the Create Record step
+
+
+def test_triage_summary_fits_the_view_more_clip(http):
+    """FortiSOC clips a description at about 400 characters of visible text. Everything needed to triage
+    (title, pills, detection, indicators) must sit before that point, and the clip must land in prose."""
+    dets = _detections(1)
+    dets[0]["indicators"] = [
+        {"field": "dst.ip", "values": ["203.0.113.9"]},
+        {"field": "http:host", "values": ["203.0.113.9"]},
+        {"field": "http:uri.uri", "values": ["/files/l/default"]},
+        {"field": "http:user_agent", "values": ["Wget/1.19.1 (linux-gnu)"]},
+    ]
+    rules = _rules()
+    for rule in rules.get("rules", rules) if isinstance(rules, dict) else rules:
+        rule["description"] = "This logic is intended to detect malicious executable binaries. " * 6
+    alert = _run(http, dets, rules, page_size=10)["alerts"][0]
+    from importlib import util
+    spec = util.spec_from_file_location("ndr.alert_html", str(__import__("conftest").PKG / "alert_html.py"))
+    mod = util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    text = mod.visible_text(alert["description"])
+    clip = text[:mod.SUMMARY_TEXT_BUDGET]
+    assert "Wget/1.19.1 (linux-gnu)" in clip, "last indicator must be inside the clip"
+    assert "About this rule" in clip and clip.rstrip().split("About this rule")[-1].strip(), "clip lands in prose"
+    for banned in ("column-count", "column-width"):
+        assert banned not in alert["description"]
