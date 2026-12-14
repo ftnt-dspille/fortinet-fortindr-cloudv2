@@ -55,3 +55,15 @@ live on the lab box yet, so none ship. See the header of that file for what each
 - Contain / Release at FortiGate
 - Isolate / De-isolate via FortiEDR
 - Shadow AI: NDR + DLP
+
+
+## More playbooks
+
+Three more collections, each described in its own file with the operation chain, inputs, branches and
+what was run live:
+
+- `evidence.md`: Evidence and triage (4 playbooks), source `pb_evidence.yaml`.
+- `tuning.md`: Tuning and response (9 playbooks, each with an undo), source `pb_tuning.yaml`.
+- `posture.md`: Sensors and posture (8 playbooks), source `pb_posture.yaml`.
+
+Rebuild all four collections with `python3 use_cases/build.py --instance <pyfsr-instance>`.

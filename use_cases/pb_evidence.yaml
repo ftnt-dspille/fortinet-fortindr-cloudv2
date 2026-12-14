@@ -1,0 +1,769 @@
+# FortiNDR Cloud v2 use-case playbooks: evidence and triage (one collection, four playbooks).
+#
+# Compiled by use_cases/build.py together with playbooks.yaml (every pb_*.yaml is picked up).
+# Connector steps use the connector's default configuration (config: '' sentinel); the YAML never
+# names a configuration. Two steps use the platform utilities connector (cyops_utilities) to write
+# a JSON file and an attachment, and link it to the alert; that connector is config-less.
+#
+# Run evidence and the live/not-live split are recorded in use_cases/evidence.md.
+
+collection: "Sample - Fortinet FortiNDR Cloud v2 Use Cases - Evidence - 1.2.15"
+description: >-
+  Evidence and triage playbooks for the Fortinet FortiNDR Cloud v2 connector. They run from an
+  alert's Execute menu. Attach NDR Detection Events to Alert writes the detection's events as a
+  JSON file on the alert. Find and Attach PCAP for Alert looks for a packet capture on the
+  reporting sensor that covers the detection window, and attaches it when one has files.
+  Detection Context Pack gathers what the rule means, how noisy it is and who else hit it, and
+  writes one comment. Resolve Detection in FortiNDR records an analyst resolution in FortiNDR and
+  comments the result. Each playbook writes its outcome back to the alert as a comment. Clone
+  before customising: a connector upgrade re-imports sample collections and overwrites local edits.
+visible: true
+tags:
+  - fortinet-fortindr-cloudv2
+  - usecase
+
+playbooks:
+
+  # ---------------------------------------------------------------------------
+  # 1. Attach the NDR detection events to the alert as a JSON file
+  # ---------------------------------------------------------------------------
+
+  - name: "Evidence: Attach NDR Detection Events to Alert"
+    description: "Problem: the alert says what FortiNDR detected, but the analyst needs the packets' metadata behind it: which flows, hosts, URIs and timestamps matched the rule. This playbook reads the detection's events (the alert Source ID is the FortiNDR detection UUID), writes them to a JSON file, attaches that file to the alert and comments a short summary: how many events, first and last seen, and the top event types. Read only in FortiNDR; it adds the file and the comment to the alert and changes nothing else."
+    tag: "#FortiNDR Cloud"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Evidence: Attach NDR Detection Events"
+        run_mode: per_record
+        comment: "Execute-menu entry on an alert. No input: the detection is the alert Source ID."
+        next: Set Context
+
+      - name: Set Context
+        type: set_variable
+        comment: "Reads the FortiNDR detection UUID (the alert Source ID), the alert name and the alert IRI used to link the file back."
+        vars:
+          detection_uuid: "{{ (vars.input.records[0].sourceId or '') | trim }}"
+          alert_name: "{{ vars.input.records[0].ruleName or vars.input.records[0].name or 'FortiNDR alert' }}"
+          alert_iri: "{{ vars.input.records[0]['@id'] }}"
+        next: Have Detection
+
+      - name: Have Detection
+        type: decision
+        comment: "An alert that did not come from a FortiNDR detection has no UUID to read events for; it gets a note and the run stops."
+        conditions:
+          - display: "Alert has a FortiNDR detection UUID"
+            when: "{{ vars.detection_uuid | length > 0 }}"
+            next: Get Detection Events
+        default: Report No Detection
+
+      - name: Get Detection Events
+        type: connector
+        comment: "Reads the detection's events from FortiNDR. A page of 100 is enough to summarise and attach; total_count says how many exist."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_detection_events
+        config: ''
+        params:
+          detection_uuid: "{{ vars.detection_uuid }}"
+          limit: 100
+        ignore_errors: true
+        next: Have Events
+
+      - name: Have Events
+        type: decision
+        comment: "A lookup that failed, or a detection with no events, has nothing to attach: the alert gets a note instead."
+        conditions:
+          - display: "Events returned"
+            when: "{{ vars.steps.Get_Detection_Events is defined and vars.steps.Get_Detection_Events.data is defined and vars.steps.Get_Detection_Events.data.events is defined and (vars.steps.Get_Detection_Events.data.events | length) > 0 }}"
+            next: Summarize Events
+        default: Report No Events
+
+      - name: Summarize Events
+        type: set_variable
+        comment: "Counts the events, takes the first and last timestamps and lists the event types, most frequent first. Used in the summary comment and the file description."
+        vars:
+          event_count: "{{ vars.steps.Get_Detection_Events.data.events | length }}"
+          total_count: "{{ vars.steps.Get_Detection_Events.data.total_count if vars.steps.Get_Detection_Events.data.total_count is defined else (vars.steps.Get_Detection_Events.data.events | length) }}"
+          first_seen: "{{ vars.steps.Get_Detection_Events.data.events | map(attribute='event.timestamp') | sort | first }}"
+          last_seen: "{{ vars.steps.Get_Detection_Events.data.events | map(attribute='event.timestamp') | sort | last }}"
+          top_types: |-
+            {% set ns = namespace(pairs=[]) %}{% for g in vars.steps.Get_Detection_Events.data.events | groupby('event.event_type') %}{% set ns.pairs = ns.pairs + [(g.list | length, g.grouper)] %}{% endfor %}{% for n, t in ns.pairs | sort(reverse=true) %}{{ t }} ({{ n }}){% if not loop.last %}, {% endif %}{% endfor %}
+        next: Build Event File
+
+      # The file is the events response as JSON: the analyst opens it from the alert's attachments.
+      - name: Build Event File
+        type: connector
+        comment: "Writes the detection's events response to a temporary JSON file (platform utilities, no configuration)."
+        connector: cyops_utilities
+        operation: create_file_from_string
+        config: ''
+        params:
+          contents: "{{ vars.steps.Get_Detection_Events.data | tojson }}"
+          filename: "ndr-events-{{ vars.detection_uuid }}.json"
+          mimetype: "application/json"
+        ignore_errors: true
+        next: Have Event File
+
+      - name: Have Event File
+        type: decision
+        comment: "Stops before the attachment step when the JSON file was not written."
+        conditions:
+          - display: "JSON file written"
+            when: "{{ vars.steps.Build_Event_File is defined and vars.steps.Build_Event_File.data is defined and vars.steps.Build_Event_File.data.filename is defined }}"
+            next: Create Event Attachment
+        default: Report Attach Failed
+
+      # Uploads the file and creates the FortiSOAR attachment record in one step.
+      - name: Create Event Attachment
+        type: connector
+        comment: "Uploads the JSON file and creates the attachment record for it (the record's uuid is what gets linked to the alert)."
+        connector: cyops_utilities
+        operation: upload_file_to_cyops
+        config: ''
+        params:
+          file_path: "{{ vars.steps.Build_Event_File.data.filename }}"
+          filename: "{{ vars.steps.Build_Event_File.data.filename }}"
+          create_attachment: "true"
+          name: "{{ vars.steps.Build_Event_File.data.filename }}"
+          description: "FortiNDR detection events for {{ vars.detection_uuid }}: {{ vars.event_count }} event(s) returned, attached by FortiSOAR."
+        ignore_errors: true
+        next: Have Attachment
+
+      - name: Have Attachment
+        type: decision
+        comment: "Links the attachment only when the upload returned an attachment record."
+        conditions:
+          - display: "Attachment record created"
+            when: "{{ vars.steps.Create_Event_Attachment is defined and vars.steps.Create_Event_Attachment.data is defined and vars.steps.Create_Event_Attachment.data.uuid is defined }}"
+            next: Link Event Attachment
+        default: Report Attach Failed
+
+      # The alert's attachments relationship (manyToMany) is the link analysts see on the record.
+      - name: Link Event Attachment
+        type: update_record
+        comment: "Links the attachment to the alert, so the events file appears in the alert's Attachments."
+        module: alerts
+        record: "{{ vars.alert_iri }}"
+        link:
+          attachments: ["{{ vars.steps.Create_Event_Attachment.data.uuid }}"]
+        ignore_errors: true
+        next: Have Link
+
+      - name: Have Link
+        type: decision
+        comment: "Reports whether the attachment landed on the alert, so the comment does not claim a link that failed."
+        conditions:
+          - display: "Attachment linked"
+            when: "{{ vars.steps.Link_Event_Attachment is defined }}"
+            next: Comment Attached
+        default: Comment Not Linked
+
+      - name: Comment Attached
+        type: set_variable
+        comment: "Summary comment on the alert: how many events, the time span, the top event types, and the attached file."
+        vars:
+          summary: "FortiNDR detection events for {{ vars.detection_uuid }} (alert: {{ vars.alert_name }}): {{ vars.event_count }} event(s) returned of {{ vars.total_count }} total. First seen {{ vars.first_seen }}, last seen {{ vars.last_seen }}. Top event types: {{ vars.top_types }}. The events are attached as {{ vars.steps.Build_Event_File.data.filename }}."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.alert_iri }}"
+        next: End
+
+      - name: Comment Not Linked
+        type: set_variable
+        comment: "The file was uploaded but did not link to the alert; the comment says where it is so an analyst can attach it."
+        vars:
+          summary: "FortiNDR detection events for {{ vars.detection_uuid }}: {{ vars.event_count }} event(s) of {{ vars.total_count }} total, first seen {{ vars.first_seen }}, last seen {{ vars.last_seen }}, top types {{ vars.top_types }}. The events file was uploaded as {{ vars.steps.Build_Event_File.data.filename }} but could not be linked to this alert; attach it from the file store."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.alert_iri }}"
+        next: End
+
+      - name: Report No Detection
+        type: set_variable
+        comment: "The alert has no FortiNDR detection UUID, so there are no events to attach."
+        vars:
+          summary: "FortiNDR events not attached: the alert has no FortiNDR detection UUID (Source ID)."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.alert_iri }}"
+        next: End
+
+      - name: Report No Events
+        type: set_variable
+        comment: "The detection returned no events, or the lookup failed; nothing is attached."
+        vars:
+          summary: "FortiNDR events not attached: no events were returned for detection {{ vars.detection_uuid }} (the lookup may have failed, or the events have aged out)."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.alert_iri }}"
+        next: End
+
+      - name: Report Attach Failed
+        type: set_variable
+        comment: "The events were read but the file or its attachment could not be created; the comment says so."
+        vars:
+          summary: "FortiNDR events for {{ vars.detection_uuid }} were read but could not be attached to this alert (the JSON file or its attachment record failed). Run the playbook again or check the connector and the run."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.alert_iri }}"
+        next: End
+
+      - name: End
+        type: end
+        comment: "The evidence outcome is recorded on the alert."
+
+  # ---------------------------------------------------------------------------
+  # 2. Find a PCAP covering the detection window on the reporting sensor, attach it when it has files
+  # ---------------------------------------------------------------------------
+
+  - name: "Evidence: Find and Attach PCAP for Alert"
+    description: "Problem: a detection is only a claim until the packets are in hand. This playbook reads the detection's time window and the sensor that reported it, looks for PCAP tasks on that sensor whose requested window covers the detection, and downloads one when it has files, attaching it to the alert. When no task covers the window, or the covering task has no files yet, the alert says which sensor to capture on and for what window. Downloads create a FortiSOAR attachment from the file."
+    tag: "#FortiNDR Cloud"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Evidence: Find and Attach PCAP"
+        run_mode: per_record
+        comment: "Execute-menu entry on an alert. No input: the sensor and window come from the detection."
+        next: Set Context
+
+      - name: Set Context
+        type: set_variable
+        comment: "Reads the detection UUID, the device IP, the reporting sensor and the alert IRI from the record."
+        vars:
+          detection_uuid: "{{ (vars.input.records[0].sourceId or '') | trim }}"
+          device_ip: "{{ (vars.input.records[0].sourceIp or '') | trim }}"
+          alert_sensor: "{{ (vars.input.records[0].reportingDeviceName or '') | trim }}"
+          alert_name: "{{ vars.input.records[0].ruleName or vars.input.records[0].name or 'FortiNDR alert' }}"
+          alert_iri: "{{ vars.input.records[0]['@id'] }}"
+        next: Have Detection
+
+      - name: Have Detection
+        type: decision
+        comment: "Without a FortiNDR detection UUID there is no window to read; the alert gets a note and the run stops."
+        conditions:
+          - display: "Alert has a FortiNDR detection UUID and a device IP"
+            when: "{{ vars.detection_uuid | length > 0 and vars.device_ip | length > 0 }}"
+            next: Get Detection Event
+        default: Report No Detection
+
+      # One event carries the detection's rule UUID. The rule is what keeps the device's detection list short enough to find this detection in it.
+      - name: Get Detection Event
+        type: connector
+        comment: "Reads one event of the detection. Each event names the rule that produced it."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_detection_events
+        config: ''
+        params:
+          detection_uuid: "{{ vars.detection_uuid }}"
+          limit: 1
+        ignore_errors: true
+        next: Pick Rule
+
+      - name: Pick Rule
+        type: set_variable
+        comment: "Takes the rule UUID from the detection's first event. Empty when no event came back."
+        vars:
+          rule_uuid: "{% set ev = vars.steps.Get_Detection_Event.data.events if (vars.steps.Get_Detection_Event is defined and vars.steps.Get_Detection_Event.data is defined and vars.steps.Get_Detection_Event.data.events is defined) else [] %}{{ ev[0].rule_uuid if ev else '' }}"
+        next: Have Rule
+
+      - name: Have Rule
+        type: decision
+        comment: "Without the rule there is no short list to find the detection's window in; the alert gets a note instead of a guess."
+        conditions:
+          - display: "Rule UUID known"
+            when: "{{ vars.rule_uuid | length > 0 }}"
+            next: Get Detection Window
+        default: Report No Window
+
+      # The per-detection record carries first_seen, last_seen and the sensor. Its window is what a capture must cover.
+      - name: Get Detection Window
+        type: connector
+        comment: "Lists this rule's detections on this device (active and resolved) to find this detection's first and last seen times."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_detection_alerts
+        config: ''
+        params:
+          device_ip: "{{ vars.device_ip }}"
+          rule_uuid: "{{ vars.rule_uuid }}"
+          status: ["Active", "Resolved"]
+          max_results: "0"
+        ignore_errors: true
+        next: Pick Window
+
+      - name: Pick Window
+        type: set_variable
+        comment: "Finds this detection in the list by UUID and takes its first and last seen times. Empty when the detection is not in the list."
+        vars:
+          window_start: "{% set al = vars.steps.Get_Detection_Window.data.alerts if (vars.steps.Get_Detection_Window is defined and vars.steps.Get_Detection_Window.data is defined and vars.steps.Get_Detection_Window.data.alerts is defined) else [] %}{% set m = al | selectattr('uuid', 'equalto', vars.detection_uuid) | list %}{{ m[0].first_seen if m else '' }}"
+          window_end: "{% set al = vars.steps.Get_Detection_Window.data.alerts if (vars.steps.Get_Detection_Window is defined and vars.steps.Get_Detection_Window.data is defined and vars.steps.Get_Detection_Window.data.alerts is defined) else [] %}{% set m = al | selectattr('uuid', 'equalto', vars.detection_uuid) | list %}{{ m[0].last_seen if m else '' }}"
+        next: Have Window
+
+      - name: Have Window
+        type: decision
+        comment: "Without a window there is nothing to match a capture against; the alert gets a note instead of a guess."
+        conditions:
+          - display: "Detection window known"
+            when: "{{ vars.window_start | length > 0 and vars.window_end | length > 0 }}"
+            next: Find PCAP Tasks
+        default: Report No Window
+
+      # Filtered to the alert's reporting sensor. The API filters by creation time, so the window test happens in Select Covering Tasks.
+      - name: Find PCAP Tasks
+        type: connector
+        comment: "Lists PCAP tasks on the sensor that reported the alert. Coverage of the window is checked in the next step."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_pcap_tasks
+        config: ''
+        params:
+          sensor_id: "{{ vars.alert_sensor }}"
+          page_size: 100
+          page_num: 1
+        ignore_errors: true
+        next: Select Covering Tasks
+
+      # A task covers the detection when it is on this sensor and its requested window overlaps the detection window.
+      - name: Select Covering Tasks
+        type: set_variable
+        comment: "Counts the tasks whose sensor and requested window cover the detection, and picks the first covering task that has files. Empty when none."
+        vars:
+          covering_count: "{% set tk = vars.steps.Find_PCAP_Tasks.data.pcaptasks if (vars.steps.Find_PCAP_Tasks is defined and vars.steps.Find_PCAP_Tasks.data is defined and vars.steps.Find_PCAP_Tasks.data.pcaptasks is defined) else [] %}{% set ns = namespace(n=0) %}{% for t in tk %}{% if vars.alert_sensor in (t.sensor_ids or []) and (t.requested_start_time or '') <= vars.window_end and (t.requested_end_time or '') >= vars.window_start %}{% set ns.n = ns.n + 1 %}{% endif %}{% endfor %}{{ ns.n }}"
+          covering_status: "{% set tk = vars.steps.Find_PCAP_Tasks.data.pcaptasks if (vars.steps.Find_PCAP_Tasks is defined and vars.steps.Find_PCAP_Tasks.data is defined and vars.steps.Find_PCAP_Tasks.data.pcaptasks is defined) else [] %}{% set ns = namespace(s='') %}{% for t in tk %}{% if ns.s == '' and vars.alert_sensor in (t.sensor_ids or []) and (t.requested_start_time or '') <= vars.window_end and (t.requested_end_time or '') >= vars.window_start %}{% set ns.s = t.status or 'unknown' %}{% endif %}{% endfor %}{{ ns.s }}"
+          files_task_uuid: "{% set tk = vars.steps.Find_PCAP_Tasks.data.pcaptasks if (vars.steps.Find_PCAP_Tasks is defined and vars.steps.Find_PCAP_Tasks.data is defined and vars.steps.Find_PCAP_Tasks.data.pcaptasks is defined) else [] %}{% set ns = namespace(u='') %}{% for t in tk %}{% if ns.u == '' and t.has_files and vars.alert_sensor in (t.sensor_ids or []) and (t.requested_start_time or '') <= vars.window_end and (t.requested_end_time or '') >= vars.window_start %}{% set ns.u = t.task_uuid %}{% endif %}{% endfor %}{{ ns.u }}"
+        next: Have Capture With Files
+
+      - name: Have Capture With Files
+        type: decision
+        comment: "A covering task with files is downloaded. Covering tasks without files, or no covering task, are reported with the capture to run."
+        conditions:
+          - display: "A covering PCAP task has files"
+            when: "{{ vars.files_task_uuid | length > 0 }}"
+            next: Download PCAP
+        default: Have Covering Capture
+
+      - name: Have Covering Capture
+        type: decision
+        comment: "Splits the no-files case: a covering task exists but has no files yet, or nothing covers the window at all."
+        conditions:
+          - display: "A covering PCAP task exists without files"
+            when: "{{ (vars.covering_count | int) > 0 }}"
+            next: Report Covering No Files
+        default: Report No Capture
+
+      # download_pcap_task_file writes the PCAP to the platform and creates an attachment for it (its output is the attachment record).
+      - name: Download PCAP
+        type: connector
+        comment: "Downloads the covering task's PCAP file. The connector creates a FortiSOAR attachment from it and returns the attachment record."
+        connector: fortinet-fortindr-cloudv2
+        operation: download_pcap_task_file
+        config: ''
+        params:
+          task_uuid: "{{ vars.files_task_uuid }}"
+        ignore_errors: true
+        next: Have Download
+
+      - name: Have Download
+        type: decision
+        comment: "Links the attachment only when the download returned an attachment record (not an error message)."
+        conditions:
+          - display: "Attachment record returned"
+            when: "{{ vars.steps.Download_PCAP is defined and vars.steps.Download_PCAP.data is defined and vars.steps.Download_PCAP.data.uuid is defined }}"
+            next: Link PCAP
+        default: Report Download Failed
+
+      - name: Link PCAP
+        type: update_record
+        comment: "Links the PCAP attachment to the alert, so it appears in the alert's Attachments."
+        module: alerts
+        record: "{{ vars.alert_iri }}"
+        link:
+          attachments: ["{{ vars.steps.Download_PCAP.data.uuid }}"]
+        ignore_errors: true
+        next: Have PCAP Link
+
+      - name: Have PCAP Link
+        type: decision
+        comment: "Reports whether the PCAP attachment landed on the alert."
+        conditions:
+          - display: "PCAP linked"
+            when: "{{ vars.steps.Link_PCAP is defined }}"
+            next: Comment PCAP Attached
+        default: Comment PCAP Not Linked
+
+      - name: Comment PCAP Attached
+        type: set_variable
+        comment: "Comment on the alert: which capture was attached, its window and sensor."
+        vars:
+          summary: "FortiNDR PCAP for alert {{ vars.alert_name }}: task {{ vars.files_task_uuid }} on sensor {{ vars.alert_sensor }} covers the detection window {{ vars.window_start }} to {{ vars.window_end }}. Attached as {{ vars.steps.Download_PCAP.data.name if vars.steps.Download_PCAP.data.name is defined else 'the PCAP attachment' }}."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.alert_iri }}"
+        next: End
+
+      - name: Comment PCAP Not Linked
+        type: set_variable
+        comment: "The PCAP was downloaded as an attachment but did not link to the alert; the comment names the task so it can be attached by hand."
+        vars:
+          summary: "FortiNDR PCAP for alert {{ vars.alert_name }}: task {{ vars.files_task_uuid }} on sensor {{ vars.alert_sensor }} has the capture, and it was downloaded as an attachment, but the attachment could not be linked to this alert. Attach it from the file store."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.alert_iri }}"
+        next: End
+
+      - name: Report Covering No Files
+        type: set_variable
+        comment: "A task on this sensor covers the window but has no files yet; the alert says its status and when to look again."
+        vars:
+          summary: "FortiNDR PCAP for alert {{ vars.alert_name }}: a capture task on sensor {{ vars.alert_sensor }} covers the detection window {{ vars.window_start }} to {{ vars.window_end }}, status {{ vars.covering_status }}, but it has no files yet. Check the task in FortiNDR and run this playbook again when it has files."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.alert_iri }}"
+        next: End
+
+      - name: Report No Capture
+        type: set_variable
+        comment: "No PCAP task on the reporting sensor covers the detection window. The alert says which sensor and window to capture."
+        vars:
+          summary: "FortiNDR PCAP for alert {{ vars.alert_name }}: no capture task on sensor {{ vars.alert_sensor }} covers the detection window {{ vars.window_start }} to {{ vars.window_end }}. To get packets for this detection, start a capture on sensor {{ vars.alert_sensor }} for that window, then run this playbook again."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.alert_iri }}"
+        next: End
+
+      - name: Report No Window
+        type: set_variable
+        comment: "The detection could not be found in the device's FortiNDR list, so its window is unknown and no capture was matched."
+        vars:
+          summary: "FortiNDR PCAP not matched for alert {{ vars.alert_name }}: the detection {{ vars.detection_uuid }} could not be found among its rule's detections on this device (or a lookup failed), so its time window is unknown."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.alert_iri }}"
+        next: End
+
+      - name: Report Download Failed
+        type: set_variable
+        comment: "A covering capture with files was found but the download did not return an attachment."
+        vars:
+          summary: "FortiNDR PCAP for alert {{ vars.alert_name }}: task {{ vars.files_task_uuid }} has files, but the download did not return an attachment. Check the connector and run this playbook again."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.alert_iri }}"
+        next: End
+
+      - name: Report No Detection
+        type: set_variable
+        comment: "The alert has no FortiNDR detection UUID or no device IP, so there is no window to match."
+        vars:
+          summary: "FortiNDR PCAP not searched: the alert has no FortiNDR detection UUID or no device IP."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.alert_iri }}"
+        next: End
+
+      - name: End
+        type: end
+        comment: "The capture outcome is recorded on the alert."
+
+  # ---------------------------------------------------------------------------
+  # 3. Triage: one structured comment that answers "is this real or noise"
+  # ---------------------------------------------------------------------------
+
+  - name: "Triage: Detection Context Pack for Alert"
+    description: "Problem: an analyst has to decide whether a FortiNDR alert is real or noise. This playbook gathers the context in one run: what the rule detects (rule details), how noisy the rule is (its event and device counts over time), which other devices the same rule fired on, and what FortiNDR knows about this device. It writes one structured comment to the alert and changes nothing else."
+    tag: "#FortiNDR Cloud"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Triage: Detection Context Pack"
+        run_mode: per_record
+        comment: "Execute-menu entry on an alert. Read only: no input needed."
+        next: Set Context
+
+      - name: Set Context
+        type: set_variable
+        comment: "Reads the detection UUID, the device IP and the alert name and IRI from the record."
+        vars:
+          detection_uuid: "{{ (vars.input.records[0].sourceId or '') | trim }}"
+          device_ip: "{{ (vars.input.records[0].sourceIp or '') | trim }}"
+          alert_name: "{{ vars.input.records[0].ruleName or vars.input.records[0].name or 'FortiNDR alert' }}"
+          alert_iri: "{{ vars.input.records[0]['@id'] }}"
+        next: Have Detection
+
+      - name: Have Detection
+        type: decision
+        comment: "Without a FortiNDR detection UUID and a device IP there is no rule or device to explain; the alert gets a note and the run stops."
+        conditions:
+          - display: "Alert has a detection UUID and a device IP"
+            when: "{{ vars.detection_uuid | length > 0 and vars.device_ip | length > 0 }}"
+            next: Get Detection Event
+        default: Report No Detection
+
+      # One event names the detection's rule. The rule is what keeps the device's detection list short enough to find this detection in it.
+      - name: Get Detection Event
+        type: connector
+        comment: "Reads one event of the detection. Each event names the rule that produced it."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_detection_events
+        config: ''
+        params:
+          detection_uuid: "{{ vars.detection_uuid }}"
+          limit: 1
+        ignore_errors: true
+        next: Pick Rule
+
+      - name: Pick Rule
+        type: set_variable
+        comment: "Takes the rule UUID from the detection's first event. Empty when no event came back."
+        vars:
+          rule_uuid: "{% set ev = vars.steps.Get_Detection_Event.data.events if (vars.steps.Get_Detection_Event is defined and vars.steps.Get_Detection_Event.data is defined and vars.steps.Get_Detection_Event.data.events is defined) else [] %}{{ ev[0].rule_uuid if ev else '' }}"
+        next: Have Rule
+
+      - name: Have Rule
+        type: decision
+        comment: "The rule is needed for every noise and rule lookup; without it the pack cannot say what the detection means."
+        conditions:
+          - display: "Rule UUID found for the detection"
+            when: "{{ vars.rule_uuid | length > 0 }}"
+            next: Get Detection Record
+        default: Report No Rule
+
+      # This rule's detections on this device: this detection's status, span, event count and muted flag.
+      - name: Get Detection Record
+        type: connector
+        comment: "Lists this rule's detections on this device (active and resolved; max_results 0 = all, sorted by first seen). This detection's status, time span and muted flag come from this list."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_detection_alerts
+        config: ''
+        params:
+          device_ip: "{{ vars.device_ip }}"
+          rule_uuid: "{{ vars.rule_uuid }}"
+          status: ["Active", "Resolved"]
+          max_results: "0"
+        ignore_errors: true
+        next: Pick Detection
+
+      - name: Pick Detection
+        type: set_variable
+        comment: "Finds this detection in the list by UUID and takes its status, span, event count and muted flag. 'not found' when it is not in the list."
+        vars:
+          rule_name: "{% set al = vars.steps.Get_Detection_Record.data.alerts if (vars.steps.Get_Detection_Record is defined and vars.steps.Get_Detection_Record.data is defined and vars.steps.Get_Detection_Record.data.alerts is defined) else [] %}{% set m = al | selectattr('uuid', 'equalto', vars.detection_uuid) | list %}{{ m[0].rule_name if m else '' }}"
+          det_status: "{% set al = vars.steps.Get_Detection_Record.data.alerts if (vars.steps.Get_Detection_Record is defined and vars.steps.Get_Detection_Record.data is defined and vars.steps.Get_Detection_Record.data.alerts is defined) else [] %}{% set m = al | selectattr('uuid', 'equalto', vars.detection_uuid) | list %}{{ m[0].status if m else 'not found' }}"
+          det_first: "{% set al = vars.steps.Get_Detection_Record.data.alerts if (vars.steps.Get_Detection_Record is defined and vars.steps.Get_Detection_Record.data is defined and vars.steps.Get_Detection_Record.data.alerts is defined) else [] %}{% set m = al | selectattr('uuid', 'equalto', vars.detection_uuid) | list %}{{ m[0].first_seen if m else 'unknown' }}"
+          det_last: "{% set al = vars.steps.Get_Detection_Record.data.alerts if (vars.steps.Get_Detection_Record is defined and vars.steps.Get_Detection_Record.data is defined and vars.steps.Get_Detection_Record.data.alerts is defined) else [] %}{% set m = al | selectattr('uuid', 'equalto', vars.detection_uuid) | list %}{{ m[0].last_seen if m else 'unknown' }}"
+          det_events: "{% set al = vars.steps.Get_Detection_Record.data.alerts if (vars.steps.Get_Detection_Record is defined and vars.steps.Get_Detection_Record.data is defined and vars.steps.Get_Detection_Record.data.alerts is defined) else [] %}{% set m = al | selectattr('uuid', 'equalto', vars.detection_uuid) | list %}{{ m[0].event_count if m else 'unknown' }}"
+          det_muted: "{% set al = vars.steps.Get_Detection_Record.data.alerts if (vars.steps.Get_Detection_Record is defined and vars.steps.Get_Detection_Record.data is defined and vars.steps.Get_Detection_Record.data.alerts is defined) else [] %}{% set m = al | selectattr('uuid', 'equalto', vars.detection_uuid) | list %}{{ m[0].muted if m else 'unknown' }}"
+        next: Get Rule Details
+
+      - name: Get Rule Details
+        type: connector
+        comment: "What the rule means: name, category, severity, confidence, whether it is enabled, and its description."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_detection_rule_details
+        config: ''
+        params:
+          rule_uuid: "{{ vars.rule_uuid }}"
+        ignore_errors: true
+        next: Get Rule Event Counts
+
+      - name: Get Rule Event Counts
+        type: connector
+        comment: "How many events the rule produced over time (time buckets)."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_rule_event_counts
+        config: ''
+        params:
+          rule_uuid: "{{ vars.rule_uuid }}"
+        ignore_errors: true
+        next: Get Rule Device Counts
+
+      - name: Get Rule Device Counts
+        type: connector
+        comment: "How many devices the rule fired on over time (time buckets). Together with the event counts this is how noisy the rule is."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_rule_device_counts
+        config: ''
+        params:
+          rule_uuid: "{{ vars.rule_uuid }}"
+        ignore_errors: true
+        next: Get Rule Devices
+
+      # The rule-scoped device list: other devices this same rule fired on (not the account-wide device list).
+      - name: Get Rule Devices
+        type: connector
+        comment: "Other devices this rule fired on: the rule's detections, active and resolved, first 200 by first seen (the API caps the page). Counts are a floor for a noisy rule."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_detection_alerts
+        config: ''
+        params:
+          rule_uuid: "{{ vars.rule_uuid }}"
+          status: ["Active", "Resolved"]
+          max_results: "200"
+        ignore_errors: true
+        next: Get Entity Summary
+
+      - name: Get Entity Summary
+        type: connector
+        comment: "What FortiNDR knows about this device IP as an entity: first and last seen, tags, prevalence."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_entity_summary
+        config: ''
+        params:
+          entity: "{{ vars.device_ip }}"
+        ignore_errors: true
+        next: Summarize Context
+
+      # Builds the one comment. Every lookup is guarded: a failed lookup shows as 'n/a' rather than stopping the pack.
+      - name: Summarize Context
+        type: set_variable
+        comment: "Turns the lookups into one structured comment on the alert. Nothing else is changed."
+        vars:
+          rule_text: "{% set r = vars.steps.Get_Rule_Details.data.rule if (vars.steps.Get_Rule_Details is defined and vars.steps.Get_Rule_Details.data is defined and vars.steps.Get_Rule_Details.data.rule is defined) else none %}{% if r %}{{ r.name }} | category {{ r.category }} | severity {{ r.severity }} | confidence {{ r.confidence }} | enabled {{ r.enabled }}{% else %}rule details not available{% endif %}"
+          rule_meaning: "{% set r = vars.steps.Get_Rule_Details.data.rule if (vars.steps.Get_Rule_Details is defined and vars.steps.Get_Rule_Details.data is defined and vars.steps.Get_Rule_Details.data.rule is defined) else none %}{% if r and r.description %}{{ r.description | trim | truncate(240, true, '...') }}{% else %}no rule description{% endif %}"
+          noise_text: "{% set dc = vars.steps.Get_Rule_Device_Counts.data.device_counts if (vars.steps.Get_Rule_Device_Counts is defined and vars.steps.Get_Rule_Device_Counts.data is defined and vars.steps.Get_Rule_Device_Counts.data.device_counts is defined) else none %}{% set ec = vars.steps.Get_Rule_Event_Counts.data.event_counts if (vars.steps.Get_Rule_Event_Counts is defined and vars.steps.Get_Rule_Event_Counts.data is defined and vars.steps.Get_Rule_Event_Counts.data.event_counts is defined) else none %}Device hits: {% if dc is not none and dc | length > 0 %}{{ dc | sum(attribute='count') }} across {{ dc | length }} time bucket(s), {{ dc[0].timestamp }} to {{ dc[-1].timestamp }}{% else %}lookup failed{% endif %}. Event buckets: {% if ec is not none and ec | length > 0 %}{{ ec | length }} bucket(s){% elif ec is not none %}none returned for this rule{% else %}lookup failed{% endif %}."
+          other_devices_text: "{% set al = vars.steps.Get_Rule_Devices.data.alerts if (vars.steps.Get_Rule_Devices is defined and vars.steps.Get_Rule_Devices.data is defined and vars.steps.Get_Rule_Devices.data.alerts is defined) else none %}{% if al is not none %}{% set ips = al | map(attribute='device_ip') | select | unique | list %}{{ ips | length }} distinct device(s) on this rule in FortiNDR (list limit 200); other than this device: {{ ips | reject('equalto', vars.device_ip) | list | length }}. First few: {{ ips[:5] | join(', ') if ips else 'none' }}{% else %}lookup failed{% endif %}."
+          entity_text: "{% set s = vars.steps.Get_Entity_Summary.data.summary if (vars.steps.Get_Entity_Summary is defined and vars.steps.Get_Entity_Summary.data is defined and vars.steps.Get_Entity_Summary.data.summary is defined) else none %}{% if s %}first seen {{ s.first_seen }}, last seen {{ s.last_seen }}, tags {{ (s.tags | map(attribute='text') | join(', ')) if s.tags else 'none' }}{% else %}no entity data{% endif %}"
+        next: Write Context Comment
+
+      # Its own step: FSR evaluates the vars of one set_variable step in an order of its own,
+      # so the report cannot read the parts built in the step above from inside the same step.
+      - name: Write Context Comment
+        type: set_variable
+        comment: "Writes the one structured comment on the alert from the parts built in the previous step."
+        vars:
+          report: |-
+            FortiNDR detection context for "{{ vars.alert_name }}" (detection {{ vars.detection_uuid }}).
+            Rule: {{ vars.rule_text }}.
+            What it means: {{ vars.rule_meaning }}
+            Noise: {{ vars.noise_text }}
+            Other devices: {{ vars.other_devices_text }}
+            This device ({{ vars.device_ip }}): detection {{ vars.det_status }}, {{ vars.det_events }} event(s), first seen {{ vars.det_first }}, last seen {{ vars.det_last }}, muted {{ vars.det_muted }}. Entity: {{ vars.entity_text }}.
+        message:
+          content: "{{ vars.report }}"
+          record: "{{ vars.alert_iri }}"
+        next: End
+
+      - name: Report No Rule
+        type: set_variable
+        comment: "The detection is not in the device's FortiNDR list, so its rule is unknown and the pack stops with a note."
+        vars:
+          summary: "FortiNDR detection context not built for alert {{ vars.alert_name }}: detection {{ vars.detection_uuid }} was not found in the device list (or the lookup failed), so its rule is unknown."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.alert_iri }}"
+        next: End
+
+      - name: Report No Detection
+        type: set_variable
+        comment: "The alert has no FortiNDR detection UUID or no device IP, so there is nothing to explain."
+        vars:
+          summary: "FortiNDR detection context not built: the alert has no FortiNDR detection UUID or no device IP."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.alert_iri }}"
+        next: End
+
+      - name: End
+        type: end
+        comment: "The context pack is recorded on the alert."
+
+  # ---------------------------------------------------------------------------
+  # 4. Close the loop: resolve the FortiNDR detection with an analyst resolution
+  # ---------------------------------------------------------------------------
+
+  - name: "Close the Loop: Resolve Detection in FortiNDR"
+    description: "Problem: once an analyst has decided an alert is a true or false positive, the decision should also reach FortiNDR, so the detection stops showing as active there. This playbook asks for the resolution (the values FortiNDR accepts) and an optional comment, resolves the alert's detection in FortiNDR, and comments the result on the alert. Resolving is a change in FortiNDR: it is not reversed by this connector (there is no unresolve operation), so run it deliberately."
+    tag: "#FortiNDR Cloud"
+    parameters:
+      resolution: string
+      resolution_comment: string
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Close the Loop: Resolve Detection in FortiNDR"
+        run_mode: per_record
+        comment: "Execute-menu entry on an alert. Asks for the FortiNDR resolution and an optional comment."
+        inputs:
+          - {name: resolution, kind: select, label: "FortiNDR resolution", required: true,
+             options: ["True Positive Mitigated", "True Positive No Action", "False Positive", "Unknown"]}
+          - {name: resolution_comment, kind: textarea, label: "Comment for FortiNDR (optional)"}
+        next: Set Context
+
+      - name: Set Context
+        type: set_variable
+        comment: "Reads the detection UUID (the alert Source ID), the chosen resolution and comment, and the alert name and IRI."
+        vars:
+          detection_uuid: "{{ (vars.input.records[0].sourceId or '') | trim }}"
+          resolution: "{{ (vars.input.params.resolution or '') | trim }}"
+          resolution_comment: "{{ (vars.input.params.resolution_comment or '') | trim }}"
+          alert_name: "{{ vars.input.records[0].ruleName or vars.input.records[0].name or 'FortiNDR alert' }}"
+          alert_iri: "{{ vars.input.records[0]['@id'] }}"
+        next: Have Detection
+
+      - name: Have Detection
+        type: decision
+        comment: "An alert with no FortiNDR detection UUID has nothing to resolve in FortiNDR; the alert gets a note and nothing is called."
+        conditions:
+          - display: "Alert has a FortiNDR detection UUID and a resolution"
+            when: "{{ vars.detection_uuid | length > 0 and vars.resolution | length > 0 }}"
+            next: Resolve Detection
+        default: Report No Detection
+
+      - name: Resolve Detection
+        type: connector
+        comment: "Resolves the detection in FortiNDR with the chosen resolution and comment. A failure is caught so the outcome is still written to the alert."
+        connector: fortinet-fortindr-cloudv2
+        operation: resolve_detection
+        config: ''
+        params:
+          detection_uuid: "{{ vars.detection_uuid }}"
+          resolution: "{{ vars.resolution }}"
+          resolution_comment: "{{ vars.resolution_comment }}"
+        ignore_errors: true
+        next: Have Resolution
+
+      - name: Have Resolution
+        type: decision
+        comment: "FortiNDR's success message is the only proof the resolve took effect; anything else is reported as not confirmed."
+        conditions:
+          - display: "FortiNDR confirmed the resolution"
+            when: "{{ vars.steps.Resolve_Detection is defined and vars.steps.Resolve_Detection.data is defined and vars.steps.Resolve_Detection.data.message is defined and 'Successfully resolved' in vars.steps.Resolve_Detection.data.message }}"
+            next: Report Resolved
+        default: Report Resolve Failed
+
+      - name: Report Resolved
+        type: set_variable
+        comment: "Comment on the alert: the detection was resolved in FortiNDR with this resolution and comment."
+        vars:
+          summary: "FortiNDR detection {{ vars.detection_uuid }} ({{ vars.alert_name }}) resolved as '{{ vars.resolution }}'.{% if vars.resolution_comment | length > 0 %} Comment sent to FortiNDR: {{ vars.resolution_comment }}{% endif %}"
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.alert_iri }}"
+        next: End
+
+      - name: Report Resolve Failed
+        type: set_variable
+        comment: "FortiNDR did not confirm the resolution. The alert says so, and the connector error is in the playbook run."
+        vars:
+          summary: "FortiNDR detection {{ vars.detection_uuid }} was NOT resolved: FortiNDR did not confirm the '{{ vars.resolution }}' resolution. Check the playbook run for the connector error, then run this playbook again."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.alert_iri }}"
+        next: End
+
+      - name: Report No Detection
+        type: set_variable
+        comment: "The alert has no FortiNDR detection UUID, or no resolution was given; nothing was resolved."
+        vars:
+          summary: "FortiNDR detection not resolved: the alert has no FortiNDR detection UUID (Source ID), or no resolution was chosen."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.alert_iri }}"
+        next: End
+
+      - name: End
+        type: end
+        comment: "The resolution outcome is recorded on the alert."

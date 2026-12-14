@@ -1,0 +1,1169 @@
+# FortiNDR Cloud v2 use-case playbooks: tuning and response.
+#
+# Theme: false-positive handling (mute, exclude, annotate) and containment-style list actions
+# (IP blacklist). Every write has a companion that undoes it, so an analyst can roll back a
+# tuning decision from the same alert.
+#
+# Build: use_cases/build.py picks this file up with the other pb_*.yaml sources (one collection
+# per file). Connector steps use the connector's default configuration (config: ''); the FortiNDR
+# account UUID is a run input, never written into this file.
+
+collection: "Sample - Fortinet FortiNDR Cloud v2 Use Cases - Tuning and Response - 1.2.15"
+description: >-
+  Tuning and response playbooks for the Fortinet FortiNDR Cloud v2 connector. They run from an
+  alert's Execute menu. Tuning playbooks mute or exclude a device or detection that is expected
+  noise (a scanner, a test host, a known benign pattern); response playbooks add or remove an IP
+  on the NDR IP blacklist and label entities with annotations. Each forward playbook has a companion
+  that undoes it. Every playbook reads its result back from FortiNDR and comments the outcome on the
+  alert. Clone before customising: a connector upgrade re-imports sample collections and overwrites
+  local edits.
+visible: true
+tags:
+  - fortinet-fortindr-cloudv2
+  - usecase
+
+playbooks:
+
+  # ---------------------------------------------------------------------------
+  # Tune: mute a noisy device for the alert's rule
+  # ---------------------------------------------------------------------------
+
+  - name: "Tune: Mute Noisy Device for This Rule"
+    description: "Problem: a FortiNDR rule keeps raising detections for a device that is expected (a vulnerability scanner, a backup host, a test box). This playbook adds a muted-device entry for that rule and CIDR, so the rule stops alerting for that device. Scope is one rule and one CIDR: the rule the alert came from, and the CIDR entered (blank = the alert's source IP as a /32). The rule uuid comes from the alert's detection record; when the record has none, the rule is looked up by its exact name. The playbook reads the muted devices back and comments whether FortiNDR lists the entry. Undo with 'Tune: Unmute Device for This Rule'. Inputs: the FortiNDR account UUID, the CIDR, and an optional note."
+    tag: "#FortiNDR Cloud"
+    parameters: [account_uuid, cidr, note]
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Tune: Mute Noisy Device for This Rule"
+        run_mode: per_record
+        comment: "Execute-menu entry on an alert. Asks for the FortiNDR account UUID, the CIDR to mute (blank = alert source IP /32) and an optional note."
+        inputs:
+          - {name: account_uuid, kind: text, label: "FortiNDR account UUID"}
+          - {name: cidr, kind: text, label: "CIDR to mute (blank = alert source IP /32)"}
+          - {name: note, kind: text, label: "Note (optional)"}
+        next: Set Context
+
+      - name: Set Context
+        type: set_variable
+        comment: "Reads the run inputs, the alert's source IP and rule name, and the rule uuid the detection record carries (its sourcedata). A CIDR typed without a prefix gets /32. Blank CIDR falls back to the alert source IP as a /32."
+        vars:
+          account_uuid: "{{ (vars.input.params.account_uuid or '') | trim }}"
+          target_cidr: "{% set c = (vars.input.params.cidr or '') | trim %}{% if c %}{% if '/' in c %}{{ c }}{% else %}{{ c }}/32{% endif %}{% elif (vars.input.records[0].sourceIp or '') | trim %}{{ (vars.input.records[0].sourceIp or '') | trim }}/32{% endif %}"
+          rule_name: "{{ vars.input.records[0].ruleName or vars.input.records[0].name or 'FortiNDR alert' }}"
+          rule_uuid: "{{ (((vars.input.records[0].sourcedata or '{}') | from_json).rule_uuid or '') | trim }}"
+          note: "{{ (vars.input.params.note or '') | trim or ('Muted by FortiSOAR from alert ' ~ (vars.input.records[0].ruleName or 'FortiNDR alert')) }}"
+        next: Have Target
+
+      # Without an account, a CIDR or a rule uuid there is nothing to write. With a CIDR and an
+      # account but no rule uuid on the record, the rule is looked up by name first.
+      - name: Have Target
+        type: decision
+        comment: "Stops early when the account UUID or the CIDR is missing. Looks the rule up by name when the alert record carries no rule uuid."
+        conditions:
+          - display: "Account, CIDR and rule uuid present"
+            when: "{{ vars.account_uuid | length > 0 and vars.target_cidr | length > 0 and vars.rule_uuid | length > 0 }}"
+            next: Create Muted Device
+          - display: "Account and CIDR present, rule uuid to look up"
+            when: "{{ vars.account_uuid | length > 0 and vars.target_cidr | length > 0 }}"
+            next: Find Rule
+        default: Report Missing Input
+
+      - name: Find Rule
+        type: connector
+        comment: "The alert record has no rule uuid, so the rule is looked up by its name. Only an exact name match is used."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_detection_rules
+        config: ''
+        params:
+          search: "{{ vars.rule_name }}"
+          limit: 50
+        ignore_errors: true
+        next: Pick Rule
+
+      - name: Pick Rule
+        type: set_variable
+        comment: "Takes the uuid of the rule whose name equals the alert's rule name exactly. Blank when no rule matches or the lookup failed."
+        vars:
+          rule_uuid: "{{ ((vars.steps.Find_Rule.data.rules if (vars.steps.Find_Rule is defined and vars.steps.Find_Rule.data is defined) else []) | selectattr('name', 'equalto', vars.rule_name) | map(attribute='uuid') | list | first) or '' }}"
+        next: Have Rule
+
+      - name: Have Rule
+        type: decision
+        comment: "Stops with a comment when no rule matches the alert, so nothing is muted on a guessed rule."
+        conditions:
+          - display: "Rule uuid resolved"
+            when: "{{ vars.rule_uuid | length > 0 }}"
+            next: Create Muted Device
+        default: Report No Rule
+
+      - name: Create Muted Device
+        type: connector
+        comment: "Adds a muted-device entry for the CIDR on this rule. The description goes in additional_fields, which the operation merges into the request body."
+        connector: fortinet-fortindr-cloudv2
+        operation: create_rule_muted_device
+        config: ''
+        params:
+          rule_uuid: "{{ vars.rule_uuid }}"
+          account_uuid: "{{ vars.account_uuid }}"
+          cidr: "{{ vars.target_cidr }}"
+          additional_fields:
+            description: "{{ vars.note }}"
+        ignore_errors: true
+        next: Confirm Muted
+
+      - name: Confirm Muted
+        type: connector
+        comment: "Reads the rule's muted devices back, so the comment reports what FortiNDR holds rather than what was sent."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_rule_muted_devices
+        config: ''
+        params:
+          rule_uuid: "{{ vars.rule_uuid }}"
+        ignore_errors: true
+        next: Summarize Mute
+
+      - name: Summarize Mute
+        type: set_variable
+        comment: "Comments the outcome on the alert. Confirmed when the rule's muted devices list the CIDR; otherwise the comment says it is not confirmed."
+        vars:
+          summary: "FortiNDR tuning: {{ vars.target_cidr }} muted for rule '{{ vars.rule_name }}' ({{ vars.rule_uuid }}). {% set n = (vars.steps.Confirm_Muted.data.muted_devices if (vars.steps.Confirm_Muted is defined and vars.steps.Confirm_Muted.data is defined) else []) | selectattr('cidr', 'equalto', vars.target_cidr) | list | length %}{% if n > 0 %}Confirmed: FortiNDR lists the CIDR as muted on this rule. Undo with 'Tune: Unmute Device for This Rule'.{% else %}NOT confirmed: FortiNDR does not list the CIDR as muted on this rule (the call failed or was rejected; see the run's step log).{% endif %}"
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report Missing Input
+        type: set_variable
+        comment: "Nothing was muted: the FortiNDR account UUID or the CIDR was missing, or the alert has no source IP to default to."
+        vars:
+          summary: "FortiNDR mute not run: enter the FortiNDR account UUID and a CIDR (or use an alert with a source IP)."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report No Rule
+        type: set_variable
+        comment: "Nothing was muted: no FortiNDR rule matched the alert's rule name."
+        vars:
+          summary: "FortiNDR mute not run: no FortiNDR rule matches the alert rule '{{ vars.rule_name }}' (lookup by exact name)."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: End
+        type: end
+        comment: "The mute decision is recorded on the alert."
+
+  # ---------------------------------------------------------------------------
+  # Tune: undo the rule mute for the device
+  # ---------------------------------------------------------------------------
+
+  - name: "Tune: Unmute Device for This Rule"
+    description: "Problem: a rule mute was set for a device and needs to come off, for example when the device is no longer expected or the mute was set by mistake. This is the companion of 'Tune: Mute Noisy Device for This Rule'. It finds the muted-device entry for the CIDR on the alert's rule and deletes that entry only. Other muted devices on the rule are not touched. It reads the rule's muted devices back and comments whether the entry is gone. Inputs: the CIDR (blank = the alert's source IP as a /32)."
+    tag: "#FortiNDR Cloud"
+    parameters: [cidr]
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Tune: Unmute Device for This Rule"
+        run_mode: per_record
+        comment: "Execute-menu entry on an alert. Asks for the CIDR to unmute (blank = alert source IP /32). The account UUID is not needed for this call."
+        inputs:
+          - {name: cidr, kind: text, label: "CIDR to unmute (blank = alert source IP /32)"}
+        next: Set Context
+
+      - name: Set Context
+        type: set_variable
+        comment: "Reads the CIDR, the alert's rule name and the rule uuid the detection record carries (its sourcedata). A CIDR typed without a prefix gets /32. Blank CIDR falls back to the alert source IP as a /32."
+        vars:
+          target_cidr: "{% set c = (vars.input.params.cidr or '') | trim %}{% if c %}{% if '/' in c %}{{ c }}{% else %}{{ c }}/32{% endif %}{% elif (vars.input.records[0].sourceIp or '') | trim %}{{ (vars.input.records[0].sourceIp or '') | trim }}/32{% endif %}"
+          rule_name: "{{ vars.input.records[0].ruleName or vars.input.records[0].name or 'FortiNDR alert' }}"
+          rule_uuid: "{{ (((vars.input.records[0].sourcedata or '{}') | from_json).rule_uuid or '') | trim }}"
+        next: Have Target
+
+      - name: Have Target
+        type: decision
+        comment: "Stops early when no CIDR can be worked out. Looks the rule up by name when the alert record carries no rule uuid."
+        conditions:
+          - display: "CIDR and rule uuid present"
+            when: "{{ vars.target_cidr | length > 0 and vars.rule_uuid | length > 0 }}"
+            next: Read Muted Devices
+          - display: "CIDR present, rule uuid to look up"
+            when: "{{ vars.target_cidr | length > 0 }}"
+            next: Find Rule
+        default: Report Missing Input
+
+      - name: Find Rule
+        type: connector
+        comment: "The alert record has no rule uuid, so the rule is looked up by its exact name."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_detection_rules
+        config: ''
+        params:
+          search: "{{ vars.rule_name }}"
+          limit: 50
+        ignore_errors: true
+        next: Pick Rule
+
+      - name: Pick Rule
+        type: set_variable
+        comment: "Takes the uuid of the rule whose name equals the alert's rule name exactly. Blank when no rule matches or the lookup failed."
+        vars:
+          rule_uuid: "{{ ((vars.steps.Find_Rule.data.rules if (vars.steps.Find_Rule is defined and vars.steps.Find_Rule.data is defined) else []) | selectattr('name', 'equalto', vars.rule_name) | map(attribute='uuid') | list | first) or '' }}"
+        next: Have Rule
+
+      - name: Have Rule
+        type: decision
+        comment: "Stops with a comment when no rule matches the alert."
+        conditions:
+          - display: "Rule uuid resolved"
+            when: "{{ vars.rule_uuid | length > 0 }}"
+            next: Read Muted Devices
+        default: Report No Rule
+
+      - name: Read Muted Devices
+        type: connector
+        comment: "Lists the rule's muted devices so the entry for the CIDR can be found by its uuid."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_rule_muted_devices
+        config: ''
+        params:
+          rule_uuid: "{{ vars.rule_uuid }}"
+        ignore_errors: true
+        next: Pick Entry
+
+      - name: Pick Entry
+        type: set_variable
+        comment: "Takes the uuid of the muted-device entry whose CIDR equals the target. Blank when the CIDR is not muted on this rule."
+        vars:
+          entry_uuid: "{{ ((vars.steps.Read_Muted_Devices.data.muted_devices if (vars.steps.Read_Muted_Devices is defined and vars.steps.Read_Muted_Devices.data is defined) else []) | selectattr('cidr', 'equalto', vars.target_cidr) | map(attribute='uuid') | list | first) or '' }}"
+        next: Have Entry
+
+      - name: Have Entry
+        type: decision
+        comment: "Stops with a comment when the CIDR is not muted on this rule, so nothing else is removed."
+        conditions:
+          - display: "Muted-device entry found"
+            when: "{{ vars.entry_uuid | length > 0 }}"
+            next: Delete Muted Device
+        default: Report Not Muted
+
+      - name: Delete Muted Device
+        type: connector
+        comment: "Deletes only the muted-device entry for the CIDR on this rule."
+        connector: fortinet-fortindr-cloudv2
+        operation: delete_rule_muted_device
+        config: ''
+        params:
+          rule_uuid: "{{ vars.rule_uuid }}"
+          rule_muted_device_uuid: "{{ vars.entry_uuid }}"
+        ignore_errors: true
+        next: Confirm Unmuted
+
+      - name: Confirm Unmuted
+        type: connector
+        comment: "Reads the rule's muted devices back, so the comment reports what FortiNDR holds now."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_rule_muted_devices
+        config: ''
+        params:
+          rule_uuid: "{{ vars.rule_uuid }}"
+        ignore_errors: true
+        next: Summarize Unmute
+
+      - name: Summarize Unmute
+        type: set_variable
+        comment: "Comments the outcome on the alert. Confirmed when the CIDR is no longer among the rule's muted devices."
+        vars:
+          summary: "FortiNDR tuning: {{ vars.target_cidr }} unmuted for rule '{{ vars.rule_name }}' ({{ vars.rule_uuid }}). {% set n = (vars.steps.Confirm_Unmuted.data.muted_devices if (vars.steps.Confirm_Unmuted is defined and vars.steps.Confirm_Unmuted.data is defined) else []) | selectattr('cidr', 'equalto', vars.target_cidr) | list | length %}{% if n == 0 %}Confirmed: the CIDR is no longer a muted device on this rule.{% else %}NOT confirmed: FortiNDR still lists the CIDR as muted on this rule (the delete failed; see the run's step log).{% endif %}"
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report Not Muted
+        type: set_variable
+        comment: "Nothing was removed: the CIDR is not a muted device on this rule (or the list could not be read)."
+        vars:
+          summary: "FortiNDR unmute not run: {{ vars.target_cidr }} is not a muted device on rule '{{ vars.rule_name }}'. Nothing was removed."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report Missing Input
+        type: set_variable
+        comment: "Nothing was removed: no CIDR could be worked out (no input and no alert source IP)."
+        vars:
+          summary: "FortiNDR unmute not run: enter a CIDR, or use an alert with a source IP."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report No Rule
+        type: set_variable
+        comment: "Nothing was removed: no FortiNDR rule matches the alert's rule name."
+        vars:
+          summary: "FortiNDR unmute not run: no FortiNDR rule matches the alert rule '{{ vars.rule_name }}' (lookup by exact name)."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: End
+        type: end
+        comment: "The unmute decision is recorded on the alert."
+
+  # ---------------------------------------------------------------------------
+  # Tune: exclude a scanner or test device from detection
+  # ---------------------------------------------------------------------------
+
+  - name: "Tune: Exclude a Scanner or Test Device"
+    description: "Problem: a scanner, penetration-test host or lab device is generating detections that are known to be expected. Unlike a rule mute, an excluded device is removed from detection for the whole account. This playbook adds an excluded-device entry for the CIDR (blank = the alert's source IP as a /32) with a description, then reads the exclusion list back and comments whether the entry is listed. Undo with 'Tune: Remove Excluded Device'. Inputs: the FortiNDR account UUID, the CIDR and a description (blank = a description naming this alert)."
+    tag: "#FortiNDR Cloud"
+    parameters: [account_uuid, cidr, description]
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Tune: Exclude a Scanner or Test Device"
+        run_mode: per_record
+        comment: "Execute-menu entry on an alert. Asks for the FortiNDR account UUID, the CIDR to exclude (blank = alert source IP /32) and a description."
+        inputs:
+          - {name: account_uuid, kind: text, label: "FortiNDR account UUID"}
+          - {name: cidr, kind: text, label: "CIDR to exclude (blank = alert source IP /32)"}
+          - {name: description, kind: text, label: "Description (optional)"}
+        next: Set Context
+
+      - name: Set Context
+        type: set_variable
+        comment: "Reads the run inputs and the alert's source IP and rule name. Blank CIDR falls back to the alert source IP as a /32; blank description names the alert."
+        vars:
+          account_uuid: "{{ (vars.input.params.account_uuid or '') | trim }}"
+          target_cidr: "{% set c = (vars.input.params.cidr or '') | trim %}{% if c %}{% if '/' in c %}{{ c }}{% else %}{{ c }}/32{% endif %}{% elif (vars.input.records[0].sourceIp or '') | trim %}{{ (vars.input.records[0].sourceIp or '') | trim }}/32{% endif %}"
+          rule_name: "{{ vars.input.records[0].ruleName or vars.input.records[0].name or 'FortiNDR alert' }}"
+          note: "{{ (vars.input.params.description or '') | trim or ('Excluded by FortiSOAR from alert ' ~ (vars.input.records[0].ruleName or 'FortiNDR alert')) }}"
+        next: Have Target
+
+      - name: Have Target
+        type: decision
+        comment: "Stops early when the account UUID or the CIDR is missing."
+        conditions:
+          - display: "Account and CIDR present"
+            when: "{{ vars.account_uuid | length > 0 and vars.target_cidr | length > 0 }}"
+            next: Create Excluded Device
+        default: Report Missing Input
+
+      - name: Create Excluded Device
+        type: connector
+        comment: "Adds an excluded-device entry for the CIDR on the account. Detection no longer raises for an excluded device."
+        connector: fortinet-fortindr-cloudv2
+        operation: create_excluded_device
+        config: ''
+        params:
+          account_uuid: "{{ vars.account_uuid }}"
+          cidr: "{{ vars.target_cidr }}"
+          description: "{{ vars.note }}"
+        ignore_errors: true
+        next: Confirm Excluded
+
+      - name: Confirm Excluded
+        type: connector
+        comment: "Reads the account's excluded devices back, so the comment reports what FortiNDR holds rather than what was sent."
+        connector: fortinet-fortindr-cloudv2
+        operation: list_excluded_devices
+        config: ''
+        params:
+          account_uuid: "{{ vars.account_uuid }}"
+        ignore_errors: true
+        next: Summarize Exclude
+
+      - name: Summarize Exclude
+        type: set_variable
+        comment: "Comments the outcome on the alert. Confirmed when the exclusion list holds the CIDR; otherwise the comment says it is not confirmed."
+        vars:
+          summary: "FortiNDR tuning: {{ vars.target_cidr }} excluded from detection for this account ({{ vars.note }}). {% set n = (vars.steps.Confirm_Excluded.data.excluded_devices if (vars.steps.Confirm_Excluded is defined and vars.steps.Confirm_Excluded.data is defined) else []) | selectattr('cidr', 'equalto', vars.target_cidr) | list | length %}{% if n > 0 %}Confirmed: FortiNDR lists the CIDR as excluded. Undo with 'Tune: Remove Excluded Device'.{% else %}NOT confirmed: FortiNDR does not list the CIDR as excluded (the call failed or was rejected; see the run's step log).{% endif %}"
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report Missing Input
+        type: set_variable
+        comment: "Nothing was excluded: the FortiNDR account UUID or the CIDR was missing."
+        vars:
+          summary: "FortiNDR exclusion not run: enter the FortiNDR account UUID and a CIDR (or use an alert with a source IP)."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: End
+        type: end
+        comment: "The exclusion is recorded on the alert."
+
+  # ---------------------------------------------------------------------------
+  # Tune: remove the excluded device
+  # ---------------------------------------------------------------------------
+
+  - name: "Tune: Remove Excluded Device"
+    description: "Problem: an excluded device should be back under detection, for example after the scanner or test window ends. This is the companion of 'Tune: Exclude a Scanner or Test Device'. It lists the account's excluded devices, deletes only the entry whose CIDR matches, and reads the list back. Other exclusions are not touched. Inputs: the FortiNDR account UUID and the CIDR (blank = alert source IP /32)."
+    tag: "#FortiNDR Cloud"
+    parameters: [account_uuid, cidr]
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Tune: Remove Excluded Device"
+        run_mode: per_record
+        comment: "Execute-menu entry on an alert. Asks for the FortiNDR account UUID and the CIDR to remove (blank = alert source IP /32)."
+        inputs:
+          - {name: account_uuid, kind: text, label: "FortiNDR account UUID"}
+          - {name: cidr, kind: text, label: "CIDR to remove (blank = alert source IP /32)"}
+        next: Set Context
+
+      - name: Set Context
+        type: set_variable
+        comment: "Reads the run inputs and the alert's source IP. A CIDR typed without a prefix gets /32. Blank CIDR falls back to the alert source IP as a /32."
+        vars:
+          account_uuid: "{{ (vars.input.params.account_uuid or '') | trim }}"
+          target_cidr: "{% set c = (vars.input.params.cidr or '') | trim %}{% if c %}{% if '/' in c %}{{ c }}{% else %}{{ c }}/32{% endif %}{% elif (vars.input.records[0].sourceIp or '') | trim %}{{ (vars.input.records[0].sourceIp or '') | trim }}/32{% endif %}"
+        next: Have Target
+
+      - name: Have Target
+        type: decision
+        comment: "Stops early when the account UUID or the CIDR is missing."
+        conditions:
+          - display: "Account and CIDR present"
+            when: "{{ vars.account_uuid | length > 0 and vars.target_cidr | length > 0 }}"
+            next: List Excluded Devices
+        default: Report Missing Input
+
+      - name: List Excluded Devices
+        type: connector
+        comment: "Lists the account's excluded devices so the entry for the CIDR can be found by its uuid."
+        connector: fortinet-fortindr-cloudv2
+        operation: list_excluded_devices
+        config: ''
+        params:
+          account_uuid: "{{ vars.account_uuid }}"
+        ignore_errors: true
+        next: Pick Entry
+
+      - name: Pick Entry
+        type: set_variable
+        comment: "Takes the uuid of the excluded-device entry whose CIDR equals the target. Blank when the CIDR is not excluded."
+        vars:
+          entry_uuid: "{{ ((vars.steps.List_Excluded_Devices.data.excluded_devices if (vars.steps.List_Excluded_Devices is defined and vars.steps.List_Excluded_Devices.data is defined) else []) | selectattr('cidr', 'equalto', vars.target_cidr) | map(attribute='uuid') | list | first) or '' }}"
+        next: Have Entry
+
+      - name: Have Entry
+        type: decision
+        comment: "Stops with a comment when the CIDR is not excluded, so nothing else is removed."
+        conditions:
+          - display: "Excluded-device entry found"
+            when: "{{ vars.entry_uuid | length > 0 }}"
+            next: Delete Excluded Device
+        default: Report Not Excluded
+
+      - name: Delete Excluded Device
+        type: connector
+        comment: "Deletes only the excluded-device entry for the CIDR."
+        connector: fortinet-fortindr-cloudv2
+        operation: delete_excluded_device
+        config: ''
+        params:
+          excluded_device_uuid: "{{ vars.entry_uuid }}"
+        ignore_errors: true
+        next: Confirm Removed
+
+      - name: Confirm Removed
+        type: connector
+        comment: "Reads the account's excluded devices back, so the comment reports what FortiNDR holds now."
+        connector: fortinet-fortindr-cloudv2
+        operation: list_excluded_devices
+        config: ''
+        params:
+          account_uuid: "{{ vars.account_uuid }}"
+        ignore_errors: true
+        next: Summarize Remove
+
+      - name: Summarize Remove
+        type: set_variable
+        comment: "Comments the outcome on the alert. Confirmed when the CIDR is no longer in the exclusion list."
+        vars:
+          summary: "FortiNDR tuning: exclusion for {{ vars.target_cidr }} removed from this account. {% set n = (vars.steps.Confirm_Removed.data.excluded_devices if (vars.steps.Confirm_Removed is defined and vars.steps.Confirm_Removed.data is defined) else []) | selectattr('cidr', 'equalto', vars.target_cidr) | list | length %}{% if n == 0 %}Confirmed: the CIDR is no longer excluded.{% else %}NOT confirmed: FortiNDR still lists the CIDR as excluded (the delete failed; see the run's step log).{% endif %}"
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report Not Excluded
+        type: set_variable
+        comment: "Nothing was removed: the CIDR is not in the account's exclusion list (or the list could not be read)."
+        vars:
+          summary: "FortiNDR removal not run: {{ vars.target_cidr }} is not an excluded device on this account. Nothing was removed."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report Missing Input
+        type: set_variable
+        comment: "Nothing was removed: the FortiNDR account UUID or the CIDR was missing."
+        vars:
+          summary: "FortiNDR removal not run: enter the FortiNDR account UUID and a CIDR (or use an alert with a source IP)."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: End
+        type: end
+        comment: "The removal decision is recorded on the alert."
+
+  # ---------------------------------------------------------------------------
+  # Tune: mute or unmute the alert's detection
+  # ---------------------------------------------------------------------------
+
+  - name: "Tune: Mute or Unmute This Detection"
+    description: "Problem: this one detection is a known false positive or has been dealt with, and the analyst wants it muted (or un-muted again) in FortiNDR without changing the rule. The detection is the alert's own detection (the alert's source id is the FortiNDR detection uuid). The analyst picks Mute or Unmute and can add a mute comment. After the call the playbook reads the alert device's detections back and comments the outcome only when FortiNDR shows that detection in the requested state. A detection FortiNDR does not know, or a call it rejects, is reported as not confirmed. Other detections and rules are not changed."
+    tag: "#FortiNDR Cloud"
+    parameters: [action, mute_comment]
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Tune: Mute or Unmute This Detection"
+        run_mode: per_record
+        comment: "Execute-menu entry on an alert. Asks whether to mute or unmute the detection, and for an optional mute comment."
+        inputs:
+          - {name: action, kind: select, options: [Mute, Unmute], default: Mute, label: "Action"}
+          - {name: mute_comment, kind: text, label: "Mute comment (optional)"}
+        next: Set Context
+
+      - name: Set Context
+        type: set_variable
+        comment: "Reads the alert's detection uuid (its source id), the device IP the detection was raised for, the chosen action and the optional comment."
+        vars:
+          detection_uuid: "{{ (vars.input.records[0].sourceId or '') | trim }}"
+          device_ip: "{{ (vars.input.records[0].sourceIp or '') | trim }}"
+          action: "{{ vars.input.params.action or 'Mute' }}"
+          alert_name: "{{ vars.input.records[0].ruleName or vars.input.records[0].name or 'FortiNDR alert' }}"
+          mute_comment: "{{ (vars.input.params.mute_comment or '') | trim or ('Muted by FortiSOAR from alert ' ~ (vars.input.records[0].ruleName or 'FortiNDR alert')) }}"
+        next: Have Detection
+
+      - name: Have Detection
+        type: decision
+        comment: "Stops with a comment when the alert carries no FortiNDR detection uuid, so nothing is changed on a guessed detection."
+        conditions:
+          - display: "Detection uuid present"
+            when: "{{ vars.detection_uuid | length > 0 }}"
+            next: Choose Action
+        default: Report No Detection
+
+      - name: Choose Action
+        type: decision
+        comment: "Routes to the mute or the unmute call. Any other value is reported and nothing is called."
+        conditions:
+          - display: "Mute"
+            when: "{{ vars.action == 'Mute' }}"
+            next: Mute Detection
+          - display: "Unmute"
+            when: "{{ vars.action == 'Unmute' }}"
+            next: Unmute Detection
+        default: Report Bad Action
+
+      - name: Mute Detection
+        type: connector
+        comment: "Mutes this one detection in FortiNDR, with the comment. The rule and the other detections are not changed."
+        connector: fortinet-fortindr-cloudv2
+        operation: mute_detection
+        config: ''
+        params:
+          detection_uuid: "{{ vars.detection_uuid }}"
+          mute_comment: "{{ vars.mute_comment }}"
+        ignore_errors: true
+        next: Confirm Mute Detection
+
+      - name: Confirm Mute Detection
+        type: connector
+        comment: "Reads the alert device's detections back, so the outcome is judged on what FortiNDR shows for this detection, not on the mute call's reply."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_detections
+        config: ''
+        params:
+          device_ip: "{{ vars.device_ip }}"
+          status: ["Active", "Resolved"]
+          limit: 100
+        ignore_errors: true
+        next: Summarize Mute Detection
+
+      - name: Summarize Mute Detection
+        type: set_variable
+        comment: "Comments the outcome on the alert. Muted only when the read-back shows this detection with muted true; otherwise it says not confirmed."
+        vars:
+          summary: "FortiNDR tuning: detection {{ vars.detection_uuid }} ({{ vars.alert_name }}) {% set ns = namespace(found='', muted='') %}{% for d in (vars.steps.Confirm_Mute_Detection.data.detections if (vars.steps.Confirm_Mute_Detection is defined and vars.steps.Confirm_Mute_Detection.data is defined) else []) %}{% if d.uuid == vars.detection_uuid %}{% set ns.found = 'yes' %}{% if d.muted == true %}{% set ns.muted = 'yes' %}{% endif %}{% endif %}{% endfor %}{% if ns.muted == 'yes' %}is muted in FortiNDR (confirmed on read-back, comment '{{ vars.mute_comment }}'). Undo with the Unmute action of this playbook.{% elif ns.found == 'yes' %}is NOT muted: FortiNDR shows the detection un-muted after the call (see the run's step log).{% else %}is NOT confirmed: FortiNDR does not show this detection on the alert device (unknown detection or the call was rejected; see the run's step log).{% endif %}"
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Unmute Detection
+        type: connector
+        comment: "Un-mutes this one detection in FortiNDR. Only this detection is changed."
+        connector: fortinet-fortindr-cloudv2
+        operation: unmute_detection
+        config: ''
+        params:
+          detection_uuid: "{{ vars.detection_uuid }}"
+        ignore_errors: true
+        next: Confirm Unmute Detection
+
+      - name: Confirm Unmute Detection
+        type: connector
+        comment: "Reads the alert device's detections back, so the outcome is judged on what FortiNDR shows for this detection, not on the unmute call's reply."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_detections
+        config: ''
+        params:
+          device_ip: "{{ vars.device_ip }}"
+          status: ["Active", "Resolved"]
+          limit: 100
+        ignore_errors: true
+        next: Summarize Unmute Detection
+
+      - name: Summarize Unmute Detection
+        type: set_variable
+        comment: "Comments the outcome on the alert. Un-muted only when the read-back shows this detection with muted false; otherwise it says not confirmed."
+        vars:
+          summary: "FortiNDR tuning: detection {{ vars.detection_uuid }} ({{ vars.alert_name }}) {% set ns = namespace(found='', unmuted='') %}{% for d in (vars.steps.Confirm_Unmute_Detection.data.detections if (vars.steps.Confirm_Unmute_Detection is defined and vars.steps.Confirm_Unmute_Detection.data is defined) else []) %}{% if d.uuid == vars.detection_uuid %}{% set ns.found = 'yes' %}{% if d.muted == false %}{% set ns.unmuted = 'yes' %}{% endif %}{% endif %}{% endfor %}{% if ns.unmuted == 'yes' %}is un-muted in FortiNDR (confirmed on read-back).{% elif ns.found == 'yes' %}is NOT un-muted: FortiNDR still shows it muted after the call (see the run's step log).{% else %}is NOT confirmed: FortiNDR does not show this detection on the alert device (unknown detection or the call was rejected; see the run's step log).{% endif %}"
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report No Detection
+        type: set_variable
+        comment: "Nothing was changed: the alert carries no FortiNDR detection uuid (its source id is empty)."
+        vars:
+          summary: "FortiNDR detection tuning not run: the alert carries no FortiNDR detection uuid."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report Bad Action
+        type: set_variable
+        comment: "Nothing was changed: the action was neither Mute nor Unmute."
+        vars:
+          summary: "FortiNDR detection tuning not run: the action must be Mute or Unmute (got '{{ vars.action }}')."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: End
+        type: end
+        comment: "The detection tuning decision is recorded on the alert."
+
+  # ---------------------------------------------------------------------------
+  # Respond: add an alert IP to the NDR IP blacklist
+  # ---------------------------------------------------------------------------
+
+  - name: "Respond: Add Alert IP to NDR IP Blacklist Tracking"
+    description: "Problem: an IP in an NDR alert should be tracked as blacklisted in FortiNDR entity tracking, so every later detection and lookup for that address carries the blacklist. This playbook adds the chosen IP (the alert source IP, the alert destination IP, or a custom IP) to the account's IP blacklist, then reads the blacklist back and comments whether the address is listed. Undo with 'Respond: Remove IP from NDR IP Blacklist'. Inputs: the FortiNDR account UUID and which IP to list."
+    tag: "#FortiNDR Cloud"
+    parameters: [account_uuid, which_ip, custom_ip]
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Respond: Add Alert IP to NDR IP Blacklist Tracking"
+        run_mode: per_record
+        comment: "Execute-menu entry on an alert. Asks for the FortiNDR account UUID, which IP to list, and a custom IP when that choice is picked."
+        inputs:
+          - {name: account_uuid, kind: text, label: "FortiNDR account UUID"}
+          - {name: which_ip, kind: select, options: ["Alert source IP", "Alert destination IP", "Custom IP"], default: "Alert source IP", label: "IP to list"}
+          - {name: custom_ip, kind: text, label: "Custom IP (when Custom IP is chosen)"}
+        next: Set Context
+
+      - name: Set Context
+        type: set_variable
+        comment: "Reads the account UUID and works out the IP to list from the choice: the alert source IP, the alert destination IP, or the custom IP."
+        vars:
+          account_uuid: "{{ (vars.input.params.account_uuid or '') | trim }}"
+          target_ip: "{% set w = vars.input.params.which_ip or 'Alert source IP' %}{% if w == 'Custom IP' %}{{ (vars.input.params.custom_ip or '') | trim }}{% elif w == 'Alert destination IP' %}{{ (vars.input.records[0].destinationIp or '') | trim }}{% else %}{{ (vars.input.records[0].sourceIp or '') | trim }}{% endif %}"
+        next: Have Target
+
+      - name: Have Target
+        type: decision
+        comment: "Stops early when the account UUID or the IP is missing (for example the alert has no destination IP)."
+        conditions:
+          - display: "Account and IP present"
+            when: "{{ vars.account_uuid | length > 0 and vars.target_ip | length > 0 }}"
+            next: Add Blacklist Entry
+        default: Report Missing Input
+
+      - name: Add Blacklist Entry
+        type: connector
+        comment: "Adds the IP to the account's IP blacklist in FortiNDR entity tracking."
+        connector: fortinet-fortindr-cloudv2
+        operation: add_ip_blacklist
+        config: ''
+        params:
+          account_uuid: "{{ vars.account_uuid }}"
+          ip: "{{ vars.target_ip }}"
+        ignore_errors: true
+        next: Confirm Blacklist
+
+      - name: Confirm Blacklist
+        type: connector
+        comment: "Reads the account's IP blacklist back, so the comment reports what FortiNDR holds rather than what was sent."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_ip_blacklist
+        config: ''
+        params:
+          account_uuid: "{{ vars.account_uuid }}"
+        ignore_errors: true
+        next: Summarize Blacklist
+
+      - name: Summarize Blacklist
+        type: set_variable
+        comment: "Comments the outcome on the alert. Confirmed when the blacklist read back lists the IP."
+        vars:
+          summary: "FortiNDR blacklist: {{ vars.target_ip }} {% set n = (vars.steps.Confirm_Blacklist.data.ip_blacklist.ip_blacklist_entries if (vars.steps.Confirm_Blacklist is defined and vars.steps.Confirm_Blacklist.data is defined) else []) | selectattr('ip', 'equalto', vars.target_ip) | list | length %}{% if n > 0 %}is listed on the account's NDR IP blacklist. Undo with 'Respond: Remove IP from NDR IP Blacklist'.{% else %}is NOT listed: FortiNDR does not show it on the blacklist (the call failed or was rejected; see the run's step log).{% endif %}"
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report Missing Input
+        type: set_variable
+        comment: "Nothing was listed: the FortiNDR account UUID or the IP was missing (the alert may have no destination IP)."
+        vars:
+          summary: "FortiNDR blacklist not changed: enter the FortiNDR account UUID, and choose an IP that the alert has (or a custom IP)."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: End
+        type: end
+        comment: "The blacklist change is recorded on the alert."
+
+  # ---------------------------------------------------------------------------
+  # Respond: remove an IP from the NDR IP blacklist
+  # ---------------------------------------------------------------------------
+
+  - name: "Respond: Remove IP from NDR IP Blacklist"
+    description: "Problem: an IP was blacklisted in FortiNDR entity tracking and the block is no longer wanted. This is the companion of 'Respond: Add Alert IP to NDR IP Blacklist Tracking'. It reads the account's blacklist first and deletes the entry only when the IP is listed, so an IP that is not listed is reported rather than deleted twice. It reads the blacklist back and comments whether the IP is gone. Inputs: the FortiNDR account UUID and which IP to remove."
+    tag: "#FortiNDR Cloud"
+    parameters: [account_uuid, which_ip, custom_ip]
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Respond: Remove IP from NDR IP Blacklist"
+        run_mode: per_record
+        comment: "Execute-menu entry on an alert. Asks for the FortiNDR account UUID, which IP to remove, and a custom IP when that choice is picked."
+        inputs:
+          - {name: account_uuid, kind: text, label: "FortiNDR account UUID"}
+          - {name: which_ip, kind: select, options: ["Alert source IP", "Alert destination IP", "Custom IP"], default: "Alert source IP", label: "IP to remove"}
+          - {name: custom_ip, kind: text, label: "Custom IP (when Custom IP is chosen)"}
+        next: Set Context
+
+      - name: Set Context
+        type: set_variable
+        comment: "Reads the account UUID and works out the IP to remove from the choice: the alert source IP, the alert destination IP, or the custom IP."
+        vars:
+          account_uuid: "{{ (vars.input.params.account_uuid or '') | trim }}"
+          target_ip: "{% set w = vars.input.params.which_ip or 'Alert source IP' %}{% if w == 'Custom IP' %}{{ (vars.input.params.custom_ip or '') | trim }}{% elif w == 'Alert destination IP' %}{{ (vars.input.records[0].destinationIp or '') | trim }}{% else %}{{ (vars.input.records[0].sourceIp or '') | trim }}{% endif %}"
+        next: Have Target
+
+      - name: Have Target
+        type: decision
+        comment: "Stops early when the account UUID or the IP is missing."
+        conditions:
+          - display: "Account and IP present"
+            when: "{{ vars.account_uuid | length > 0 and vars.target_ip | length > 0 }}"
+            next: Read Blacklist
+        default: Report Missing Input
+
+      - name: Read Blacklist
+        type: connector
+        comment: "Reads the account's IP blacklist first, so an IP that is not listed is reported and not deleted."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_ip_blacklist
+        config: ''
+        params:
+          account_uuid: "{{ vars.account_uuid }}"
+        ignore_errors: true
+        next: Count Listed
+
+      - name: Count Listed
+        type: set_variable
+        comment: "Counts the blacklist entries that match the IP. Zero when the IP is not listed or the read failed."
+        vars:
+          listed: "{{ (vars.steps.Read_Blacklist.data.ip_blacklist.ip_blacklist_entries if (vars.steps.Read_Blacklist is defined and vars.steps.Read_Blacklist.data is defined) else []) | selectattr('ip', 'equalto', vars.target_ip) | list | length }}"
+        next: Have Listed
+
+      - name: Have Listed
+        type: decision
+        comment: "Deletes only when the IP is on the blacklist. Otherwise the run stops with a comment."
+        conditions:
+          - display: "IP is listed"
+            when: "{{ vars.listed | int > 0 }}"
+            next: Delete Blacklist Entry
+        default: Report Not Listed
+
+      - name: Delete Blacklist Entry
+        type: connector
+        comment: "Removes the IP from the account's IP blacklist. Only this entry is removed."
+        connector: fortinet-fortindr-cloudv2
+        operation: delete_ip_blacklist
+        config: ''
+        params:
+          account_uuid: "{{ vars.account_uuid }}"
+          ip: "{{ vars.target_ip }}"
+        ignore_errors: true
+        next: Confirm Removed
+
+      - name: Confirm Removed
+        type: connector
+        comment: "Reads the blacklist back, so the comment reports what FortiNDR holds now."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_ip_blacklist
+        config: ''
+        params:
+          account_uuid: "{{ vars.account_uuid }}"
+        ignore_errors: true
+        next: Summarize Removed
+
+      - name: Summarize Removed
+        type: set_variable
+        comment: "Comments the outcome on the alert. Confirmed when the blacklist read back no longer lists the IP."
+        vars:
+          summary: "FortiNDR blacklist: {{ vars.target_ip }} {% set n = (vars.steps.Confirm_Removed.data.ip_blacklist.ip_blacklist_entries if (vars.steps.Confirm_Removed is defined and vars.steps.Confirm_Removed.data is defined) else []) | selectattr('ip', 'equalto', vars.target_ip) | list | length %}{% if n == 0 %}removed from the account's NDR IP blacklist.{% else %}still listed: FortiNDR still shows it on the blacklist (the delete failed; see the run's step log).{% endif %}"
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report Not Listed
+        type: set_variable
+        comment: "Nothing was removed: the IP is not on the account's IP blacklist (or the blacklist could not be read)."
+        vars:
+          summary: "FortiNDR blacklist: {{ vars.target_ip }} is not listed on the account's NDR IP blacklist. Nothing was removed."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report Missing Input
+        type: set_variable
+        comment: "Nothing was removed: the FortiNDR account UUID or the IP was missing."
+        vars:
+          summary: "FortiNDR blacklist not changed: enter the FortiNDR account UUID, and choose an IP that the alert has (or a custom IP)."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: End
+        type: end
+        comment: "The blacklist change is recorded on the alert."
+
+  # ---------------------------------------------------------------------------
+  # Annotate: label an entity in FortiNDR
+  # ---------------------------------------------------------------------------
+
+  - name: "Annotate: Label Alert Entities in FortiNDR"
+    description: "Problem: an analyst wants FortiNDR to carry context for an entity from this alert (for example an owner, a location or a tag such as 'Tuned: test host'), so the context shows in every later detection and entity view. This playbook labels one entity (blank = the alert source IP; or an IP or domain name) with a 'tag' annotation. It reuses an existing tag annotation with the same value when there is one, otherwise it creates the annotation, then attaches the entity to it. The entity is read back, and the alert gets a comment. Undo with 'Annotate: Remove Annotation'. Inputs: the FortiNDR account UUID, the label text and the entity."
+    tag: "#FortiNDR Cloud"
+    parameters: [account_uuid, label, indicator]
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Annotate: Label Alert Entities in FortiNDR"
+        run_mode: per_record
+        comment: "Execute-menu entry on an alert. Asks for the FortiNDR account UUID, the label text and the entity to label (blank = alert source IP)."
+        inputs:
+          - {name: account_uuid, kind: text, label: "FortiNDR account UUID"}
+          - {name: label, kind: text, label: "Label (tag value)"}
+          - {name: indicator, kind: text, label: "Entity to label (blank = alert source IP)"}
+        next: Set Context
+
+      - name: Set Context
+        type: set_variable
+        comment: "Reads the run inputs and works out the entity: the input, or the alert source IP. An entity made only of digits and dots is an IP; anything else is a domain."
+        vars:
+          account_uuid: "{{ (vars.input.params.account_uuid or '') | trim }}"
+          label: "{{ (vars.input.params.label or '') | trim }}"
+          entity: "{{ (vars.input.params.indicator or '') | trim or ((vars.input.records[0].sourceIp or '') | trim) }}"
+          entity_type: "{% set e = (vars.input.params.indicator or '') | trim or ((vars.input.records[0].sourceIp or '') | trim) %}{{ 'ip' if e.replace('.', '').isdigit() else 'domain' }}"
+          rule_name: "{{ vars.input.records[0].ruleName or vars.input.records[0].name or 'FortiNDR alert' }}"
+        next: Have Target
+
+      - name: Have Target
+        type: decision
+        comment: "Stops early when the account UUID, the label or the entity is missing."
+        conditions:
+          - display: "Account, label and entity present"
+            when: "{{ vars.account_uuid | length > 0 and vars.label | length > 0 and vars.entity | length > 0 }}"
+            next: Find Tag
+        default: Report Missing Input
+
+      - name: Find Tag
+        type: connector
+        comment: "Looks for an existing tag annotation with the same value, so the label is reused rather than duplicated (FortiNDR rejects an identical annotation)."
+        connector: fortinet-fortindr-cloudv2
+        operation: retrieve_annotations
+        config: ''
+        params:
+          account_uuid: "{{ vars.account_uuid }}"
+          value: "{{ vars.label }}"
+          limit: 50
+        ignore_errors: true
+        next: Pick Existing Tag
+
+      - name: Pick Existing Tag
+        type: set_variable
+        comment: "Takes the uuid of an existing 'tag' annotation whose values contain the label. Blank when there is none."
+        vars:
+          annotation_uuid: "{% set ns = namespace(found='') %}{% for a in (vars.steps.Find_Tag.data.annotation_details if (vars.steps.Find_Tag is defined and vars.steps.Find_Tag.data is defined) else []) %}{% if ns.found == '' and a.annotation.name == 'tag' and vars.label in a.annotation['values'] %}{% set ns.found = a.annotation_uuid %}{% endif %}{% endfor %}{{ ns.found }}"
+        next: Have Existing Tag
+
+      - name: Have Existing Tag
+        type: decision
+        comment: "Attaches the entity to the existing tag, or creates the tag when none exists."
+        conditions:
+          - display: "Existing tag found"
+            when: "{{ vars.annotation_uuid | length > 0 }}"
+            next: Attach Entity
+        default: Create Tag
+
+      - name: Create Tag
+        type: connector
+        comment: "Creates the tag annotation with the label as its value. The description names the alert it came from."
+        connector: fortinet-fortindr-cloudv2
+        operation: add_annotation
+        config: ''
+        params:
+          account_uuid: "{{ vars.account_uuid }}"
+          annotations:
+            - name: tag
+              value: "{{ vars.label }}"
+              description: "Set by FortiSOAR from alert '{{ vars.rule_name }}'"
+        ignore_errors: true
+        next: Pick Created Tag
+
+      - name: Pick Created Tag
+        type: set_variable
+        comment: "Takes the uuid of the annotation the create call returned. Blank when the create failed."
+        vars:
+          annotation_uuid: "{{ (vars.steps.Create_Tag.data.annotation_details[0].annotation_uuid if (vars.steps.Create_Tag is defined and vars.steps.Create_Tag.data is defined and vars.steps.Create_Tag.data.annotation_details is defined) else '') or '' }}"
+        next: Have Created Tag
+
+      - name: Have Created Tag
+        type: decision
+        comment: "Attaches the entity only when the annotation exists. A failed create is reported instead."
+        conditions:
+          - display: "Annotation uuid present"
+            when: "{{ vars.annotation_uuid | length > 0 }}"
+            next: Attach Entity
+        default: Report Not Created
+
+      - name: Attach Entity
+        type: connector
+        comment: "Attaches the entity to the tag annotation. Existing entities on the annotation are kept (replace is not set)."
+        connector: fortinet-fortindr-cloudv2
+        operation: add_or_replace_entities_to_annotation
+        config: ''
+        params:
+          annotation_uuid: "{{ vars.annotation_uuid }}"
+          entities:
+            - {entity: "{{ vars.entity }}", entity_type: "{{ vars.entity_type }}"}
+        ignore_errors: true
+        next: Confirm Annotation
+
+      - name: Confirm Annotation
+        type: connector
+        comment: "Reads the annotations of the entity back, so the comment reports what FortiNDR holds."
+        connector: fortinet-fortindr-cloudv2
+        operation: retrieve_annotation_for_entities
+        config: ''
+        params:
+          account_uuid: "{{ vars.account_uuid }}"
+          entities:
+            - {entity: "{{ vars.entity }}", entity_type: "{{ vars.entity_type }}"}
+        ignore_errors: true
+        next: Summarize Annotation
+
+      - name: Summarize Annotation
+        type: set_variable
+        comment: "Comments the outcome on the alert. Confirmed when the entity reads back with the tag value."
+        vars:
+          summary: "FortiNDR annotation: {{ vars.entity }} {% set ns = namespace(n=0) %}{% for e in (vars.steps.Confirm_Annotation.data.entity_annotations if (vars.steps.Confirm_Annotation is defined and vars.steps.Confirm_Annotation.data is defined) else []) %}{% for a in e.annotations %}{% if a.annotation.name == 'tag' and vars.label in a.annotation['values'] %}{% set ns.n = ns.n + 1 %}{% endif %}{% endfor %}{% endfor %}{% if ns.n > 0 %}is labelled tag '{{ vars.label }}' in FortiNDR. Undo with 'Annotate: Remove Annotation' (this removes the tag from every entity it labels).{% else %}is NOT labelled: FortiNDR does not show the tag on the entity (see the run's step log).{% endif %}"
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report Not Created
+        type: set_variable
+        comment: "Nothing was labelled: the tag annotation could not be created (see the run's step log)."
+        vars:
+          summary: "FortiNDR annotation not applied to {{ vars.entity }}: the tag '{{ vars.label }}' could not be created (see the run's step log)."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report Missing Input
+        type: set_variable
+        comment: "Nothing was labelled: the FortiNDR account UUID, the label or the entity was missing."
+        vars:
+          summary: "FortiNDR annotation not applied: enter the FortiNDR account UUID and a label (and an entity, or use an alert with a source IP)."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: End
+        type: end
+        comment: "The annotation is recorded on the alert."
+
+  # ---------------------------------------------------------------------------
+  # Annotate: remove the tag annotation
+  # ---------------------------------------------------------------------------
+
+  - name: "Annotate: Remove Annotation"
+    description: "Problem: a tag set with 'Annotate: Label Alert Entities in FortiNDR' should come off. This is the companion of that playbook. It reads the entity's annotations, finds the 'tag' annotation whose value is the label, and deletes that annotation. Deleting an annotation removes it from every entity it labels, not only this one. The playbook reads the entity back and comments whether the tag is gone. Inputs: the FortiNDR account UUID, the label and the entity (blank = alert source IP)."
+    tag: "#FortiNDR Cloud"
+    parameters: [account_uuid, label, indicator]
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Annotate: Remove Annotation"
+        run_mode: per_record
+        comment: "Execute-menu entry on an alert. Asks for the FortiNDR account UUID, the label to remove and the entity (blank = alert source IP)."
+        inputs:
+          - {name: account_uuid, kind: text, label: "FortiNDR account UUID"}
+          - {name: label, kind: text, label: "Label to remove (tag value)"}
+          - {name: indicator, kind: text, label: "Entity to label (blank = alert source IP)"}
+        next: Set Context
+
+      - name: Set Context
+        type: set_variable
+        comment: "Reads the run inputs and works out the entity: the input, or the alert source IP. An entity made only of digits and dots is an IP; anything else is a domain."
+        vars:
+          account_uuid: "{{ (vars.input.params.account_uuid or '') | trim }}"
+          label: "{{ (vars.input.params.label or '') | trim }}"
+          entity: "{{ (vars.input.params.indicator or '') | trim or ((vars.input.records[0].sourceIp or '') | trim) }}"
+          entity_type: "{% set e = (vars.input.params.indicator or '') | trim or ((vars.input.records[0].sourceIp or '') | trim) %}{{ 'ip' if e.replace('.', '').isdigit() else 'domain' }}"
+        next: Have Target
+
+      - name: Have Target
+        type: decision
+        comment: "Stops early when the account UUID, the label or the entity is missing."
+        conditions:
+          - display: "Account, label and entity present"
+            when: "{{ vars.account_uuid | length > 0 and vars.label | length > 0 and vars.entity | length > 0 }}"
+            next: Find Entity Annotations
+        default: Report Missing Input
+
+      - name: Find Entity Annotations
+        type: connector
+        comment: "Reads the annotations the entity carries, so the tag annotation's uuid can be found."
+        connector: fortinet-fortindr-cloudv2
+        operation: retrieve_annotation_for_entities
+        config: ''
+        params:
+          account_uuid: "{{ vars.account_uuid }}"
+          entities:
+            - {entity: "{{ vars.entity }}", entity_type: "{{ vars.entity_type }}"}
+        ignore_errors: true
+        next: Pick Tag
+
+      - name: Pick Tag
+        type: set_variable
+        comment: "Takes the uuid of the 'tag' annotation whose values contain the label. Blank when the entity does not carry it."
+        vars:
+          annotation_uuid: "{% set ns = namespace(found='') %}{% for e in (vars.steps.Find_Entity_Annotations.data.entity_annotations if (vars.steps.Find_Entity_Annotations is defined and vars.steps.Find_Entity_Annotations.data is defined) else []) %}{% for a in e.annotations %}{% if ns.found == '' and a.annotation.name == 'tag' and vars.label in a.annotation['values'] %}{% set ns.found = a.annotation_uuid %}{% endif %}{% endfor %}{% endfor %}{{ ns.found }}"
+        next: Have Tag
+
+      - name: Have Tag
+        type: decision
+        comment: "Deletes only when the tag annotation was found. Otherwise the run stops with a comment."
+        conditions:
+          - display: "Tag annotation found"
+            when: "{{ vars.annotation_uuid | length > 0 }}"
+            next: Delete Tag
+        default: Report No Tag
+
+      - name: Delete Tag
+        type: connector
+        comment: "Deletes the tag annotation. This removes the tag from every entity it labels."
+        connector: fortinet-fortindr-cloudv2
+        operation: delete_annotation
+        config: ''
+        params:
+          annotation_uuid: "{{ vars.annotation_uuid }}"
+        ignore_errors: true
+        next: Confirm Removed
+
+      - name: Confirm Removed
+        type: connector
+        comment: "Reads the entity's annotations back, so the comment reports what FortiNDR holds now."
+        connector: fortinet-fortindr-cloudv2
+        operation: retrieve_annotation_for_entities
+        config: ''
+        params:
+          account_uuid: "{{ vars.account_uuid }}"
+          entities:
+            - {entity: "{{ vars.entity }}", entity_type: "{{ vars.entity_type }}"}
+        ignore_errors: true
+        next: Summarize Removed
+
+      - name: Summarize Removed
+        type: set_variable
+        comment: "Comments the outcome on the alert. Confirmed when the entity no longer reads back with the tag value."
+        vars:
+          summary: "FortiNDR annotation: {{ vars.entity }} {% set ns = namespace(n=0) %}{% for e in (vars.steps.Confirm_Removed.data.entity_annotations if (vars.steps.Confirm_Removed is defined and vars.steps.Confirm_Removed.data is defined) else []) %}{% for a in e.annotations %}{% if a.annotation.name == 'tag' and vars.label in a.annotation['values'] %}{% set ns.n = ns.n + 1 %}{% endif %}{% endfor %}{% endfor %}{% if ns.n == 0 %}no longer carries tag '{{ vars.label }}'. The tag annotation was deleted (it is removed from every entity it labelled).{% else %}still carries tag '{{ vars.label }}': FortiNDR did not remove it (see the run's step log).{% endif %}"
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report No Tag
+        type: set_variable
+        comment: "Nothing was removed: the entity does not carry the tag (or its annotations could not be read)."
+        vars:
+          summary: "FortiNDR annotation: {{ vars.entity }} does not carry tag '{{ vars.label }}'. Nothing was removed."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report Missing Input
+        type: set_variable
+        comment: "Nothing was removed: the FortiNDR account UUID, the label or the entity was missing."
+        vars:
+          summary: "FortiNDR annotation removal not run: enter the FortiNDR account UUID and the label (and an entity, or use an alert with a source IP)."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: End
+        type: end
+        comment: "The removal decision is recorded on the alert."

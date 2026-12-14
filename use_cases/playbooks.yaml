@@ -12,7 +12,7 @@
 # "default configuration" sentinel), so the compiled bundle carries no per-appliance ids.
 # Set the FortiNDR Cloud configuration as the connector default on the appliance.
 
-collection: "Sample - Fortinet FortiNDR Cloud v2 Use Cases - 1.2.14"
+collection: "Sample - Fortinet FortiNDR Cloud v2 Use Cases - Investigation - 1.2.15"
 description: >-
   Use-case playbooks for the Fortinet FortiNDR Cloud v2 connector. They run from an alert's
   Execute menu and chain FortiNDR Cloud operations into a sequence an analyst can act on:

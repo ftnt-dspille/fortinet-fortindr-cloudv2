@@ -1,0 +1,1132 @@
+# FortiNDR Cloud v2 use-case playbooks: sensors, posture reporting and hunting.
+#
+# Compiled by use_cases/build.py together with playbooks.yaml (every pb_*.yaml is one collection).
+# Source of truth for the "Sensors and Posture" collection. Never hand-edit the compiled JSON.
+#
+# Every connector step uses the connector's default configuration (config: ''), so the bundle
+# carries no per-appliance ids. Account UUIDs are run inputs, never written here.
+#
+# Operations chained here, and why each one is in the chain, is in use_cases/posture.md.
+
+collection: "Sample - Fortinet FortiNDR Cloud v2 Use Cases - Sensors and Posture - 1.2.15"
+description: >-
+  Sensor-health, posture and hunting playbooks for the Fortinet FortiNDR Cloud v2 connector. Run
+  from an alert's Execute menu they answer the analyst's questions: is my NDR blind on the sensor
+  that reported this alert, how is the detection estate doing, what does FortiNDR's rule behind
+  this alert look like and is it too noisy, which other devices raised the same detection, is the
+  NDR investigation for this alert still open, and does this device talk to AI services. One
+  scheduled playbook raises an alert only when a sensor is unhealthy. Every playbook writes its
+  outcome to the alert as a comment, except the scheduled one, which has no record. Clone before
+  customising: a connector upgrade re-imports sample collections and overwrites local edits.
+visible: true
+tags:
+  - fortinet-fortindr-cloudv2
+  - usecase
+
+playbooks:
+
+  # ---------------------------------------------------------------------------
+  # Health: is my NDR blind on the sensor that reported this alert?
+  # ---------------------------------------------------------------------------
+
+  - name: "Health: NDR Sensor and Telemetry Check"
+    description: "Problem: an analyst is looking at an NDR alert and needs to know whether FortiNDR is still seeing traffic from the sensor that reported it. A silent, paused, disabled or decommissioned sensor is a blind spot: the detections for its network segment stop, and nothing says so. This playbook checks the reporting sensor (or the sensor named in the run input; every sensor when the alert names none): its status flags, the events and packets it produced in the last 24 hours, the account's latest network usage and its most recent sensor change. The verdict is written to the alert as one comment. Read only: nothing in FortiNDR changes. A failed read is reported as a check that did not run, never as a healthy sensor."
+    tag: "#FortiNDR Cloud"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Health: NDR Sensor and Telemetry Check"
+        run_mode: per_record
+        comment: "Execute-menu entry on an alert. Optional sensor override: blank checks the alert's reporting sensor, or every sensor when the alert names none."
+        inputVariables:
+          - {name: sensor_override, label: "Sensor ID to check (blank = the alert's reporting sensor, else all sensors)", formType: text}
+        next: Set Context
+
+      - name: Set Context
+        type: set_variable
+        comment: "Picks the sensor to focus on (run input first, then the alert's reporting sensor, else all sensors) and the 24-hour window the telemetry is read over."
+        vars:
+          focus: "{{ (vars.input.params.sensor_override or vars.input.records[0].reportingDeviceName or '') | trim }}"
+          alert_name: "{{ vars.input.records[0].ruleName or vars.input.records[0].name or 'FortiNDR alert' }}"
+          window_start: "{{ arrow.utcnow().shift(hours=-24).format('YYYY-MM-DDTHH:mm:ss') ~ 'Z' }}"
+          window_end: "{{ arrow.utcnow().format('YYYY-MM-DDTHH:mm:ss') ~ 'Z' }}"
+        next: Get Sensors
+
+      - name: Get Sensors
+        type: connector
+        comment: "The sensor records: disabled, paused and decommissioned flags, location and tags. Narrowed to the focus sensor when there is one."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_sensors
+        config: ''
+        params:
+          sensor_id: "{{ vars.focus }}"
+        ignore_errors: true
+        next: Get Telemetry Events
+
+      - name: Get Telemetry Events
+        type: connector
+        comment: "Event counts per sensor per hour over the last 24 hours. Grouped by sensor, so a sensor with no rows has sent no telemetry in the window."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_telemetry_events
+        config: ''
+        params:
+          sensor_id: "{{ vars.focus }}"
+          interval: "Hour"
+          start_date: "{{ vars.window_start }}"
+          end_date: "{{ vars.window_end }}"
+          group_by: "Sensor ID"
+        ignore_errors: true
+        next: Get Telemetry Packetstats
+
+      - name: Get Telemetry Packetstats
+        type: connector
+        comment: "Packet counters per sensor per hour over the same window: a second, independent signal that traffic reached the sensor."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_telemetry_packetstats
+        config: ''
+        params:
+          sensor_id: "{{ vars.focus }}"
+          interval: "Hour"
+          start_date: "{{ vars.window_start }}"
+          end_date: "{{ vars.window_end }}"
+          group_by: "Sensor ID"
+        ignore_errors: true
+        next: Get Account Bandwidth
+
+      - name: Get Account Bandwidth
+        type: connector
+        comment: "Account-level network usage for the latest day. The account code comes from the sensor record; with no sensor record there is nothing to ask for."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_telemetry_bandwidth
+        config: ''
+        params:
+          account_code: "{{ vars.steps.Get_Sensors.data.sensors[0].account_code if (vars.steps.Get_Sensors is defined and vars.steps.Get_Sensors.data is defined and vars.steps.Get_Sensors.data.sensors) else '' }}"
+          interval: "Day"
+          limit: 2
+        ignore_errors: true
+        next: Get Sensor History
+
+      - name: Get Sensor History
+        type: connector
+        comment: "The latest provisioning or configuration change recorded for the focus sensor, so a sensor that went dark after a change is explained."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_sensor_history
+        config: ''
+        params:
+          sensor_id: "{{ vars.focus }}"
+          sort_order: "desc"
+          limit: "5"
+        ignore_errors: true
+        next: Check Lookups
+
+      - name: Check Lookups
+        type: set_variable
+        comment: "Records whether the sensor list and the telemetry read came back. A failed read is not a silent sensor: it stops the verdict."
+        vars:
+          sensors_ok: "{{ 'yes' if (vars.steps.Get_Sensors is defined and vars.steps.Get_Sensors.data is defined and vars.steps.Get_Sensors.data.sensors is defined) else 'no' }}"
+          telemetry_ok: "{{ 'yes' if (vars.steps.Get_Telemetry_Events is defined and vars.steps.Get_Telemetry_Events.data is defined and vars.steps.Get_Telemetry_Events.data.data is defined) else 'no' }}"
+        next: Lookups Readable
+
+      - name: Lookups Readable
+        type: decision
+        comment: "Both reads must have come back before the verdict means anything. Otherwise the alert says the check did not run."
+        conditions:
+          - display: "Sensor list and telemetry read"
+            when: "{{ vars.sensors_ok == 'yes' and vars.telemetry_ok == 'yes' }}"
+            next: Assess Sensors
+        default: Report Lookup Failed
+
+      - name: Assess Sensors
+        type: set_variable
+        comment: "Per sensor: a disabled, paused or decommissioned flag, zero telemetry in the window, or a focus sensor FortiNDR does not know counts as a problem. Also builds the per-sensor report and the two context lines."
+        vars:
+          unhealthy: |-
+            {% set sens = vars.steps.Get_Sensors.data.sensors if (vars.steps.Get_Sensors is defined and vars.steps.Get_Sensors.data is defined and vars.steps.Get_Sensors.data.sensors is defined) else [] %}{% set tel = vars.steps.Get_Telemetry_Events.data.data if (vars.steps.Get_Telemetry_Events is defined and vars.steps.Get_Telemetry_Events.data is defined and vars.steps.Get_Telemetry_Events.data.data is defined) else [] %}{% set ns = namespace(bad=0) %}{% if vars.focus and (sens | length) == 0 %}{% set ns.bad = 1 %}{% endif %}{% for s in sens %}{% set t = namespace(n=0) %}{% for r in tel %}{% if r[2] == s.sensor_id %}{% set t.n = t.n + (r[1] or 0) %}{% endif %}{% endfor %}{% if s.disabled or s.paused or s.decommissioned or t.n == 0 %}{% set ns.bad = ns.bad + 1 %}{% endif %}{% endfor %}{{ ns.bad }}
+          report: |-
+            {% set sens = vars.steps.Get_Sensors.data.sensors if (vars.steps.Get_Sensors is defined and vars.steps.Get_Sensors.data is defined and vars.steps.Get_Sensors.data.sensors is defined) else [] %}{% set tel = vars.steps.Get_Telemetry_Events.data.data if (vars.steps.Get_Telemetry_Events is defined and vars.steps.Get_Telemetry_Events.data is defined and vars.steps.Get_Telemetry_Events.data.data is defined) else [] %}{% set pkt = vars.steps.Get_Telemetry_Packetstats.data.data if (vars.steps.Get_Telemetry_Packetstats is defined and vars.steps.Get_Telemetry_Packetstats.data is defined and vars.steps.Get_Telemetry_Packetstats.data.data is defined) else [] %}{% if vars.focus and (sens | length) == 0 %}- {{ vars.focus }}: not known to FortiNDR. UNHEALTHY.
+            {% endif %}{% for s in sens %}{% set t = namespace(n=0) %}{% for r in tel %}{% if r[2] == s.sensor_id %}{% set t.n = t.n + (r[1] or 0) %}{% endif %}{% endfor %}{% set p = namespace(n=0) %}{% for q in pkt %}{% if q.sensor_id == s.sensor_id %}{% set p.n = p.n + (q.rx_packets or 0) %}{% endif %}{% endfor %}{% set f = namespace(txt='') %}{% if s.disabled %}{% set f.txt = f.txt ~ ' DISABLED' %}{% endif %}{% if s.paused %}{% set f.txt = f.txt ~ ' PAUSED' %}{% endif %}{% if s.decommissioned %}{% set f.txt = f.txt ~ ' DECOMMISSIONED' %}{% endif %}{% if t.n == 0 %}{% set f.txt = f.txt ~ ' NO TELEMETRY' %}{% endif %}- {{ s.sensor_id }}{{ ' (' ~ s.city ~ ')' if s.city else '' }}: {{ ('UNHEALTHY:' ~ f.txt) if f.txt else 'ok' }}. {{ t.n }} events and {{ p.n }} rx packets in the last 24 hours.
+            {% endfor %}
+          bandwidth_line: |-
+            {% set bw = vars.steps.Get_Account_Bandwidth.data.network_usage if (vars.steps.Get_Account_Bandwidth is defined and vars.steps.Get_Account_Bandwidth.data is defined and vars.steps.Get_Account_Bandwidth.data.network_usage is defined) else [] %}{% if bw %}Account network usage, latest day: 95th percentile {{ bw[0].percentile_bps }} bps ({{ bw[0].timestamp }}).{% else %}Account network usage: none returned for this account code.{% endif %}
+          history_line: |-
+            {% set hist = vars.steps.Get_Sensor_History.data.histories if (vars.steps.Get_Sensor_History is defined and vars.steps.Get_Sensor_History.data is defined and vars.steps.Get_Sensor_History.data.histories is defined) else [] %}{% if hist %}Latest sensor change: {{ hist[0].action }} on {{ hist[0].sensor_id }} at {{ hist[0].timestamp }} ({{ hist[0].comment }}).{% else %}Sensor history: no change recorded.{% endif %}
+        next: Summarize Health
+
+      - name: Summarize Health
+        type: set_variable
+        comment: "Writes the verdict, the per-sensor lines and the two context lines to the alert as one comment."
+        vars:
+          summary: |-
+            FortiNDR sensor check for {{ vars.focus or 'all sensors' }} (alert: {{ vars.alert_name }}), last 24 hours.
+            {% if vars.unhealthy | int > 0 %}VERDICT: {{ vars.unhealthy }} problem(s). FortiNDR may be blind on the sensor(s) marked UNHEALTHY below.{% else %}VERDICT: every checked sensor is reporting telemetry.{% endif %}
+            {{ vars.report }}{{ vars.bandwidth_line }}
+            {{ vars.history_line }}
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report Lookup Failed
+        type: set_variable
+        comment: "The sensor list or the telemetry read failed, so there is no verdict. The alert says so, rather than reporting a sensor healthy or blind."
+        vars:
+          summary: "FortiNDR sensor check not completed for {{ vars.focus or 'all sensors' }} (alert: {{ vars.alert_name }}): the sensor list or the telemetry read failed. Check the connector and run it again."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: End
+        type: end
+        comment: "The check is recorded on the alert."
+
+  # ---------------------------------------------------------------------------
+  # Health (scheduled): alert only when a sensor is unhealthy
+  # ---------------------------------------------------------------------------
+
+  - name: "Health: Scheduled NDR Sensor Check"
+    description: "Problem: nobody is looking at FortiNDR at 3 a.m., and a sensor that stops sending telemetry only shows up when an analyst notices missing detections. This playbook has no record and no input, so it can be scheduled. It reads every sensor's flags and the last 24 hours of telemetry. A healthy tenant creates nothing. An unhealthy one raises one alert in the alerts module, with severity High when a sensor is disabled, paused or decommissioned and Medium when a sensor has gone silent, and the per-sensor report as its description. A failed read creates nothing and ends with the failure recorded in the run."
+    tag: "#FortiNDR Cloud"
+    steps:
+      - name: Start
+        type: start
+        comment: "Scheduled or designer-run entry: no record and no input. Schedule it to run daily on the box."
+        next: Set Window
+
+      - name: Set Window
+        type: set_variable
+        comment: "The 24-hour window the telemetry is read over."
+        vars:
+          window_start: "{{ arrow.utcnow().shift(hours=-24).format('YYYY-MM-DDTHH:mm:ss') ~ 'Z' }}"
+          window_end: "{{ arrow.utcnow().format('YYYY-MM-DDTHH:mm:ss') ~ 'Z' }}"
+        next: Get Sensors
+
+      - name: Get Sensors
+        type: connector
+        comment: "Every sensor's record: disabled, paused and decommissioned flags."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_sensors
+        config: ''
+        ignore_errors: true
+        next: Get Telemetry Events
+
+      - name: Get Telemetry Events
+        type: connector
+        comment: "Event counts per sensor per hour over the last 24 hours, grouped by sensor."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_telemetry_events
+        config: ''
+        params:
+          interval: "Hour"
+          start_date: "{{ vars.window_start }}"
+          end_date: "{{ vars.window_end }}"
+          group_by: "Sensor ID"
+        ignore_errors: true
+        next: Check Lookups
+
+      - name: Check Lookups
+        type: set_variable
+        comment: "Whether the sensor list and the telemetry read came back. A failed read creates no alert."
+        vars:
+          sensors_ok: "{{ 'yes' if (vars.steps.Get_Sensors is defined and vars.steps.Get_Sensors.data is defined and vars.steps.Get_Sensors.data.sensors is defined) else 'no' }}"
+          telemetry_ok: "{{ 'yes' if (vars.steps.Get_Telemetry_Events is defined and vars.steps.Get_Telemetry_Events.data is defined and vars.steps.Get_Telemetry_Events.data.data is defined) else 'no' }}"
+        next: Lookups Readable
+
+      - name: Lookups Readable
+        type: decision
+        comment: "Only a complete read can say a sensor is unhealthy. A failed read goes to the recorded-failure branch."
+        conditions:
+          - display: "Sensor list and telemetry read"
+            when: "{{ vars.sensors_ok == 'yes' and vars.telemetry_ok == 'yes' }}"
+            next: Assess Sensors
+        default: Report Lookup Failed
+
+      - name: Assess Sensors
+        type: set_variable
+        comment: "Counts the problems, picks the alert severity (High for a disabled, paused or decommissioned sensor, else Medium) and builds the per-sensor report used as the alert description."
+        vars:
+          unhealthy: |-
+            {% set sens = vars.steps.Get_Sensors.data.sensors if (vars.steps.Get_Sensors is defined and vars.steps.Get_Sensors.data is defined and vars.steps.Get_Sensors.data.sensors is defined) else [] %}{% set tel = vars.steps.Get_Telemetry_Events.data.data if (vars.steps.Get_Telemetry_Events is defined and vars.steps.Get_Telemetry_Events.data is defined and vars.steps.Get_Telemetry_Events.data.data is defined) else [] %}{% set ns = namespace(bad=0) %}{% for s in sens %}{% set t = namespace(n=0) %}{% for r in tel %}{% if r[2] == s.sensor_id %}{% set t.n = t.n + (r[1] or 0) %}{% endif %}{% endfor %}{% if s.disabled or s.paused or s.decommissioned or t.n == 0 %}{% set ns.bad = ns.bad + 1 %}{% endif %}{% endfor %}{{ ns.bad }}
+          severity: |-
+            {% set sens = vars.steps.Get_Sensors.data.sensors if (vars.steps.Get_Sensors is defined and vars.steps.Get_Sensors.data is defined and vars.steps.Get_Sensors.data.sensors is defined) else [] %}{% set ns = namespace(hard=0) %}{% for s in sens %}{% if s.disabled or s.paused or s.decommissioned %}{% set ns.hard = 1 %}{% endif %}{% endfor %}{{ 'High' if ns.hard else 'Medium' }}
+          report: |-
+            {% set sens = vars.steps.Get_Sensors.data.sensors if (vars.steps.Get_Sensors is defined and vars.steps.Get_Sensors.data is defined and vars.steps.Get_Sensors.data.sensors is defined) else [] %}{% set tel = vars.steps.Get_Telemetry_Events.data.data if (vars.steps.Get_Telemetry_Events is defined and vars.steps.Get_Telemetry_Events.data is defined and vars.steps.Get_Telemetry_Events.data.data is defined) else [] %}{% for s in sens %}{% set t = namespace(n=0) %}{% for r in tel %}{% if r[2] == s.sensor_id %}{% set t.n = t.n + (r[1] or 0) %}{% endif %}{% endfor %}{% set f = namespace(txt='') %}{% if s.disabled %}{% set f.txt = f.txt ~ ' DISABLED' %}{% endif %}{% if s.paused %}{% set f.txt = f.txt ~ ' PAUSED' %}{% endif %}{% if s.decommissioned %}{% set f.txt = f.txt ~ ' DECOMMISSIONED' %}{% endif %}{% if t.n == 0 %}{% set f.txt = f.txt ~ ' NO TELEMETRY' %}{% endif %}- {{ s.sensor_id }}: {{ ('UNHEALTHY:' ~ f.txt) if f.txt else 'ok' }}. {{ t.n }} events in the last 24 hours.
+            {% endfor %}
+        next: Unhealthy Sensors
+
+      - name: Unhealthy Sensors
+        type: decision
+        comment: "Any problem raises the alert. A healthy tenant goes to the healthy branch and nothing is created."
+        conditions:
+          - display: "At least one sensor is unhealthy"
+            when: "{{ vars.unhealthy | int > 0 }}"
+            next: Alert Severity
+        default: Report Healthy
+
+      - name: Alert Severity
+        type: decision
+        comment: "High when a sensor is disabled, paused or decommissioned; Medium when a sensor has only gone silent. The severity is a literal on each create step, because a Jinja-computed picklist value is not resolved to the Severity picklist on the box."
+        conditions:
+          - display: "A sensor is disabled, paused or decommissioned"
+            when: "{{ vars.severity == 'High' }}"
+            next: Create High Alert
+        default: Create Medium Alert
+
+      - name: Create High Alert
+        type: create_record
+        comment: "Raises one High alert in the alerts module for the problems found, with the per-sensor report as the description."
+        module: alerts
+        fields:
+          name: "FortiNDR sensor health: {{ vars.unhealthy }} problem(s) detected"
+          severity: High
+          description: "{{ vars.report }}"
+          source: "FortiNDR sensor health check"
+        next: End
+
+      - name: Create Medium Alert
+        type: create_record
+        comment: "Raises one Medium alert in the alerts module: the sensor problem is silence (no telemetry), not a disabled or decommissioned sensor."
+        module: alerts
+        fields:
+          name: "FortiNDR sensor health: {{ vars.unhealthy }} problem(s) detected"
+          severity: Medium
+          description: "{{ vars.report }}"
+          source: "FortiNDR sensor health check"
+        next: End
+
+      - name: Report Healthy
+        type: set_variable
+        comment: "Every checked sensor is reporting telemetry and none is flagged. No alert is created; the run output records the verdict."
+        vars:
+          summary: "FortiNDR scheduled sensor check: every sensor is reporting telemetry in the last 24 hours. No alert created."
+        next: End
+
+      - name: Report Lookup Failed
+        type: set_variable
+        comment: "The sensor list or the telemetry read failed. No alert is created, so a broken connector never looks like a healthy tenant; the run output records the failure."
+        vars:
+          summary: "FortiNDR scheduled sensor check not completed: the sensor list or the telemetry read failed. No alert created. Check the connector."
+        next: End
+
+      - name: End
+        type: end
+        comment: "The run ends. An alert exists only when a sensor was unhealthy."
+
+  # ---------------------------------------------------------------------------
+  # Report: NDR detection posture summary
+  # ---------------------------------------------------------------------------
+
+  - name: "Report: NDR Detection Posture Summary"
+    description: "Problem: a manager or an analyst wants to know how the NDR detection estate is doing without opening FortiNDR: how many detections are active, how much detected activity is being resolved, which rules raise the most detections, and how many events those rules produced. This playbook reads the account's active and detected/resolved counts, the three rules with the most detections and their event counts, then writes one comment on the alert it was started from. Read only. The account UUID is the run input."
+    tag: "#FortiNDR Cloud"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Report: NDR Detection Posture Summary"
+        run_mode: per_record
+        comment: "Execute-menu entry on an alert. Asks for the FortiNDR account UUID; the counts are for that account."
+        inputVariables:
+          - {name: account_uuid, label: "FortiNDR account UUID", formType: text}
+        next: Set Context
+
+      - name: Set Context
+        type: set_variable
+        comment: "Reads the account UUID from the run input and the alert name for the comment."
+        vars:
+          account_uuid: "{{ (vars.input.params.account_uuid or '') | trim }}"
+          alert_name: "{{ vars.input.records[0].ruleName or vars.input.records[0].name or 'FortiNDR alert' }}"
+        next: Have Account
+
+      - name: Have Account
+        type: decision
+        comment: "Without an account UUID there are no counts to read; the alert says so and the run stops."
+        conditions:
+          - display: "Account UUID entered"
+            when: "{{ vars.account_uuid | length > 0 }}"
+            next: Active Counts
+        default: Report Missing Input
+
+      - name: Active Counts
+        type: connector
+        comment: "The daily series of active detections for the account."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_active_detection_counts
+        config: ''
+        params:
+          account_uuid: "{{ vars.account_uuid }}"
+        ignore_errors: true
+        next: Resolved Counts
+
+      - name: Resolved Counts
+        type: connector
+        comment: "The daily series of detections by status (active and resolved), for the resolved ratio."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_detected_resolved_counts
+        config: ''
+        params:
+          account_uuid: "{{ vars.account_uuid }}"
+        ignore_errors: true
+        next: Top Rules
+
+      - name: Top Rules
+        type: connector
+        comment: "The three detection rules with the most detections, most detections first."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_detection_rules
+        config: ''
+        params:
+          sort_by: "Detections"
+          sort_order: "Descending"
+          limit: 3
+        ignore_errors: true
+        next: Rule Events 1
+
+      - name: Rule Events 1
+        type: connector
+        when: "{{ vars.steps.Top_Rules is defined and vars.steps.Top_Rules.data is defined and vars.steps.Top_Rules.data.rules is defined and vars.steps.Top_Rules.data.rules | length >= 1 }}"
+        comment: "Event counts for the first top rule. Skipped when no rule came back."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_rule_event_counts
+        config: ''
+        params:
+          rule_uuid: "{{ vars.steps.Top_Rules.data.rules[0].uuid }}"
+        ignore_errors: true
+        next: Rule Events 2
+
+      - name: Rule Events 2
+        type: connector
+        when: "{{ vars.steps.Top_Rules is defined and vars.steps.Top_Rules.data is defined and vars.steps.Top_Rules.data.rules is defined and vars.steps.Top_Rules.data.rules | length >= 2 }}"
+        comment: "Event counts for the second top rule. Skipped when fewer than two rules came back."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_rule_event_counts
+        config: ''
+        params:
+          rule_uuid: "{{ vars.steps.Top_Rules.data.rules[1].uuid }}"
+        ignore_errors: true
+        next: Rule Events 3
+
+      - name: Rule Events 3
+        type: connector
+        when: "{{ vars.steps.Top_Rules is defined and vars.steps.Top_Rules.data is defined and vars.steps.Top_Rules.data.rules is defined and vars.steps.Top_Rules.data.rules | length >= 3 }}"
+        comment: "Event counts for the third top rule. Skipped when fewer than three rules came back."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_rule_event_counts
+        config: ''
+        params:
+          rule_uuid: "{{ vars.steps.Top_Rules.data.rules[2].uuid }}"
+        ignore_errors: true
+        next: Summarize Posture
+
+      - name: Summarize Posture
+        type: set_variable
+        comment: "Builds the posture comment: latest active count, the resolved ratio on the latest day, and each top rule with its enabled state and event total. A read that failed is named as failed."
+        vars:
+          summary: |-
+            FortiNDR detection posture for the account (alert: {{ vars.alert_name }}).
+            Active detections, latest point: {% set act = vars.steps.Active_Counts.data.active_detection_counts if (vars.steps.Active_Counts is defined and vars.steps.Active_Counts.data is defined and vars.steps.Active_Counts.data.active_detection_counts is defined) else [] %}{% if act %}{{ (act | sort(attribute='timestamp') | last).count }} (as of {{ (act | sort(attribute='timestamp') | last).timestamp[:10] }}){% else %}count not returned{% endif %}.
+            Resolved ratio: {% set rc = vars.steps.Resolved_Counts.data.detected_resolved_counts if (vars.steps.Resolved_Counts is defined and vars.steps.Resolved_Counts.data is defined and vars.steps.Resolved_Counts.data.detected_resolved_counts is defined) else [] %}{% if rc %}{% set last_ts = rc | map(attribute='timestamp') | sort | last %}{% set res = namespace(r=0, a=0) %}{% for x in rc if x.timestamp == last_ts %}{% if x.status == 'resolved' %}{% set res.r = res.r + (x.count or 0) %}{% elif x.status == 'active' %}{% set res.a = res.a + (x.count or 0) %}{% endif %}{% endfor %}{% if (res.r + res.a) > 0 %}{{ res.r }} resolved and {{ res.a }} still active on {{ last_ts[:10] }}, {{ (100 * res.r / (res.r + res.a)) | round(1) }}% resolved.{% else %}no detections on {{ last_ts[:10] }}.{% endif %}{% else %}counts not returned.{% endif %}
+            Top rules by detections:{% set rules = vars.steps.Top_Rules.data.rules if (vars.steps.Top_Rules is defined and vars.steps.Top_Rules.data is defined and vars.steps.Top_Rules.data.rules is defined) else [] %}{% if not rules %} none returned.{% endif %}
+            {% set ix = namespace(i=0) %}{% for rr in rules %}{% set ix.i = ix.i + 1 %}{{ ix.i }}. {{ rr.name }} ({{ rr.severity }}, {{ 'enabled' if rr.enabled else 'disabled' }}){% if ix.i == 1 %}{% set ev = vars.steps.Rule_Events_1 %}{% elif ix.i == 2 %}{% set ev = vars.steps.Rule_Events_2 %}{% else %}{% set ev = vars.steps.Rule_Events_3 %}{% endif %}{% if ev is defined and ev.data is defined and ev.data.event_counts is defined and ev.data.event_counts %}: {{ ev.data.event_counts | sum(attribute='count') }} events in the returned window.{% else %}: no event counts returned.{% endif %}
+            {% endfor %}
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report Missing Input
+        type: set_variable
+        comment: "No posture was read: the run had no account UUID."
+        vars:
+          summary: "FortiNDR posture report not run: no FortiNDR account UUID was entered. Run it again with the account UUID."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: End
+        type: end
+        comment: "The posture is recorded on the alert."
+
+  # ---------------------------------------------------------------------------
+  # Review: keep, tune or disable the detection rule behind an alert
+  # ---------------------------------------------------------------------------
+
+  - name: "Review: Detection Rule from Alert (Keep, Tune or Disable)"
+    description: "Problem: an NDR alert is noisy or wrong and the analyst has to decide whether the detection rule behind it should stay on. This playbook resolves the rule from the alert (or from the rule UUID in the run input), reads its details, its event and device counts and its five most recent events, posts that review on the alert, then asks the analyst to keep or disable it. Keep changes nothing. Disable turns the rule off in FortiNDR, and the companion playbook Review: Re-enable Detection Rule turns it back on. The rule is never changed without that explicit decision."
+    tag: "#FortiNDR Cloud"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Review: Detection Rule from Alert"
+        run_mode: per_record
+        comment: "Execute-menu entry on an alert. Optional rule UUID override: blank reviews the rule that raised the alert."
+        inputVariables:
+          - {name: rule_override, label: "Rule UUID to review (blank = the rule that raised this alert)", formType: text}
+        next: Set Context
+
+      - name: Set Context
+        type: set_variable
+        comment: "Resolves the rule: the run input first, then the rule UUID the FortiNDR detection carries in the alert's source data."
+        vars:
+          rule_uuid: "{{ (vars.input.params.rule_override or ((vars.input.records[0].sourcedata or '{}') | from_json).rule_uuid or '') | trim }}"
+          rule_name: "{{ vars.input.records[0].ruleName or 'detection rule' }}"
+          alert_name: "{{ vars.input.records[0].name or 'FortiNDR alert' }}"
+        next: Have Rule
+
+      - name: Have Rule
+        type: decision
+        comment: "Without a rule UUID there is no rule to review; the alert says so and the run stops."
+        conditions:
+          - display: "Rule UUID resolved"
+            when: "{{ vars.rule_uuid | length > 0 }}"
+            next: Rule Details
+        default: Report No Rule
+
+      - name: Rule Details
+        type: connector
+        comment: "The rule itself: name, severity, confidence, category, enabled state, description and query."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_detection_rule_details
+        config: ''
+        params:
+          rule_uuid: "{{ vars.rule_uuid }}"
+        ignore_errors: true
+        next: Rule Event Counts
+
+      - name: Rule Event Counts
+        type: connector
+        comment: "How many events the rule matched over the returned window: is it firing on real traffic or noise?"
+        connector: fortinet-fortindr-cloudv2
+        operation: get_rule_event_counts
+        config: ''
+        params:
+          rule_uuid: "{{ vars.rule_uuid }}"
+        ignore_errors: true
+        next: Rule Device Counts
+
+      - name: Rule Device Counts
+        type: connector
+        comment: "How many devices the rule matched over the returned window: one noisy device, or a spread across the network?"
+        connector: fortinet-fortindr-cloudv2
+        operation: get_rule_device_counts
+        config: ''
+        params:
+          rule_uuid: "{{ vars.rule_uuid }}"
+        ignore_errors: true
+        next: Recent Events
+
+      - name: Recent Events
+        type: connector
+        comment: "The five most recent events the rule matched, a sample to judge whether the matches are real."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_detection_rule_events
+        config: ''
+        params:
+          rule_uuid: "{{ vars.rule_uuid }}"
+          limit: 5
+        ignore_errors: true
+        next: Post Review
+
+      - name: Post Review
+        type: set_variable
+        comment: "Posts the rule facts and the counts to the alert before the decision, so the analyst decides on what the comment shows."
+        vars:
+          summary: |-
+            FortiNDR rule review for alert {{ vars.alert_name }}.
+            Rule: {% if vars.steps.Rule_Details is defined and vars.steps.Rule_Details.data is defined and vars.steps.Rule_Details.data.rule is defined %}{{ vars.steps.Rule_Details.data.rule.name }} (severity {{ vars.steps.Rule_Details.data.rule.severity }}, confidence {{ vars.steps.Rule_Details.data.rule.confidence }}, category {{ vars.steps.Rule_Details.data.rule.category }}, {{ 'enabled' if vars.steps.Rule_Details.data.rule.enabled else 'disabled' }}), uuid {{ vars.rule_uuid }}.{% else %}details not returned, uuid {{ vars.rule_uuid }}.{% endif %}
+            Matches: {% if vars.steps.Rule_Event_Counts is defined and vars.steps.Rule_Event_Counts.data is defined and vars.steps.Rule_Event_Counts.data.event_counts is defined and vars.steps.Rule_Event_Counts.data.event_counts %}{{ vars.steps.Rule_Event_Counts.data.event_counts | sum(attribute='count') }} events over the returned window{% else %}no event counts returned{% endif %}; {% if vars.steps.Rule_Device_Counts is defined and vars.steps.Rule_Device_Counts.data is defined and vars.steps.Rule_Device_Counts.data.device_counts is defined and vars.steps.Rule_Device_Counts.data.device_counts %}{{ vars.steps.Rule_Device_Counts.data.device_counts | sum(attribute='count') }} device hits over the returned window{% else %}no device counts returned{% endif %}.
+            Recent events returned: {% if vars.steps.Recent_Events is defined and vars.steps.Recent_Events.data is defined and vars.steps.Recent_Events.data.events is defined %}{{ vars.steps.Recent_Events.data.events | length }}{% else %}lookup failed{% endif %}.
+            The analyst now chooses Keep or Disable.
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: Keep or Disable
+
+      - name: Keep or Disable
+        type: manual_input
+        comment: "The analyst's decision. Keep changes nothing. Disable turns the rule off in FortiNDR."
+        title: "Keep or disable the detection rule?"
+        description: "Review the rule facts and counts posted on the alert, then choose. Disable turns the rule off in FortiNDR until it is re-enabled."
+        options:
+          - display: Keep
+            primary: true
+            next: Keep Note
+          - display: Disable
+            next: Disable Rule
+
+      - name: Keep Note
+        type: set_variable
+        comment: "The analyst kept the rule. Recorded on the alert; FortiNDR is not touched."
+        vars:
+          summary: "FortiNDR rule review decision: KEEP. Rule {{ vars.steps.Rule_Details.data.rule.name if (vars.steps.Rule_Details is defined and vars.steps.Rule_Details.data is defined and vars.steps.Rule_Details.data.rule is defined) else vars.rule_name }} stays enabled in FortiNDR; no change made."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Disable Rule
+        type: connector
+        comment: "The analyst chose to disable the rule. Turns the rule off in FortiNDR. Not wrapped in ignore_errors: a failure must stop the run, not be recorded as done."
+        connector: fortinet-fortindr-cloudv2
+        operation: disable_rule
+        config: ''
+        params:
+          rule_uuid: "{{ vars.rule_uuid }}"
+        next: Disabled Note
+
+      - name: Disabled Note
+        type: set_variable
+        comment: "Records the disable on the alert and how to undo it."
+        vars:
+          summary: "FortiNDR rule review decision: DISABLE. Rule {{ vars.steps.Rule_Details.data.rule.name if (vars.steps.Rule_Details is defined and vars.steps.Rule_Details.data is defined and vars.steps.Rule_Details.data.rule is defined) else vars.rule_name }} ({{ vars.rule_uuid }}) is now disabled in FortiNDR. To turn it back on, run Review: Re-enable Detection Rule on this alert."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report No Rule
+        type: set_variable
+        comment: "The alert carries no rule UUID and none was entered, so there was nothing to review."
+        vars:
+          summary: "FortiNDR rule review not run: no rule UUID on this alert and none entered."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: End
+        type: end
+        comment: "The review is recorded on the alert."
+
+  # ---------------------------------------------------------------------------
+  # Review (companion): re-enable a detection rule disabled by the review
+  # ---------------------------------------------------------------------------
+
+  - name: "Review: Re-enable Detection Rule"
+    description: "Problem: a detection rule was disabled in review and the analyst now needs it back on. This is the companion to Review: Detection Rule from Alert. It re-enables the rule behind the alert (or the rule UUID in the run input) in FortiNDR and records the change on the alert. It is the only path that turns a rule on from SOAR."
+    tag: "#FortiNDR Cloud"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Review: Re-enable Detection Rule"
+        run_mode: per_record
+        comment: "Execute-menu entry on an alert. Optional rule UUID override: blank re-enables the rule that raised the alert."
+        inputVariables:
+          - {name: rule_override, label: "Rule UUID to re-enable (blank = the rule that raised this alert)", formType: text}
+        next: Set Context
+
+      - name: Set Context
+        type: set_variable
+        comment: "Resolves the rule: the run input first, then the rule UUID in the alert's source data."
+        vars:
+          rule_uuid: "{{ (vars.input.params.rule_override or ((vars.input.records[0].sourcedata or '{}') | from_json).rule_uuid or '') | trim }}"
+          rule_name: "{{ vars.input.records[0].ruleName or 'detection rule' }}"
+        next: Have Rule
+
+      - name: Have Rule
+        type: decision
+        comment: "Without a rule UUID there is nothing to re-enable; the alert says so and the run stops."
+        conditions:
+          - display: "Rule UUID resolved"
+            when: "{{ vars.rule_uuid | length > 0 }}"
+            next: Rule Before Enable
+        default: Report No Rule
+
+      - name: Rule Before Enable
+        type: connector
+        comment: "Reads the rule's current state and name first, so the comment says what was changed. Read only."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_detection_rule_details
+        config: ''
+        params:
+          rule_uuid: "{{ vars.rule_uuid }}"
+        ignore_errors: true
+        next: Enable Rule
+
+      - name: Enable Rule
+        type: connector
+        comment: "Turns the rule back on in FortiNDR. Not wrapped in ignore_errors: a failure must stop the run, not be recorded as done."
+        connector: fortinet-fortindr-cloudv2
+        operation: enable_rule
+        config: ''
+        params:
+          rule_uuid: "{{ vars.rule_uuid }}"
+        next: Enabled Note
+
+      - name: Enabled Note
+        type: set_variable
+        comment: "Records the re-enable on the alert."
+        vars:
+          summary: "FortiNDR rule review: rule {{ vars.steps.Rule_Before_Enable.data.rule.name if (vars.steps.Rule_Before_Enable is defined and vars.steps.Rule_Before_Enable.data is defined and vars.steps.Rule_Before_Enable.data.rule is defined) else vars.rule_name }} ({{ vars.rule_uuid }}) is enabled in FortiNDR. It was {{ 'enabled' if (vars.steps.Rule_Before_Enable is defined and vars.steps.Rule_Before_Enable.data is defined and vars.steps.Rule_Before_Enable.data.rule is defined and vars.steps.Rule_Before_Enable.data.rule.enabled) else 'disabled (or its state was not read)' }} before this run."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report No Rule
+        type: set_variable
+        comment: "The alert carries no rule UUID and none was entered, so nothing was re-enabled."
+        vars:
+          summary: "FortiNDR rule re-enable not run: no rule UUID on this alert and none entered."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: End
+        type: end
+        comment: "The re-enable is recorded on the alert."
+
+  # ---------------------------------------------------------------------------
+  # Hunt: which other devices raised the same detection?
+  # ---------------------------------------------------------------------------
+
+  - name: "Hunt: Devices That Triggered the Same Detection"
+    description: "Problem: one device raised an NDR detection, and the analyst needs to know whether it is an isolated case or part of a wider pattern: which other devices FortiNDR flagged with the same rule. This playbook lists the devices that raised the alert's rule, looks up the identity (hostname and MAC) of the first three, opens a FortiNDR investigation with a pivot query on those devices, adds a note listing them, and comments the result on the alert. The investigation is named 'SOAR hunt: <alert> [alert <id> <stamp>]', unique per run (FortiNDR refuses a duplicate name, even after a close), so Investigation: Close Out and Report can find it by the alert id. The FortiNDR account UUID is the run input."
+    tag: "#FortiNDR Cloud"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Hunt: Devices That Triggered the Same Detection"
+        run_mode: per_record
+        comment: "Execute-menu entry on an alert. Asks for the FortiNDR account UUID, which the investigation API needs."
+        inputVariables:
+          - {name: account_uuid, label: "FortiNDR account UUID", formType: text}
+        next: Set Context
+
+      - name: Set Context
+        type: set_variable
+        comment: "Reads the account UUID from the run input, the rule UUID and name from the alert, and a per-run stamp: FortiNDR investigation names must be unique, even after an investigation is closed."
+        vars:
+          account_uuid: "{{ (vars.input.params.account_uuid or '') | trim }}"
+          rule_uuid: "{{ ((vars.input.records[0].sourcedata or '{}') | from_json).rule_uuid or '' }}"
+          rule_name: "{{ vars.input.records[0].ruleName or 'detection rule' }}"
+          alert_name: "{{ vars.input.records[0].ruleName or vars.input.records[0].name or 'FortiNDR alert' }}"
+          alert_id: "{{ vars.input.records[0].id }}"
+          stamp: "{{ arrow.utcnow().format('YYYYMMDDHHmmss') }}"
+        next: Have Rule
+
+      - name: Have Rule
+        type: decision
+        comment: "Needs both the rule UUID (from the alert) and the account UUID (run input). Otherwise the alert says why nothing ran."
+        conditions:
+          - display: "Rule UUID and account UUID present"
+            when: "{{ vars.rule_uuid | length > 0 and vars.account_uuid | length > 0 }}"
+            next: Same Detections
+        default: Report Missing Input
+
+      - name: Same Detections
+        type: connector
+        comment: "The detections of this rule, across devices (latest 50). The devices in these detections are the ones that raised the same detection."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_detections
+        config: ''
+        params:
+          rule_uuid: "{{ vars.rule_uuid }}"
+          limit: 50
+        ignore_errors: true
+        next: Have Devices
+
+      - name: Have Devices
+        type: decision
+        comment: "No device means no other device raised this detection in the window; the alert says so and no investigation is opened."
+        conditions:
+          - display: "At least one device raised the rule"
+            when: "{{ vars.steps.Same_Detections is defined and vars.steps.Same_Detections.data is defined and vars.steps.Same_Detections.data.detections is defined and (vars.steps.Same_Detections.data.detections | map(attribute='device_ip') | select | unique | list | length) > 0 }}"
+            next: Track Device 1
+        default: Report No Devices
+
+      - name: Track Device 1
+        type: connector
+        comment: "Identity of the first device that raised the rule: hostname and MAC from the DHCP and MAC history."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_entity_tracking
+        config: ''
+        params:
+          entity_type: "IP Address"
+          entity_value: "{{ (vars.steps.Same_Detections.data.detections | map(attribute='device_ip') | select | unique | list)[0] }}"
+          limit: 5
+        ignore_errors: true
+        next: Track Device 2
+
+      - name: Track Device 2
+        type: connector
+        when: "{{ (vars.steps.Same_Detections.data.detections | map(attribute='device_ip') | select | unique | list | length) > 1 }}"
+        comment: "Identity of the second device. Skipped when only one device raised the rule."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_entity_tracking
+        config: ''
+        params:
+          entity_type: "IP Address"
+          entity_value: "{{ (vars.steps.Same_Detections.data.detections | map(attribute='device_ip') | select | unique | list)[1] }}"
+          limit: 5
+        ignore_errors: true
+        next: Track Device 3
+
+      - name: Track Device 3
+        type: connector
+        when: "{{ (vars.steps.Same_Detections.data.detections | map(attribute='device_ip') | select | unique | list | length) > 2 }}"
+        comment: "Identity of the third device. Skipped when fewer than three devices raised the rule."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_entity_tracking
+        config: ''
+        params:
+          entity_type: "IP Address"
+          entity_value: "{{ (vars.steps.Same_Detections.data.detections | map(attribute='device_ip') | select | unique | list)[2] }}"
+          limit: 5
+        ignore_errors: true
+        next: Build Device Table
+
+      - name: Build Device Table
+        type: set_variable
+        comment: "Builds the device list (first three devices), the pivot query on their source addresses, and the per-device identity lines from the tracking lookups."
+        vars:
+          devices_text: |-
+            {% set devs = vars.steps.Same_Detections.data.detections | map(attribute='device_ip') | select | unique | list %}{% set trk = [vars.steps.Track_Device_1 if vars.steps.Track_Device_1 is defined else none, vars.steps.Track_Device_2 if vars.steps.Track_Device_2 is defined else none, vars.steps.Track_Device_3 if vars.steps.Track_Device_3 is defined else none] %}{% set ix = namespace(i=0) %}{% for d in devs[:3] %}{% set tr = trk[ix.i] %}{% set ix.i = ix.i + 1 %}- {{ d }}: {% if tr is not none and tr.data is defined and tr.data is not none and tr.data.entity_tracking_response is defined and tr.data.entity_tracking_response.dhcp_mac_ip_intervals %}hostname {{ tr.data.entity_tracking_response.dhcp_mac_ip_intervals[0].hostname or 'unknown' }}, MAC {{ tr.data.entity_tracking_response.dhcp_mac_ip_intervals[0].mac or 'unknown' }}{% else %}no identity data{% endif %}
+            {% endfor %}
+          pivot_query: |-
+            {% set devs = vars.steps.Same_Detections.data.detections | map(attribute='device_ip') | select | unique | list %}{% set px = namespace(i=0, q='') %}{% for d in devs[:3] %}{% set px.i = px.i + 1 %}{% set px.q = px.q ~ 'src.ip = ' ~ d ~ (' OR ' if px.i < (devs[:3] | length) else '') %}{% endfor %}{{ px.q }}
+          device_count: "{{ vars.steps.Same_Detections.data.detections | map(attribute='device_ip') | select | unique | list | length }}"
+        next: Open Investigation
+
+      - name: Open Investigation
+        type: connector
+        comment: "Opens the FortiNDR investigation for this hunt, scoped to the account. Named 'SOAR hunt: <alert> [alert <id> <stamp>]' so it is unique per run and Investigation: Close Out and Report can find it by the alert id."
+        connector: fortinet-fortindr-cloudv2
+        operation: create_investigation
+        config: ''
+        params:
+          account_uuid: "{{ vars.account_uuid }}"
+          name: "SOAR hunt: {{ vars.alert_name }} [alert {{ vars.alert_id }} {{ vars.stamp }}]"
+          description: "Opened by FortiSOAR from the alert '{{ vars.alert_name }}' to find the devices that raised the rule '{{ vars.rule_name }}'."
+          query_account_uuids: ["{{ vars.account_uuid }}"]
+        next: Pivot Query
+
+      - name: Pivot Query
+        type: connector
+        comment: "Starts an IQL activity query on the first three devices' source addresses. FortiNDR runs it asynchronously, for up to 15 minutes."
+        connector: fortinet-fortindr-cloudv2
+        operation: create_investigation_query
+        config: ''
+        params:
+          investigation_uuid: "{{ vars.steps.Open_Investigation.data.investigation.uuid }}"
+          name: "Devices with the same detection: {{ vars.rule_name }}"
+          query: "{{ vars.pivot_query }}"
+          limit: 100
+          sort_order: "desc"
+        next: Add Investigation Note
+
+      - name: Add Investigation Note
+        type: connector
+        comment: "Records in the investigation the devices that raised the rule, so whoever opens it in FortiNDR sees the list without the alert."
+        connector: fortinet-fortindr-cloudv2
+        operation: add_investigation_note
+        config: ''
+        params:
+          investigation_uuid: "{{ vars.steps.Open_Investigation.data.investigation.uuid }}"
+          note: "Devices that raised '{{ vars.rule_name }}' (first 3 of {{ vars.device_count }}), from alert '{{ vars.alert_name }}':\n{{ vars.devices_text }}"
+        next: Summarize Hunt
+
+      - name: Summarize Hunt
+        type: set_variable
+        comment: "Writes the device list, the identity lines and the investigation UUID to the alert."
+        vars:
+          summary: |-
+            FortiNDR hunt for rule {{ vars.rule_name }} (alert: {{ vars.alert_name }}): {{ vars.device_count }} device(s) raised this rule in the detections returned.
+            {{ vars.devices_text }}Opened investigation {{ vars.steps.Open_Investigation.data.investigation.uuid }} with a pivot query on the first three devices. The query runs asynchronously (up to 15 minutes); open the investigation in FortiNDR to read the flows.
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report No Devices
+        type: set_variable
+        comment: "No other device raised the rule in the detections returned, so no investigation was opened."
+        vars:
+          summary: "FortiNDR hunt: no device raised the rule behind this alert in the detections returned. No investigation opened. If the detection read failed, run it again."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report Missing Input
+        type: set_variable
+        comment: "The hunt did not run: the alert has no rule UUID, or no account UUID was entered."
+        vars:
+          summary: "FortiNDR device hunt not started: the alert has no rule UUID, or no FortiNDR account UUID was entered. Run it again with the account UUID."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: End
+        type: end
+        comment: "The hunt is recorded on the alert."
+
+  # ---------------------------------------------------------------------------
+  # Investigation: close out the NDR investigation for this alert
+  # ---------------------------------------------------------------------------
+
+  - name: "Investigation: Close Out and Report"
+    description: "Problem: the analyst has finished with an alert and the NDR investigation that was opened for it is still open in FortiNDR. This playbook finds this alert's open investigations (the names the Hunt playbooks give them, matched by alert id), reads the newest, waits while its queries are still queued or running (FortiNDR refuses to close those), adds a closing note, closes it, re-reads it to confirm the status, and comments the result on the alert. Other open investigations of the alert are left open and counted in the comment. The FortiNDR account UUID is the run input."
+    tag: "#FortiNDR Cloud"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Investigation: Close Out and Report"
+        run_mode: per_record
+        comment: "Execute-menu entry on an alert. Asks for the FortiNDR account UUID; it lists that account's open investigations."
+        inputVariables:
+          - {name: account_uuid, label: "FortiNDR account UUID", formType: text}
+        next: Set Context
+
+      - name: Set Context
+        type: set_variable
+        comment: "The account UUID from the run input, and the two names this alert's investigations can carry: the shipped Hunt name (exact) and the Hunt: Devices name (tagged with the alert id)."
+        vars:
+          account_uuid: "{{ (vars.input.params.account_uuid or '') | trim }}"
+          alert_name: "{{ vars.input.records[0].ruleName or vars.input.records[0].name or 'FortiNDR alert' }}"
+          alert_id: "{{ vars.input.records[0].id }}"
+          expected_name: "SOAR hunt: {{ vars.input.records[0].ruleName or vars.input.records[0].name or 'FortiNDR alert' }}"
+          tag_prefix: "SOAR hunt: {{ vars.input.records[0].ruleName or vars.input.records[0].name or 'FortiNDR alert' }} [alert {{ vars.input.records[0].id }} "
+        next: Have Account
+
+      - name: Have Account
+        type: decision
+        comment: "Without an account UUID there is no list to search; the alert says so and the run stops."
+        conditions:
+          - display: "Account UUID entered"
+            when: "{{ vars.account_uuid | length > 0 }}"
+            next: List Open Investigations
+        default: Report Missing Input
+
+      - name: List Open Investigations
+        type: connector
+        comment: "The account's open investigations. The list has no name filter, so the match is done in the next step."
+        connector: fortinet-fortindr-cloudv2
+        operation: list_investigations
+        config: ''
+        params:
+          account_uuid: "{{ vars.account_uuid }}"
+          status: "open"
+          limit: 500
+        ignore_errors: true
+        next: Match Investigation
+
+      - name: Match Investigation
+        type: set_variable
+        comment: "Finds the open investigations of this alert (exact shipped name, or the tagged name with this alert id). Keeps the newest as the target and counts the rest. A failed list leaves nothing matched, so the run reports no match."
+        vars:
+          match_count: |-
+            {% set inv = vars.steps.List_Open_Investigations.data.investigations if (vars.steps.List_Open_Investigations is defined and vars.steps.List_Open_Investigations.data is defined and vars.steps.List_Open_Investigations.data.investigations is defined) else [] %}{% set ns = namespace(n=0) %}{% for x in inv %}{% if x.name == vars.expected_name or x.name[:(vars.tag_prefix | length)] == vars.tag_prefix %}{% set ns.n = ns.n + 1 %}{% endif %}{% endfor %}{{ ns.n }}
+          matched_uuid: |-
+            {% set inv = vars.steps.List_Open_Investigations.data.investigations if (vars.steps.List_Open_Investigations is defined and vars.steps.List_Open_Investigations.data is defined and vars.steps.List_Open_Investigations.data.investigations is defined) else [] %}{% set ns = namespace(best='', created='') %}{% for x in inv %}{% if x.name == vars.expected_name or x.name[:(vars.tag_prefix | length)] == vars.tag_prefix %}{% if x.created > ns.created %}{% set ns.best = x.uuid %}{% set ns.created = x.created %}{% endif %}{% endif %}{% endfor %}{{ ns.best }}
+        next: Have Match
+
+      - name: Have Match
+        type: decision
+        comment: "No open investigation with this alert's name: nothing to close. The alert says so."
+        conditions:
+          - display: "An open investigation matches"
+            when: "{{ vars.matched_uuid | length > 0 }}"
+            next: Get Investigation
+        default: Report No Match
+
+      - name: Get Investigation
+        type: connector
+        comment: "Reads the target investigation before it is changed: its name, status and query counts. The queries decide whether a close is possible yet."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_investigation
+        config: ''
+        params:
+          investigation_uuid: "{{ vars.matched_uuid }}"
+        next: Queries Settled
+
+      - name: Queries Settled
+        type: decision
+        comment: "FortiNDR refuses to close an investigation while its queries are queued or running (they run asynchronously, up to 15 minutes). Waiting queries are reported as not closed yet, not as a failure."
+        conditions:
+          - display: "No query queued or running"
+            when: "{{ vars.steps.Get_Investigation is defined and vars.steps.Get_Investigation.data is defined and vars.steps.Get_Investigation.data.investigation is defined and ((vars.steps.Get_Investigation.data.investigation.queued_query_count or 0) | int) + ((vars.steps.Get_Investigation.data.investigation.running_query_count or 0) | int) == 0 }}"
+            next: Closing Note
+        default: Report Queries Running
+
+      - name: Close Investigation
+        type: connector
+        comment: "Sets the target investigation's status to closed in FortiNDR. Not wrapped in ignore_errors: a failed close must not be recorded as closed."
+        connector: fortinet-fortindr-cloudv2
+        operation: update_investigation_status
+        config: ''
+        params:
+          investigation_uuid: "{{ vars.matched_uuid }}"
+          status: "closed"
+        next: Verify Investigation
+
+      - name: Closing Note
+        type: connector
+        comment: "Records in the investigation who closed it and why. Runs before the close: FortiNDR refuses any edit to a closed investigation."
+        connector: fortinet-fortindr-cloudv2
+        operation: add_investigation_note
+        config: ''
+        params:
+          investigation_uuid: "{{ vars.matched_uuid }}"
+          note: "Closed by FortiSOAR from alert '{{ vars.alert_name }}' (Investigation: Close Out and Report)."
+        ignore_errors: true
+        next: Close Investigation
+
+      - name: Verify Investigation
+        type: connector
+        comment: "Re-reads the investigation after the close, so the comment reports the status FortiNDR now holds, not the status the close call returned."
+        connector: fortinet-fortindr-cloudv2
+        operation: get_investigation
+        config: ''
+        params:
+          investigation_uuid: "{{ vars.matched_uuid }}"
+        ignore_errors: true
+        next: Summarize Close
+
+      - name: Summarize Close
+        type: set_variable
+        comment: "Writes what was closed, the status FortiNDR now reports, the closing note outcome and how many other open investigations share the name."
+        vars:
+          summary: |-
+            FortiNDR investigation close-out for alert {{ vars.alert_name }}.
+            Closed: {% if vars.steps.Get_Investigation is defined and vars.steps.Get_Investigation.data is defined and vars.steps.Get_Investigation.data.investigation is defined %}{{ vars.steps.Get_Investigation.data.investigation.name }} ({{ vars.matched_uuid }}){% else %}investigation {{ vars.matched_uuid }}{% endif %}.
+            Status now in FortiNDR: {% if vars.steps.Verify_Investigation is defined and vars.steps.Verify_Investigation.data is defined and vars.steps.Verify_Investigation.data.investigation is defined %}{{ vars.steps.Verify_Investigation.data.investigation.status }}{% else %}not re-read{% endif %}.
+            Closing note: {% if vars.steps.Closing_Note is defined and vars.steps.Closing_Note.status == 'Success' %}recorded{% else %}not recorded (the note call failed; the close still ran){% endif %}.
+            Other open investigations with this name, left open: {{ (vars.match_count | int) - 1 }}.
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report Queries Running
+        type: set_variable
+        comment: "The investigation still has queries queued or running in FortiNDR, so it cannot be closed yet. Nothing was closed; running the playbook again after the queries finish closes it."
+        vars:
+          summary: "FortiNDR investigation close-out: investigation {{ vars.matched_uuid }} still has queries queued or running in FortiNDR, so it was not closed. Run this again when they finish (up to 15 minutes)."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report No Match
+        type: set_variable
+        comment: "No open investigation carries this alert's name, or the list read failed. Nothing was closed."
+        vars:
+          summary: "FortiNDR investigation close-out: no open investigation named '{{ vars.expected_name }}' in this account (or the list read failed). Nothing closed."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report Missing Input
+        type: set_variable
+        comment: "The close-out did not run: no FortiNDR account UUID was entered."
+        vars:
+          summary: "FortiNDR investigation close-out not run: no FortiNDR account UUID was entered. Run it again with the account UUID."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: End
+        type: end
+        comment: "The close-out is recorded on the alert."
+
+  # ---------------------------------------------------------------------------
+  # Shadow AI: AI service hits for the alert device
+  # ---------------------------------------------------------------------------
+
+  - name: "Shadow AI: Find AI Service Hits for Alert Device"
+    description: "Problem: a device is talking to AI services (chat, code and model APIs) that the organisation may not have approved, and the analyst wants to know which services it used, how often and over what period, before deciding whether it is shadow AI or a false alarm. This playbook asks FortiNDR for the device's detections that match AI-service rules or AI-service domains, and comments the services, the count, and the first and last time they were seen on the alert. Read only."
+    tag: "#FortiNDR Cloud"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Shadow AI: Find AI Service Hits for Alert Device"
+        run_mode: per_record
+        comment: "Execute-menu entry on an alert. No input: the device is the alert's source IP."
+        next: Set Context
+
+      - name: Set Context
+        type: set_variable
+        comment: "The alert's source IP is the device to check, and the alert name for the comment."
+        vars:
+          device_ip: "{{ (vars.input.records[0].sourceIp or '') | trim }}"
+          alert_name: "{{ vars.input.records[0].ruleName or vars.input.records[0].name or 'FortiNDR alert' }}"
+        next: Have Device
+
+      - name: Have Device
+        type: decision
+        comment: "Without a source IP there is no device to check; the alert says so and the run stops."
+        conditions:
+          - display: "Alert has a source IP"
+            when: "{{ vars.device_ip | length > 0 }}"
+            next: Find AI Hits
+        default: Report No Device
+
+      - name: Find AI Hits
+        type: connector
+        comment: "The device's detections (rules and indicators included) classified against the AI-service rules and domains. Read only; the classification runs in the connector."
+        connector: fortinet-fortindr-cloudv2
+        operation: find_ai_service_hits
+        config: ''
+        params:
+          device_ip: "{{ vars.device_ip }}"
+        ignore_errors: true
+        next: Have Hits
+
+      - name: Have Hits
+        type: decision
+        comment: "Only a read that came back with hits gets a services summary. Zero hits and a failed read are reported differently."
+        conditions:
+          - display: "At least one AI-service hit"
+            when: "{{ vars.steps.Find_AI_Hits is defined and vars.steps.Find_AI_Hits.data is defined and vars.steps.Find_AI_Hits.data.hit_count is defined and (vars.steps.Find_AI_Hits.data.hit_count | int) > 0 }}"
+            next: Summarize AI Hits
+        default: Report No AI Hits
+
+      - name: Summarize AI Hits
+        type: set_variable
+        comment: "The services seen (rule or domain matches), the hit count, the first and last time they were seen, and a caveat when the scan window was a full page."
+        vars:
+          summary: |-
+            FortiNDR AI-service hits for device {{ vars.device_ip }} (alert: {{ vars.alert_name }}).
+            Hits: {{ vars.steps.Find_AI_Hits.data.hit_count }} detection(s). Services seen: {{ vars.steps.Find_AI_Hits.data.hits | map(attribute='matched_value') | unique | join(', ') }}{% if vars.steps.Find_AI_Hits.data.domains_seen %} (domains: {{ vars.steps.Find_AI_Hits.data.domains_seen | join(', ') }}){% endif %}.
+            First seen: {{ vars.steps.Find_AI_Hits.data.hits | map(attribute='first_seen') | sort | first }}. Last seen: {{ vars.steps.Find_AI_Hits.data.hits | map(attribute='last_seen') | sort | last }}.
+            Scanned {{ vars.steps.Find_AI_Hits.data.scanned }} detection(s) for this device.{% if vars.steps.Find_AI_Hits.data.page_full %} The scan window returned a full page, so older hits may be missing.{% endif %}
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report No AI Hits
+        type: set_variable
+        comment: "Zero hits, or the read failed. The two are named differently so a failed read never looks like a clean device."
+        vars:
+          summary: "{% if vars.steps.Find_AI_Hits is defined and vars.steps.Find_AI_Hits.data is defined and vars.steps.Find_AI_Hits.data.hit_count is defined %}FortiNDR AI-service hits for device {{ vars.device_ip }}: none. Scanned {{ vars.steps.Find_AI_Hits.data.scanned }} detection(s).{% else %}FortiNDR AI-service check for device {{ vars.device_ip }} did not complete: the detection read failed. Run it again.{% endif %}"
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: Report No Device
+        type: set_variable
+        comment: "The alert has no source IP, so there is no device to check."
+        vars:
+          summary: "FortiNDR AI-service check not run: the alert has no source IP."
+        message:
+          content: "{{ vars.summary }}"
+          record: "{{ vars.input.records[0]['@id'] }}"
+        next: End
+
+      - name: End
+        type: end
+        comment: "The check is recorded on the alert."
