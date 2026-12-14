@@ -1,3 +1,7 @@
+## What's New in 1.2.11
+
+- The alert description card uses the full width: Detection beside Indicators, and the rule explanation beside its Next Steps list. The columns wrap under each other on a narrow window. MITRE techniques moved up beside the severity and category pills, and the FortiNDR Cloud link sits in the title row.
+
 ## What's New in 1.2.10
 
 - Ingested alerts now carry a formatted description: an inline-styled card with severity, category and confidence, a detection table (device, hostname, user, sensor, events, first and last seen), MITRE ATT&CK technique links, an indicator table, the rule explanation with its next steps as a list, and a link to the detection in FortiNDR Cloud. The plain-text form is kept in `description_text`.

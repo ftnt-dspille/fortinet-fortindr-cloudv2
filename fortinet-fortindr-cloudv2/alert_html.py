@@ -46,28 +46,39 @@ def _trim(text, limit):
     cut = text[:limit]
     end = max(cut.rfind('. '), cut.rfind('.\n'))
     cut = cut[:end + 1] if end > limit * 0.5 else cut[:cut.rfind(' ')]
-    return cut.rstrip() + ' …'
+    return cut.rstrip() + ' \u2026'
 
 
-def _paragraphs(text):
-    """Blank-line paragraphs; a '## Heading 1. a 2. b' run (the rule text is markdown) becomes a heading and a list."""
-    out = []
+def _rule_parts(text):
+    """Split the rule text (markdown) into (explanation html, steps title, steps html).
+
+    A '## Next Steps 1. a 2. b' run becomes a title and an ordered list; the rest are paragraphs.
+    """
+    about, title, steps_html = [], '', ''
     for part in [p.strip() for p in text.replace('\r\n', '\n').split('\n\n') if p.strip()]:
         head = re.match(r'^#{1,6}\s*([^0-9\n]+?)\s*(?=\d+\.\s|$)(.*)$', part, re.S)
         if head:
-            out.append('<div style="margin:10px 0 4px 0;font-weight:700">{0}</div>'.format(_e(head.group(1))))
             steps = [x.strip() for x in re.split(r'(?:^|\s)\d+\.\s+', head.group(2)) if x.strip()]
-            if steps:
-                out.append('<ol style="margin:0 0 8px 0;padding-left:22px;line-height:1.5">{0}</ol>'.format(
-                    ''.join('<li style="margin:0 0 3px 0">{0}</li>'.format(_e(x)) for x in steps)))
+            title = head.group(1)
+            steps_html = '<ol style="margin:0;padding-left:22px;line-height:1.5">{0}</ol>'.format(
+                ''.join('<li style="margin:0 0 4px 0">{0}</li>'.format(_e(x)) for x in steps))
             continue
-        out.append('<p style="margin:0 0 8px 0;line-height:1.5">{0}</p>'.format(_e(part)))
-    return ''.join(out)
+        about.append('<p style="margin:0 0 8px 0;line-height:1.5">{0}</p>'.format(_e(part)))
+    return ''.join(about), title, steps_html
 
 
 def _section(title, body):
-    return ('<div style="margin:14px 0 6px 0;font-size:11px;font-weight:700;letter-spacing:.08em;'
+    return ('<div style="margin:0 0 6px 0;font-size:11px;font-weight:700;letter-spacing:.08em;'
             'text-transform:uppercase;{0}">{1}</div>{2}'.format(MUTED, _e(title), body))
+
+
+def _col(grow, basis, inner):
+    """One column of a wrapping row: grows to fill the width, drops under its neighbour when narrow."""
+    return '<div style="flex:{0} 1 {1}px;min-width:0">{2}</div>'.format(grow, basis, inner)
+
+
+def _row_of(*cols):
+    return '<div style="display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:14px">{0}</div>'.format(''.join(cols))
 
 
 def render_alert_html(item, portal_url=''):
@@ -76,33 +87,39 @@ def render_alert_html(item, portal_url=''):
     sev_color = SEV_COLORS.get(sev.lower(), SEV_COLORS['medium'])
     rule_name = item.get('rule_name') or 'FortiNDR Cloud detection'
 
-    head = ('<div style="margin-bottom:10px">{0}{1}{2}{3}</div>').format(
+    pills = ''.join([
         _pill(sev, sev_color, solid=True),
         _pill('Category: ' + item['rule_category']) if item.get('rule_category') else '',
         _pill('Confidence: ' + item['rule_confidence']) if item.get('rule_confidence') else '',
-        _pill(item['status'].capitalize()) if item.get('status') else '')
+        _pill(item['status'].capitalize()) if item.get('status') else ''])
+    mitre = item.get('mitre_attack_ids') or []
+    pills += ''.join(
+        '<a href="https://attack.mitre.org/techniques/{0}/" target="_blank" style="text-decoration:none;'
+        'color:inherit">{1}</a>'.format(_e(m.replace('.', '/')), _pill('MITRE ' + m)) for m in mitre)
+    link = ''
+    if item.get('detection_url') or portal_url:
+        link = ('<a href="{0}" target="_blank" style="font-size:13px;font-weight:600;white-space:nowrap">'
+                'Open in FortiNDR Cloud \u2197</a>'.format(_e(item.get('detection_url') or portal_url)))
+    top = ('<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px">'
+           '<div style="font-size:16px;font-weight:700">{0}</div>{1}</div>'
+           '<div style="margin-top:8px">{2}</div>').format(_e(rule_name), link, pills)
 
     device = item.get('device_ip') or ''
-    host = item.get('hostname') or ''
+    dash = '\u2014'
     facts = ''.join([
-        _row('Device', '<span style="{0}">{1}</span>'.format(MONO, _e(device)) if device else '—'),
-        _row('Hostname', _e(host) if host else '—'),
-        _row('User', _e(item.get('username')) if item.get('username') else '—'),
-        _row('Sensor', _e(item.get('sensor_id')) if item.get('sensor_id') else '—'),
+        _row('Device', '<span style="{0}">{1}</span>'.format(MONO, _e(device)) if device else dash),
+        _row('Hostname', _e(item.get('hostname')) if item.get('hostname') else dash),
+        _row('User', _e(item.get('username')) if item.get('username') else dash),
+        _row('Sensor', _e(item.get('sensor_id')) if item.get('sensor_id') else dash),
         _row('Events', _e(item.get('event_count', 0))),
         _row('First seen', _e(item.get('first_seen') or 'unknown')),
         _row('Last seen', _e(item.get('last_seen') or 'unknown')),
     ])
-    body = _section('Detection', '<table style="border:0;border-collapse:collapse;font-size:13px;width:auto">{0}</table>'.format(facts))
-
-    mitre = item.get('mitre_attack_ids') or []
-    if mitre:
-        chips = ''.join(
-            '<a href="https://attack.mitre.org/techniques/{0}/" target="_blank" style="text-decoration:none;'
-            'color:inherit">{1}</a>'.format(_e(m.replace('.', '/')), _pill(m)) for m in mitre)
-        body += _section('MITRE ATT&CK', '<div>{0}</div>'.format(chips))
+    detection = _section('Detection', '<table style="border:0;border-collapse:collapse;font-size:13px;width:auto">'
+                                      '{0}</table>'.format(facts))
 
     indicators = item.get('indicators') or []
+    ind_html = ''
     if indicators:
         rows = ''.join(
             '<tr><td style="padding:5px 12px 5px 8px;border:0;border-top:{0};white-space:nowrap;width:1%;{1}">{2}</td>'
@@ -110,22 +127,20 @@ def render_alert_html(item, portal_url=''):
                 BORDER, MUTED, _e(i.get('type')), MONO, _e(i.get('value'))) for i in indicators[:25])
         more = ('<div style="padding:6px 8px;{0}">+{1} more in FortiNDR Cloud</div>'.format(
             MUTED, len(indicators) - 25) if len(indicators) > 25 else '')
-        body += _section('Indicators ({0})'.format(len(indicators)),
-                         '<table style="border-collapse:collapse;width:100%;font-size:13px;border:{0};'
-                         'border-radius:6px">{1}</table>{2}'.format(BORDER, rows, more))
+        ind_html = _section('Indicators ({0})'.format(len(indicators)),
+                            '<table style="border-collapse:collapse;width:100%;font-size:13px;border:{0}">'
+                            '{1}</table>{2}'.format(BORDER, rows, more))
+
+    body = _row_of(_col(1, 300, detection), _col(2, 420, ind_html)) if ind_html else _row_of(_col(1, 300, detection))
 
     rule_desc = (item.get('rule_description') or '').strip()
     if rule_desc:
-        body += _section('About this rule', '<div style="font-size:13px">{0}</div>'.format(
-            _paragraphs(_trim(rule_desc, RULE_DESCRIPTION_LIMIT))))
-
-    link = ''
-    if item.get('detection_url') or portal_url:
-        url = item.get('detection_url') or portal_url
-        link = ('<div style="margin-top:12px"><a href="{0}" target="_blank" style="font-size:13px;'
-                'font-weight:600">Open in FortiNDR Cloud ↗</a></div>'.format(_e(url)))
+        about, steps_title, steps = _rule_parts(_trim(rule_desc, RULE_DESCRIPTION_LIMIT))
+        cols = [_col(2, 420, _section('About this rule', '<div style="font-size:13px">{0}</div>'.format(about)))]
+        if steps:
+            cols.append(_col(1, 300, _section(steps_title or 'Next steps',
+                                              '<div style="font-size:13px">{0}</div>'.format(steps))))
+        body += _row_of(*cols)
 
     return ('<div style="font-family:inherit;font-size:14px;line-height:1.4;border-left:4px solid {0};'
-            'padding:4px 0 4px 14px;max-width:900px">'
-            '<div style="font-size:16px;font-weight:700;margin-bottom:8px">{1}</div>{2}{3}{4}</div>'
-            ).format(sev_color, _e(rule_name), head, body, link)
+            'padding:4px 0 4px 14px;width:auto">{1}{2}</div>').format(sev_color, top, body)
