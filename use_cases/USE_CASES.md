@@ -2,7 +2,7 @@
 
 Source: `use_cases/playbooks.yaml`. Build: `python3 use_cases/build.py --instance <pyfsr-instance>`
 (writes the collection into `fortinet-fortindr-cloudv2/playbooks/playbooks.json`, next to the
-untouched Data Ingestion collection). Collection: "Sample - Fortinet FortiNDR Cloud v2 Use Cases - 1.2.13".
+untouched Data Ingestion collection). Collection: "Sample - Fortinet FortiNDR Cloud v2 Use Cases - 1.2.14".
 
 The collection is tagged `fortinet-fortindr-cloudv2` and `usecase` only. It carries none of the
 ingestion tags (`dataingestion`, `fetch`, `ingest`, `create`), so the Data Ingestion Wizard never offers it.

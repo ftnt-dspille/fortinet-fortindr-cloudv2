@@ -103,15 +103,16 @@ the next run reads the same window again.
 
 ## Use cases
 
-The use-case playbook definitions are in the repository under `use_cases/`. They are not
-part of the connector package, so import them as needed. They go into the collection
-"Use Case - FortiNDR Cloud v2". Each one is started from an alert.
+The package includes a collection of use-case playbooks, "Sample - Fortinet FortiNDR Cloud v2 Use Cases".
+Each one is an Execute action on an alert and uses the connector's default configuration, so set your
+FortiNDR Cloud configuration as the default first.
 
 | Use case | What it does | You need |
 |---|---|---|
-| Contain Device at FortiGate | Quarantines the alert's source IP on FortiGate for 12 hours and adds a comment. A companion playbook releases the IP. | A FortiGate configuration on the FortiSOAR instance. |
-| Isolate Host via FortiEDR | Finds the FortiEDR collector that matches the alert's IP and isolates it. If none matches, it adds a comment and stops. A companion playbook de-isolates. | A FortiEDR configuration on the FortiSOAR instance. |
-| Hunt from Alert (Investigation) | Opens a FortiNDR investigation, runs an activity query on the alert's IP (or a hunt indicator you enter), and adds a note. If the alert has no IP and you give no indicator, it opens nothing. | This connector's FortiNDR Cloud v2 configuration. |
+| Hunt: Open NDR Investigation for Alert | Asks for your FortiNDR account UUID, opens an investigation named after the alert, runs an activity query on the alert's source IP, adds a note that ties it to the alert and comments the investigation UUID on the alert. If the alert has no source IP or you give no account UUID, it comments the reason and opens nothing. | This connector's FortiNDR Cloud v2 configuration. |
+| Enrich: NDR Entity Intel and Device History for Alert | Read only. Looks up the entity summary, hostname/MAC/vendor tracking and passive DNS for the device IP, the sensor that reported the alert and the other detections on that device, then writes one summary comment on the alert. A failed lookup is reported and the rest still run. | This connector's FortiNDR Cloud v2 configuration. |
+
+Playbooks that contain a device at FortiGate or isolate a host through FortiEDR are not included yet.
 
 ## Pictures
 
@@ -121,11 +122,17 @@ part of the connector package, so import them as needed. They go into the collec
 
 ![The connector's Actions and Playbooks tab, listing the FortiNDR Cloud v2 operations](images/02-operations.png)
 
-![The Alerts list with FortiNDR Cloud v2 detections, showing each rule name and severity](images/04-ingested-alerts.png)
+![The Alerts list after an ingestion pull: one alert per detection, named after the device and rule, with the severity, an Alert Type set from the rule category (Malware, Command and Control, Data Exfiltration, Reconnaissance, Policy Violation) and the source](images/04-ingested-alerts.png)
 
-![An ingested FortiNDR alert with its source, source ID, status, MITRE ATT&CK IDs and description](images/05-alert-record.png)
+![An ingested FortiNDR alert: the formatted description card with severity, category, confidence and MITRE technique, the detection facts, the indicator table and the start of the rule explanation](images/05-alert-record.png)
 
-![The Hunt from Alert playbook on the canvas: a manual start, a decision on the alert's indicator, then the FortiNDR investigation steps](images/06-use-case.png)
+![The same alert further down: Type and MITRE technique, source IP and tool, destination IP, category, first and last seen, occurrence count, reporting sensor, rule name and URL, each in its own FortiSOAR field](images/07-alert-fields.png)
+
+![The Hunt use case on the canvas: a manual start, a decision on the alert's IP and the account UUID, then create investigation, run activity query and add note, with a note on every step](images/06-use-case.png)
+
+![The Enrich use case on the canvas: a decision on the alert's device IP, then entity summary, tracking, passive DNS, sensor and detections lookups](images/08-use-case-enrich.png)
+
+![An alert after the Enrich playbook ran: one comment with first and last seen, hostname, MAC and vendor, passive DNS names, the reporting sensor and the other detections on the device](images/09-enrich-result.png)
 
 ## Known limits
 

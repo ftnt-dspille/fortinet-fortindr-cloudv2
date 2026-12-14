@@ -1,3 +1,8 @@
+## What's New in 1.2.14
+
+- Two use-case playbooks ship in the package, run against a live FortiNDR Cloud tenant: "Hunt: Open NDR Investigation for Alert" (opens an investigation, runs an activity query on the alert's source IP, adds a note) and "Enrich: NDR Entity Intel and Device History for Alert" (entity summary, tracking, passive DNS, sensor and other detections, in one alert comment).
+- New pictures of how ingested detections look in FortiSOC: the alert list with Alert Types, the formatted description card and the mapped alert fields.
+
 ## What's New in 1.2.13
 
 - Alert description card is built around FortiSOC's "View More" clip, which cuts a description at about 400 characters of visible text. Title, severity, category, confidence, MITRE technique, detection facts and the indicator table now all sit inside that first part, so the collapsed view is a complete triage summary and the cut lands in the rule explanation text.
