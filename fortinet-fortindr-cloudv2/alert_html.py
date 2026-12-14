@@ -1,0 +1,131 @@
+"""HTML rendering of a FortiNDR Cloud detection for the FortiSOAR alert description.
+
+Rules: every style is inline, there is no <style>/<script>/<link>/<img>, nothing is imported by the
+markup, and every value is escaped. Colours are translucent or inherited so the card reads on both
+the dark and the light FortiSOAR theme.
+"""
+import re
+from html import escape
+
+SEV_COLORS = {
+    'critical': '#d9363e',
+    'high': '#f0762a',
+    'medium': '#e3a008',
+    'low': '#2f9e6f',
+}
+MUTED = 'opacity:.7'
+BORDER = '1px solid rgba(128,140,160,.35)'
+CELL_LABEL = 'border:0;padding:5px 14px 5px 0;white-space:nowrap;vertical-align:top;' + MUTED
+CELL_VALUE = 'border:0;padding:5px 16px 5px 0;vertical-align:top;word-break:break-word'
+MONO = 'font-family:SFMono-Regular,Menlo,Consolas,monospace;font-size:12px'
+RULE_DESCRIPTION_LIMIT = 3200
+
+
+def _e(value):
+    return escape('' if value is None else str(value), quote=True)
+
+
+def _pill(text, color='', solid=False):
+    if solid:
+        style = 'background:{0};color:#fff;border:1px solid {0}'.format(color)
+    else:
+        style = 'background:rgba(128,140,160,.16);border:{0}'.format(BORDER)
+    return ('<span style="display:inline-block;padding:2px 10px;margin:0 6px 4px 0;border-radius:999px;'
+            'font-size:12px;font-weight:600;{0}">{1}</span>'.format(style, _e(text)))
+
+
+def _row(label, value_html):
+    return '<tr><td style="{0}">{1}</td><td style="{2}">{3}</td></tr>'.format(
+        CELL_LABEL, _e(label), CELL_VALUE, value_html)
+
+
+def _trim(text, limit):
+    """Cut at a sentence or word boundary, never mid-word, and say so."""
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    end = max(cut.rfind('. '), cut.rfind('.\n'))
+    cut = cut[:end + 1] if end > limit * 0.5 else cut[:cut.rfind(' ')]
+    return cut.rstrip() + ' …'
+
+
+def _paragraphs(text):
+    """Blank-line paragraphs; a '## Heading 1. a 2. b' run (the rule text is markdown) becomes a heading and a list."""
+    out = []
+    for part in [p.strip() for p in text.replace('\r\n', '\n').split('\n\n') if p.strip()]:
+        head = re.match(r'^#{1,6}\s*([^0-9\n]+?)\s*(?=\d+\.\s|$)(.*)$', part, re.S)
+        if head:
+            out.append('<div style="margin:10px 0 4px 0;font-weight:700">{0}</div>'.format(_e(head.group(1))))
+            steps = [x.strip() for x in re.split(r'(?:^|\s)\d+\.\s+', head.group(2)) if x.strip()]
+            if steps:
+                out.append('<ol style="margin:0 0 8px 0;padding-left:22px;line-height:1.5">{0}</ol>'.format(
+                    ''.join('<li style="margin:0 0 3px 0">{0}</li>'.format(_e(x)) for x in steps)))
+            continue
+        out.append('<p style="margin:0 0 8px 0;line-height:1.5">{0}</p>'.format(_e(part)))
+    return ''.join(out)
+
+
+def _section(title, body):
+    return ('<div style="margin:14px 0 6px 0;font-size:11px;font-weight:700;letter-spacing:.08em;'
+            'text-transform:uppercase;{0}">{1}</div>{2}'.format(MUTED, _e(title), body))
+
+
+def render_alert_html(item, portal_url=''):
+    """item: the enriched detection dict get_detection_alerts returns for one alert."""
+    sev = str(item.get('severity') or 'Medium')
+    sev_color = SEV_COLORS.get(sev.lower(), SEV_COLORS['medium'])
+    rule_name = item.get('rule_name') or 'FortiNDR Cloud detection'
+
+    head = ('<div style="margin-bottom:10px">{0}{1}{2}{3}</div>').format(
+        _pill(sev, sev_color, solid=True),
+        _pill('Category: ' + item['rule_category']) if item.get('rule_category') else '',
+        _pill('Confidence: ' + item['rule_confidence']) if item.get('rule_confidence') else '',
+        _pill(item['status'].capitalize()) if item.get('status') else '')
+
+    device = item.get('device_ip') or ''
+    host = item.get('hostname') or ''
+    facts = ''.join([
+        _row('Device', '<span style="{0}">{1}</span>'.format(MONO, _e(device)) if device else '—'),
+        _row('Hostname', _e(host) if host else '—'),
+        _row('User', _e(item.get('username')) if item.get('username') else '—'),
+        _row('Sensor', _e(item.get('sensor_id')) if item.get('sensor_id') else '—'),
+        _row('Events', _e(item.get('event_count', 0))),
+        _row('First seen', _e(item.get('first_seen') or 'unknown')),
+        _row('Last seen', _e(item.get('last_seen') or 'unknown')),
+    ])
+    body = _section('Detection', '<table style="border:0;border-collapse:collapse;font-size:13px;width:auto">{0}</table>'.format(facts))
+
+    mitre = item.get('mitre_attack_ids') or []
+    if mitre:
+        chips = ''.join(
+            '<a href="https://attack.mitre.org/techniques/{0}/" target="_blank" style="text-decoration:none;'
+            'color:inherit">{1}</a>'.format(_e(m.replace('.', '/')), _pill(m)) for m in mitre)
+        body += _section('MITRE ATT&CK', '<div>{0}</div>'.format(chips))
+
+    indicators = item.get('indicators') or []
+    if indicators:
+        rows = ''.join(
+            '<tr><td style="padding:5px 12px 5px 8px;border:0;border-top:{0};white-space:nowrap;width:1%;{1}">{2}</td>'
+            '<td style="padding:5px 8px;border:0;border-top:{0};{3};word-break:break-all">{4}</td></tr>'.format(
+                BORDER, MUTED, _e(i.get('type')), MONO, _e(i.get('value'))) for i in indicators[:25])
+        more = ('<div style="padding:6px 8px;{0}">+{1} more in FortiNDR Cloud</div>'.format(
+            MUTED, len(indicators) - 25) if len(indicators) > 25 else '')
+        body += _section('Indicators ({0})'.format(len(indicators)),
+                         '<table style="border-collapse:collapse;width:100%;font-size:13px;border:{0};'
+                         'border-radius:6px">{1}</table>{2}'.format(BORDER, rows, more))
+
+    rule_desc = (item.get('rule_description') or '').strip()
+    if rule_desc:
+        body += _section('About this rule', '<div style="font-size:13px">{0}</div>'.format(
+            _paragraphs(_trim(rule_desc, RULE_DESCRIPTION_LIMIT))))
+
+    link = ''
+    if item.get('detection_url') or portal_url:
+        url = item.get('detection_url') or portal_url
+        link = ('<div style="margin-top:12px"><a href="{0}" target="_blank" style="font-size:13px;'
+                'font-weight:600">Open in FortiNDR Cloud ↗</a></div>'.format(_e(url)))
+
+    return ('<div style="font-family:inherit;font-size:14px;line-height:1.4;border-left:4px solid {0};'
+            'padding:4px 0 4px 14px;max-width:900px">'
+            '<div style="font-size:16px;font-weight:700;margin-bottom:8px">{1}</div>{2}{3}{4}</div>'
+            ).format(sev_color, _e(rule_name), head, body, link)

@@ -1,3 +1,9 @@
+## What's New in 1.2.10
+
+- Ingested alerts now carry a formatted description: an inline-styled card with severity, category and confidence, a detection table (device, hostname, user, sensor, events, first and last seen), MITRE ATT&CK technique links, an indicator table, the rule explanation with its next steps as a list, and a link to the detection in FortiNDR Cloud. The plain-text form is kept in `description_text`.
+- Ingestion maps many more alert fields: host name, user, destination IP and domain, URL, rule name, category, occurrence count, first seen, last seen, detection date, reporting sensor, information URL and source tool, and sets the Alert Type from the rule category (Command and Control, Lateral Movement, Data Exfiltration, Malware, Reconnaissance, Policy Violation; otherwise Other / Unknown).
+- The connector classifies every mapped value; the ingestion playbook remains a plain 1:1 field map.
+
 ## What's New in 1.2.9
 
 - Find AI Service Hits returns `username` and `hostname` (from the first hit that has them). FortiNDR-ingested alert records leave userName and hostName empty; the user and host are in the detection, so the Shadow AI playbook now takes them from this operation.

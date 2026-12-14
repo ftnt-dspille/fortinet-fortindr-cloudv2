@@ -133,22 +133,51 @@ def test_alert_fields_are_fortisoar_ready(http):
     assert alert["indicators"] == [{"type": "ip", "value": "203.0.113.0"}]
 
 
-def test_description_is_prose_built_in_the_connector(http):
+def test_description_is_inline_styled_html_built_in_the_connector(http):
     out = _run(http, _detections(1), _rules(), page_size=10)
-    text = out["alerts"][0]["description"]
+    alert = out["alerts"][0]
+    html = alert["description"]
+    assert "Cobalt Strike Beacon" in html and "198.51.100.1" in html and "203.0.113.0" in html
+    assert "C2 beacon traffic" in html and "T1071" in html
+    # House rule: everything inline, nothing external.
+    for banned in ("<style", "<script", "<link", "<img", "@import", "src="):
+        assert banned not in html
+    # The plain-text form stays available for anything that cannot render HTML.
+    text = alert["description_text"]
     assert text.startswith("FortiNDR Cloud detection: Cobalt Strike Beacon")
-    assert "Device: 198.51.100.1 host-0.example.com" in text
     assert "MITRE ATT&CK: T1071, T1573" in text
-    assert "Indicators: ip 203.0.113.0" in text
-    assert "Rule description: C2 beacon traffic" in text
+
+
+def test_description_html_escapes_source_values(http):
+    dets = _detections(1)
+    dets[0]["indicators"] = [{"field": "http:host", "values": ["<script>alert(1)</script>"]}]
+    out = _run(http, dets, _rules(), page_size=10)
+    assert "<script>" not in out["alerts"][0]["description"]
+    assert "&lt;script&gt;" in out["alerts"][0]["description"]
 
 
 def test_description_limits_indicator_list(http):
     dets = _detections(1)
     dets[0]["indicators"] = [{"field": "ip", "values": ["203.0.113.%d" % (i % 250) for i in range(30)]}]
     out = _run(http, dets, _rules(), page_size=10)
-    text = out["alerts"][0]["description"]
-    assert "(+10 more)" in text
+    assert "(+10 more)" in out["alerts"][0]["description_text"]
+    assert "+5 more in FortiNDR Cloud" in out["alerts"][0]["description"]
+
+
+def test_mapped_alert_fields_are_classified_in_the_connector(http):
+    dets = _detections(1)
+    dets[0]["indicators"] = [
+        {"field": "dst.ip", "values": ["203.0.113.9"]},
+        {"field": "http:host", "values": ["evil.example.com"]},
+        {"field": "http:uri.uri", "values": ["/a/b"]},
+    ]
+    alert = _run(http, dets, _rules(), page_size=10)["alerts"][0]
+    assert alert["destination_ip"] == "203.0.113.9"
+    assert alert["destination_domain"] == "evil.example.com"
+    assert alert["url"] == "http://evil.example.com/a/b"
+    assert "203.0.113.9" in alert["ip_addresses"] and alert["device_ip"] in alert["ip_addresses"]
+    assert isinstance(alert["first_seen_epoch"], int) or alert["first_seen_epoch"] is None
+    assert alert["alert_type"]
 
 
 def test_empty_window_returns_no_alerts(http):

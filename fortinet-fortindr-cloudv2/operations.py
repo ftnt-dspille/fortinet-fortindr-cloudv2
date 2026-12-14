@@ -9,6 +9,7 @@ import requests, json, os
 from django.conf import settings
 from connectors.core.connector import ConnectorError, get_logger
 from .constants import *
+from .alert_html import render_alert_html
 
 try:
     from connectors.cyops_utilities.builtins import upload_file_to_cyops
@@ -510,6 +511,68 @@ def _alert_description(det, rule, indicators, mitre):
     return '\n'.join(lines)
 
 
+_RULE_CATEGORY_TO_ALERT_TYPE = (
+    ('command and control', 'Command and Control'),
+    ('lateral', 'Lateral Movement'),
+    ('exfil', 'Data Exfiltration'),
+    ('installation', 'Malware'),
+    ('discovery', 'Reconnaissance'),
+    ('recon', 'Reconnaissance'),
+    ('posture', 'Policy Violation'),
+)
+
+
+def _first_indicator(indicators, *types):
+    for wanted in types:
+        for ind in indicators:
+            if ind['type'] == wanted and ind['value'] not in (None, ''):
+                return str(ind['value'])
+    return ''
+
+
+def _is_ip(value):
+    parts = value.split('.')
+    return len(parts) == 4 and all(p.isdigit() and int(p) < 256 for p in parts)
+
+
+def _epoch(iso):
+    """ISO-8601 (with Z) -> epoch seconds, the FortiSOAR datetime format; None when absent or malformed."""
+    if not iso:
+        return None
+    try:
+        from datetime import datetime, timezone
+        text = str(iso).replace('Z', '+00:00')
+        parsed = datetime.fromisoformat(text if '+' in text[10:] else text + '+00:00')
+        return int(parsed.astimezone(timezone.utc).timestamp())
+    except ValueError:
+        return None
+
+
+def _alert_fields(det, rule, indicators):
+    """Values for the FortiSOAR alert fields beyond name/severity/description, classified here so the
+    ingestion Create Record stays a plain 1:1 map."""
+    category = str(rule.get('category') or '')
+    alert_type = 'Other / Unknown'
+    for needle, mapped in _RULE_CATEGORY_TO_ALERT_TYPE:
+        if needle in category.lower():
+            alert_type = mapped
+            break
+    host = _first_indicator(indicators, 'http:host', 'dns.query', 'dns:query')
+    uri = _first_indicator(indicators, 'http:uri.uri')
+    domain = host if host and not _is_ip(host) else _first_indicator(indicators, 'dns.query', 'dns:query')
+    return {
+        'alert_type': alert_type,
+        'destination_ip': _first_indicator(indicators, 'dst.ip'),
+        'destination_domain': domain,
+        'url': ('http://{0}{1}'.format(host, uri) if host and uri.startswith('/') else ''),
+        'ip_addresses': sorted({i['value'] for i in indicators if i['type'] in ('dst.ip', 'src.ip')} |
+                               ({det['device_ip']} if det.get('device_ip') else set())),
+        'first_seen_epoch': _epoch(det.get('first_seen')),
+        'last_seen_epoch': _epoch(det.get('last_seen')),
+        'created_epoch': _epoch(det.get('created')),
+    }
+
+
 def _enrich_detection(det, rule_index, portal):
     rule = rule_index.get(det.get('rule_uuid'), {}) or {}
     mitre = [a for a in (rule.get('primary_attack_id'), rule.get('secondary_attack_id')) if a]
@@ -519,12 +582,12 @@ def _enrich_detection(det, rule_index, portal):
         for value in (ind.get('values') or []):
             if value is not None and str(value) != '':
                 indicators.append({'type': field, 'value': value})
-    return {
+    item = {
         # FortiSOAR-ready fields: the ingestion Create Record maps these 1:1.
         'alert_name': _alert_name(det, rule),
         'severity': _alert_severity(rule.get('severity')),
         'alert_status': _alert_status(det.get('status')),
-        'description': _alert_description(det, rule, indicators, mitre),
+        'description_text': _alert_description(det, rule, indicators, mitre),
         'mitre_attack_ids_text': ', '.join(mitre),
         'uuid': det.get('uuid'),
         'status': det.get('status'),
@@ -551,6 +614,9 @@ def _enrich_detection(det, rule_index, portal):
         'indicators': indicators,
         'detection_url': (portal + '/detections/detection/' + det.get('uuid')) if (portal and det.get('uuid')) else '',
     }
+    item.update(_alert_fields(det, rule, indicators))
+    item['description'] = render_alert_html(item)
+    return item
 
 
 def resolve_detection(config, params):
