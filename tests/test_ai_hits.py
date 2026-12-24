@@ -1,7 +1,7 @@
 """find_ai_service_hits: Shadow AI correlation, classified in code (no network: make_rest_call is faked)."""
 import pytest
 
-from conftest import CONFIG, OPS
+from conftest import CONFIG, OPS, FakeResponse, detections_answer
 
 ConnectorError = OPS.ConnectorError
 DOMAINS = list(OPS.AI_SERVICE_DOMAINS)
@@ -10,7 +10,7 @@ DOMAINS = list(OPS.AI_SERVICE_DOMAINS)
 def _det(uuid, rule_name="Port Scan", category="Recon", indicators=(), status="active"):
     return {"uuid": uuid, "rule_name": rule_name, "rule_category": category, "status": status,
             "first_seen": "2026-12-01T10:00:00Z", "last_seen": "2026-12-01T10:05:00Z",
-            "indicators": [{"type": "dns.query", "value": v} for v in indicators]}
+            "indicators": [{"field": "dns:query.domain", "values": list(indicators)}] if indicators else []}
 
 
 class FakeNDR:
@@ -20,7 +20,7 @@ class FakeNDR:
 
     def make_rest_call(self, endpoint, params=None, **_kw):
         self._log.append((endpoint, dict(params or {})))
-        return {"detections": self._detections}
+        return detections_answer(self._detections)
 
 
 def _run(monkeypatch, params, detections=()):
@@ -116,6 +116,19 @@ def test_result_carries_device_source_and_scan_count(monkeypatch):
     assert out["scanned"] == 2
     assert out["hit_count"] == 1
     assert out["page_full"] is False
+
+
+def test_the_rule_behind_a_detection_is_looked_up_by_its_uuid(http):
+    http.route("GET", "/v1/detections", FakeResponse(200, detections_answer([_det("d1", rule_name="ChatGPT Upload", category="Exfil")])))
+    out = OPS.find_ai_service_hits(dict(CONFIG), {"device_ip": "198.51.100.3"})
+    assert [(h["rule_name"], h["rule_category"], h["matched_on"]) for h in out["hits"]] == [("ChatGPT Upload", "Exfil", "rule")]
+
+
+def test_an_answer_without_rules_still_finds_indicators(http):
+    det = {"uuid": "d1", "rule_uuid": "r1", "indicators": [{"field": "http:host.domain", "values": ["example.org", "chatgpt.com"]}]}
+    http.route("GET", "/v1/detections", FakeResponse(200, {"detections": [det], "rules": None}))
+    out = OPS.find_ai_service_hits(dict(CONFIG), {"device_ip": "198.51.100.3"})
+    assert out["domains_seen"] == ["chatgpt.com"]
 
 
 def test_page_full_flag_when_the_query_limit_is_reached(monkeypatch):

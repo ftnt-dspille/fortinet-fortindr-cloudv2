@@ -10,7 +10,7 @@ import pathlib
 import pytest
 import yaml
 
-from conftest import CONFIG, OPS
+from conftest import CONFIG, OPS, detections_answer
 from test_use_cases import _render
 
 USE_CASES = pathlib.Path(__file__).resolve().parents[1] / "use_cases" / "deferred" / "playbooks.yaml"
@@ -25,7 +25,7 @@ DETECTIONS_AI = [{"uuid": "d1", "rule_name": "Generative AI Upload", "rule_categ
                   "username": "jdoe", "hostname": "host-1"},
                  {"uuid": "d2", "rule_name": "Port Scan", "rule_category": "Recon", "status": "active",
                   "first_seen": "2026-12-01T10:02:00Z",
-                  "indicators": [{"type": "dns.query", "value": "chatgpt.com"}]}]
+                  "indicators": [{"field": "dns:query.domain", "values": ["chatgpt.com"]}]}]
 
 
 class Run:
@@ -43,7 +43,7 @@ class Run:
     def _ndr(self, params):
         det = [d for d in self.detections]
         ndr = type("NDR", (), {})()
-        ndr.make_rest_call = lambda endpoint, params=None, **_k: {"detections": det}
+        ndr.make_rest_call = lambda endpoint, params=None, **_k: detections_answer(det)
         original = OPS.FortiNDR
         OPS.FortiNDR = lambda config: ndr
         try:

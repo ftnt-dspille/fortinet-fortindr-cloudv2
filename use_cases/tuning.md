@@ -13,37 +13,37 @@ a blank CIDR falls back to the alert's source IP as a /32.
 
 Problem: a rule keeps alerting for an expected device. Mutes that device for that rule only.
 
-Chain: `create_rule_muted_device` (rule uuid, account UUID, CIDR, description via `additional_fields`) → `get_rule_muted_devices` (confirm).
+Chain: `create_rule_muted_device` (rule uuid, account UUID, CIDR, description via `additional_fields`) -> `get_rule_muted_devices` (confirm).
 
 Rule uuid: read from the alert's `sourcedata` (the detection record carries `rule_uuid`). When absent, `get_detection_rules` is searched by the alert's rule name and only an exact name match is used.
 
 Inputs: FortiNDR account UUID, CIDR (blank = alert source IP /32; a CIDR typed without a prefix gets /32), note.
 
-Branches: missing account/CIDR → comment, no write. Record has no rule uuid → rule lookup by name → no match → comment, no write. Otherwise create, confirm, and comment "Confirmed" or "NOT confirmed".
+Branches: missing account/CIDR -> comment, no write. Record has no rule uuid -> rule lookup by name -> no match -> comment, no write. Otherwise create, confirm, and comment "Confirmed" or "NOT confirmed".
 
-Companion: **Tune: Unmute Device for This Rule** (`get_rule_muted_devices` → `delete_rule_muted_device` → confirm). It deletes only the entry whose CIDR matches. Not muted → comment, nothing deleted.
+Companion: **Tune: Unmute Device for This Rule** (`get_rule_muted_devices` -> `delete_rule_muted_device` -> confirm). It deletes only the entry whose CIDR matches. Not muted -> comment, nothing deleted.
 
 ### 2. Tune: Exclude a Scanner or Test Device
 
 Problem: a scanner or test host should be removed from detection for the whole account.
 
-Chain: `create_excluded_device` (account, CIDR, description) → `list_excluded_devices` (confirm).
+Chain: `create_excluded_device` (account, CIDR, description) -> `list_excluded_devices` (confirm).
 
 Inputs: account UUID, CIDR (blank = alert source IP /32), description (blank = names the alert).
 
-Companion: **Tune: Remove Excluded Device** (`list_excluded_devices` → `delete_excluded_device` by the matching uuid → confirm). Not excluded → comment, nothing deleted.
+Companion: **Tune: Remove Excluded Device** (`list_excluded_devices` -> `delete_excluded_device` by the matching uuid -> confirm). Not excluded -> comment, nothing deleted.
 
 ### 3. Tune: Mute or Unmute This Detection
 
 Problem: one detection is a known false positive. Mute or un-mute that one detection.
 
-Chain: `mute_detection` or `unmute_detection` (the alert's source id is the detection uuid) → `get_detections` filtered by the alert's device IP → comment.
+Chain: `mute_detection` or `unmute_detection` (the alert's source id is the detection uuid) -> `get_detections` filtered by the alert's device IP -> comment.
 
 Inputs: action (Mute / Unmute), optional mute comment.
 
 Result rule: the outcome is judged by the read-back, not by the call. `mute_detection` against an unknown detection returns HTTP 200 with `{"message": "Not Found"}`, so a step that only checks for success would falsely report a mute. The comment says "muted" only when the detection appears in the device's detection list with `muted: true` (or `muted: false` for unmute).
 
-Branches: no detection uuid → comment, nothing called. Action other than Mute/Unmute → comment. Otherwise call, read back, comment.
+Branches: no detection uuid -> comment, nothing called. Action other than Mute/Unmute -> comment. Otherwise call, read back, comment.
 
 No companion: the action is itself the undo (choose Unmute).
 
@@ -51,11 +51,11 @@ No companion: the action is itself the undo (choose Unmute).
 
 Problem: track an IP as blacklisted in FortiNDR entity tracking.
 
-Chain: `add_ip_blacklist` (account UUID, IP) → `get_ip_blacklist` (confirm listed).
+Chain: `add_ip_blacklist` (account UUID, IP) -> `get_ip_blacklist` (confirm listed).
 
 Inputs: account UUID, IP to list (Alert source IP / Alert destination IP / Custom IP, plus the custom IP).
 
-Branches: no account or no IP (for example the alert has no destination IP) → comment, no write.
+Branches: no account or no IP (for example the alert has no destination IP) -> comment, no write.
 
 Companion: **Respond: Remove IP from NDR IP Blacklist**. It reads the blacklist first and deletes only when the IP is listed; otherwise it comments "not listed". Then `delete_ip_blacklist` and a read-back.
 
@@ -63,7 +63,7 @@ Companion: **Respond: Remove IP from NDR IP Blacklist**. It reads the blacklist 
 
 Problem: give an entity (IP or domain) from the alert a `tag` annotation, so the label shows in later FortiNDR views.
 
-Chain: `retrieve_annotations` (value = label, looks for an existing tag) → either reuse the existing annotation or `add_annotation` → `add_or_replace_entities_to_annotation` (attach the entity) → `retrieve_annotation_for_entities` (confirm).
+Chain: `retrieve_annotations` (value = label, looks for an existing tag) -> either reuse the existing annotation or `add_annotation` -> `add_or_replace_entities_to_annotation` (attach the entity) -> `retrieve_annotation_for_entities` (confirm).
 
 Payload: `add_annotation` takes `{"name": "tag", "value": "<label>"}` (singular `value`); `values` is rejected by the API with HTTP 400 "unexpected field 'annotations.values'". Reads return `annotation.values` as a list.
 
@@ -71,13 +71,13 @@ Entity type: an entity made of digits and dots is `ip`, anything else `domain`.
 
 Inputs: account UUID, label, entity (blank = alert source IP).
 
-Branches: missing input → comment. Existing tag → attach. No tag → create, then attach. A failed create → "could not be created" comment (not exercised live; see below).
+Branches: missing input -> comment. Existing tag -> attach. No tag -> create, then attach. A failed create -> "could not be created" comment (not exercised live; see below).
 
-Companion: **Annotate: Remove Annotation** (`retrieve_annotation_for_entities` → `delete_annotation` → confirm). Deleting an annotation removes the tag from every entity it labels, not only the one named. The playbook description and comments say so. No tag on the entity → comment, nothing deleted.
+Companion: **Annotate: Remove Annotation** (`retrieve_annotation_for_entities` -> `delete_annotation` -> confirm). Deleting an annotation removes the tag from every entity it labels, not only the one named. The playbook description and comments say so. No tag on the entity -> comment, nothing deleted.
 
 ## Live evidence
 
-Tenant: txph58 (FortiSOC), default configuration "NDR Demo". Real alert used for reads and as the run record: ingested alert `33d7011f-…` (rule "Executable Binary or Script Downloaded from Dotted Quad"). All writes used documentation-range IPs (192.0.2.50, .51, .61) or the domain `tuning-test.example.com`. Three test alerts were created and deleted for branches that need a missing rule or detection uuid.
+Run on a lab tenant with the default configuration. Real alert used for reads and as the run record: an ingested alert (rule "Executable Binary or Script Downloaded from Dotted Quad"). All writes used documentation-range IPs (192.0.2.50, .51, .61) or the domain `tuning-test.example.com`. Three test alerts were created and deleted for branches that need a missing rule or detection uuid.
 
 Deployed collection: 9 playbooks (uuid ids in the push log). Final consolidated pass on the final deploy, 26 runs, all finished with the expected steps:
 
@@ -118,7 +118,7 @@ Defects found and fixed during the live work:
 - Detection mute/unmute trusted the HTTP reply, which was 200 with "Not Found"; changed to a read-back.
 - A CIDR typed without a prefix is now given /32.
 
-Tenant snapshot (`list_muted_devices`, `list_excluded_devices`, `get_ip_blacklist`, `retrieve_annotations`), before the work and after the final pass: muted devices 1 → 1 (the same pre-existing 5.5.5.5/32 entry), excluded 0 → 0, blacklist empty → empty, annotations 18 → 18 with identical uuids. Diff: none.
+Tenant snapshot (`list_muted_devices`, `list_excluded_devices`, `get_ip_blacklist`, `retrieve_annotations`), before the work and after the final pass: muted devices 1 -> 1 (the same pre-existing 5.5.5.5/32 entry), excluded 0 -> 0, blacklist empty -> empty, annotations 18 -> 18 with identical uuids. Diff: none.
 
 ## Not run live
 

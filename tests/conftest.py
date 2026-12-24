@@ -41,6 +41,7 @@ def _load_operations():
 
 
 OPS = _load_operations()
+OPS.upload_file_to_cyops = lambda **kw: {"@type": "Attachment", "name": kw["name"], "file": {"filename": kw["filename"]}}
 INFO = json.loads((PKG / "info.json").read_text(encoding="utf-8"))
 CONNECTOR_OPS = {o["operation"]: o for o in INFO["operations"]}
 CONFIG = {
@@ -97,6 +98,16 @@ class Http:
     @property
     def last(self):
         return self.calls[-1]
+
+
+def detections_answer(detections):
+    """The API's answer for detections written flat: a detection only has its rule's uuid, the rules come beside them."""
+    out = {"total_count": len(detections), "detections": [], "rules": []}
+    for det in detections:
+        rule = {"uuid": "rule-of-" + det["uuid"], "name": det.get("rule_name"), "category": det.get("rule_category")}
+        out["rules"].append(rule)
+        out["detections"].append({**{k: v for k, v in det.items() if k not in ("rule_name", "rule_category")}, "rule_uuid": rule["uuid"]})
+    return out
 
 
 @pytest.fixture

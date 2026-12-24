@@ -22,7 +22,7 @@ Chain:
 Branches: no detection UUID, no events (or lookup failed), file not written, no attachment record,
 link failed (comment says the file is not linked), success.
 
-Live (txph58, alert 33d7011f, sensor gdm14): run pk 1920141 finished; the path was Start, Set Context,
+Live (lab tenant, one ingested alert): run pk 1920141 finished; the path was Start, Set Context,
 Have Detection, Get Detection Events, Have Events, Summarize Events, Build Event File, Have Event File,
 Create Event Attachment, Have Attachment, Link Event Attachment, Have Link, Comment Attached, End.
 Earlier deploy: run 1919955 (same path). Test comments and attachments were deleted afterwards.
@@ -47,8 +47,8 @@ Branches: no detection UUID or device IP; no rule (window unknown); detection no
 list; no covering task (comment names the sensor and window to capture); covering task without files
 (comment names its status); download with no attachment record; download linked or not linked.
 
-Live (txph58, alert 33d7011f): run pk 1920154 finished, path to "Report No Capture" (window
-2026-12-14T09:14:56Z, sensor gdm14, no covering task). Run 1919989 covered the window lookup.
+Live (lab tenant, the same alert): run pk 1920154 finished, path to "Report No Capture" (window
+2026-12-14T09:14:56Z, no covering task). Run 1919989 covered the window lookup.
 
 Not run live: covering with files and the download branch. This tenant has no PCAP-capable sensor and no
 task with files. The download step follows the output of `download_pcap_task_file` (the attachment
@@ -77,7 +77,7 @@ so the device count is a floor for a noisy rule.
 Branches: no detection UUID or device IP; no rule; every lookup is `ignore_errors`, and a failed lookup
 shows as a gap in the comment.
 
-Live (txph58, alert 33d7011f): run pk 1920173 finished (earlier run 1920118 with the same data: rule
+Live (lab tenant, the same alert): run pk 1920173 finished (earlier run 1920118 with the same data: rule
 "Executable Binary or Script Downloaded from Dotted Quad", 10 device hits across 10 buckets, 6 devices on the
 rule, entity tagged NESSUS SCANNER). Test comments were deleted afterwards.
 

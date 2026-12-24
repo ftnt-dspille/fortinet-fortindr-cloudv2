@@ -5,7 +5,8 @@ Copyright (c) 2026 Fortinet Inc
 Copyright end
 """
 
-import requests, json, os
+import requests, json, os, re
+from urllib.parse import urlsplit
 from django.conf import settings
 from connectors.core.connector import ConnectorError, get_logger
 from .constants import *
@@ -25,6 +26,24 @@ class FortiNDR(object):
         self.verify_ssl = config.get('verify_ssl')
 
     def make_rest_call(self, url, method='GET', data=None, params=None):
+        response = self._request(url, method, data, params)
+        if response.status_code == 404:
+            return {"message": "Not Found"}
+        if 'json' in str(response.headers):
+            return response.json()
+        return dict()
+
+    def download(self, url):
+        """A file: its content and its name (from Content-Disposition), or (None, None) when it does not exist."""
+        response = self._request(url)
+        if response.status_code == 404:
+            return None, None
+        disposition = {k.lower(): v for k, v in dict(response.headers).items()}.get('content-disposition') or ''
+        name = re.search(r'filename="?([^";]+)', disposition)
+        return response.content, os.path.basename(name.group(1).strip()) if name else ''
+
+    def _request(self, url, method='GET', data=None, params=None):
+        """The response of a call that worked or was answered with 404; anything else is a ConnectorError."""
         try:
             headers = {
                 'Authorization': 'IBToken ' + self.api_key,
@@ -34,15 +53,9 @@ class FortiNDR(object):
             response = requests.request(method, url, data=data, params=params,
                                         headers=headers,
                                         verify=self.verify_ssl)
-            logger.debug("response_content {0}:{1}".format(response.status_code, response.content))
-            if response.ok or response.status_code == 204:
-                logger.info('Successfully got response for url {0}'.format(url))
-                if 'json' in str(response.headers):
-                    return response.json()
-                else:
-                    return dict()
-            elif response.status_code == 404:
-                return {"message": "Not Found"}
+            logger.debug("response status {0}, {1} bytes".format(response.status_code, len(response.content or b'')))
+            if response.ok or response.status_code in (204, 404):
+                return response
             elif response.status_code == 500:
                 raise ConnectorError("Internal Server Error")
             else:
@@ -94,52 +107,35 @@ def build_payload(payload):
     return payload
 
 
+def _server(config, us_url, eu_url):
+    """The address of one of the APIs in the configured region. With API Base URL set, the same path on that server."""
+    url = us_url if config.get('cloud_region') == "US Region" else eu_url
+    base = (config.get('api_base_url') or '').strip().rstrip('/')
+    return base + urlsplit(url).path if base else url
+
+
 def sensor_cloud_region(config):
-    if config.get('cloud_region') == "US Region":
-        cloud_region = US_Sensors
-    else:
-        cloud_region = EU_Sensors
-    return cloud_region
+    return _server(config, US_Sensors, EU_Sensors)
 
 
 def detection_cloud_region(config):
-    if config.get('cloud_region') == "US Region":
-        cloud_region = US_Detection
-    else:
-        cloud_region = EU_Detection
-    return cloud_region
+    return _server(config, US_Detection, EU_Detection)
 
 
 def annotation_cloud_region(config):
-    if config.get('cloud_region') == "US Region":
-        cloud_region = US_Annotation
-    else:
-        cloud_region = EU_Annotation
-    return cloud_region
+    return _server(config, US_Annotation, EU_Annotation)
 
 
 def annotation_bulk_cloud_region(config):
-    if config.get('cloud_region') == "US Region":
-        cloud_region = US_Annotation_Bulk
-    else:
-        cloud_region = EU_Annotation_Bulk
-    return cloud_region
+    return _server(config, US_Annotation_Bulk, EU_Annotation_Bulk)
 
 
 def entity_cloud_region(config):
-    if config.get('cloud_region') == "US Region":
-        cloud_region = US_Entity
-    else:
-        cloud_region = EU_Entity
-    return cloud_region
+    return _server(config, US_Entity, EU_Entity)
 
 
 def entity_tracking_cloud_region(config):
-    if config.get('cloud_region') == "US Region":
-        cloud_region = US_Entity_Tracking
-    else:
-        cloud_region = EU_Entity_Tracking
-    return cloud_region
+    return _server(config, US_Entity_Tracking, EU_Entity_Tracking)
 
 
 def get_pcap_tasks(config, params):
@@ -157,24 +153,15 @@ def get_pcap_tasks(config, params):
 
 
 def download_pcap_task_file(config, params):
-    ndr = FortiNDR(config)
-    task_uuid = params.pop('task_uuid')
-    cloud_region = sensor_cloud_region(config)
-    endpoint = cloud_region + 'pcaptasks/{0}/download/file'.format(task_uuid)
-    params = build_payload(params)
-    response = ndr.make_rest_call(endpoint, params=params)
-    try:
-        if response.get('message'):
-            return response
-    except:
-        file_name = response[1]
-        path = os.path.join(settings.TMP_FILE_ROOT, file_name)
-        logger.error("Path: {0}".format(path))
-        with open(path, 'wb') as fp:
-            fp.write(response[0])
-        attach_response = upload_file_to_cyops(file_path=file_name, filename=file_name,
-                                               name=file_name, create_attachment=True)
-        return attach_response
+    task_uuid = params.get('task_uuid')
+    endpoint = sensor_cloud_region(config) + 'pcaptasks/{0}/download/file'.format(task_uuid)
+    content, file_name = FortiNDR(config).download(endpoint)
+    if content is None:
+        return {"message": "Not Found"}
+    file_name = file_name or 'pcap_task_{0}'.format(task_uuid)
+    with open(os.path.join(settings.TMP_FILE_ROOT, file_name), 'wb') as fp:
+        fp.write(content)
+    return upload_file_to_cyops(file_path=file_name, filename=file_name, name=file_name, create_attachment=True)
 
 
 def terminate_pcap_task(config, params):
@@ -412,8 +399,8 @@ def classify_ai_hits(detections, domains):
             matched = ('rule', pattern)
         else:
             for ind in det.get('indicators') or []:
-                value = str(ind.get('value') or '').lower().rstrip('.')
-                domain = next((d for d in domains if value == d or value.endswith('.' + d)), None)
+                values = [str(v or '').lower().rstrip('.') for v in ind.get('values') or []]
+                domain = next((d for d in domains for v in values if v == d or v.endswith('.' + d)), None)
                 if domain:
                     matched = ('indicator', domain)
                     break
@@ -462,7 +449,11 @@ def find_ai_service_hits(config, params):
     }
     endpoint = detection_cloud_region(config) + 'detections'
     resp = ndr.make_rest_call(endpoint, params=build_payload(query)) or {}
-    detections = resp.get('detections') or []
+    # A detection names its rule by uuid; the rules come beside the detections.
+    rules = {rule.get('uuid'): rule for rule in resp.get('rules') or []}
+    detections = [dict(det, rule_name=rules.get(det.get('rule_uuid'), {}).get('name'),
+                       rule_category=rules.get(det.get('rule_uuid'), {}).get('category'))
+                  for det in resp.get('detections') or []]
     result = classify_ai_hits(detections, domains)
     result.update({'device_ip': device_ip, 'source': 'live', 'scanned': len(detections),
                    'page_full': len(detections) >= 1000})
@@ -735,23 +726,9 @@ def add_or_replace_entities_to_annotation(config, params):
 
 
 def execute_an_api_call(config, params):
-    try:
-        ndr = FortiNDR(config)
-        endpoint = params.get("endpoint")
-        headers = {'Content-Type': 'application/json', 'Authorization': 'IBToken ' + ndr.api_key}
-        http_method = params.get("method")
-        query_params = params.get("query_params") if params.get("query_params") else {}
-        payload = json.dumps(params.get("payload")) if params.get("payload") else {}
-        logger.debug("Payload: {0}".format(payload))
-        response = requests.request(method=http_method, url=endpoint, headers=headers, data=payload, params=query_params, verify=ndr.verify_ssl)
-        if response.ok or response.status_code == 204:
-            if 'json' in str(response.headers):
-                return response.json()
-            else:
-                return dict()
-    except Exception as err:
-        logger.exception("{0}".format(str(err)))
-        raise ConnectorError("{0}".format(str(err)))
+    payload = json.dumps(params.get("payload")) if params.get("payload") else {}
+    return FortiNDR(config).make_rest_call(params.get("endpoint"), method=params.get("method"), data=payload,
+                                           params=params.get("query_params") or {})
 
 
 def login(config, params):
@@ -780,11 +757,18 @@ def _check_health(config):
 
 
 def investigation_cloud_region(config):
-    return US_Investigation if config.get('cloud_region') == "US Region" else EU_Investigation
+    return _server(config, US_Investigation, EU_Investigation)
 
 
 def entity_v2_cloud_region(config):
-    return US_EntityV2 if config.get('cloud_region') == "US Region" else EU_EntityV2
+    return _server(config, US_EntityV2, EU_EntityV2)
+
+
+def _with_lists(body, *names):
+    """Turn these fields into lists, however the playbook passed them; a field left empty stays out of the call."""
+    for name in names:
+        body[name] = _string_list(body.get(name)) or None
+    return body
 
 
 def _ndr_call(config, endpoint, method='GET', query=None, body=None):
@@ -808,6 +792,7 @@ def unmute_detection(config, params):
 def create_rule(config, params):
     endpoint = detection_cloud_region(config) + 'rules'
     body = {k: params.get(k) for k in ['account_uuid', 'name', 'category', 'query_signature', 'description', 'severity', 'confidence', 'device_ip_fields', 'indicator_fields', 'run_account_uuids', 'auto_resolution_minutes']}
+    _with_lists(body, 'device_ip_fields', 'indicator_fields', 'run_account_uuids')
     body.update(params.get('additional_fields') or {})
     return _ndr_call(config, endpoint, 'POST', None, body)
 
@@ -815,6 +800,7 @@ def update_rule(config, params):
     rule_uuid = params.get('rule_uuid')
     endpoint = detection_cloud_region(config) + 'rules/{rule_uuid}'.format(rule_uuid=rule_uuid)
     body = {k: params.get(k) for k in ['account_uuid', 'name', 'category', 'query_signature', 'description', 'severity', 'confidence', 'device_ip_fields', 'indicator_fields', 'run_account_uuids', 'auto_resolution_minutes']}
+    _with_lists(body, 'device_ip_fields', 'indicator_fields', 'run_account_uuids')
     body.update(params.get('additional_fields') or {})
     return _ndr_call(config, endpoint, 'PUT', None, body)
 
@@ -997,6 +983,7 @@ def create_subscription(config, params):
     body = {'name': params.get('name'), 'subscription_types': params.get('subscription_types'),
             'enabled': True if params.get('enabled') is None else bool(params.get('enabled')),
             'account_uuids': [account] if account else []}
+    _with_lists(body, 'subscription_types')
     body.update(params.get('additional_fields') or {})
     return _ndr_call(config, endpoint, 'POST', None, body)
 
@@ -1005,6 +992,7 @@ def update_subscription(config, params):
     subscription_uuid = params.get('subscription_uuid')
     endpoint = detection_cloud_region(config) + 'subscriptions/{subscription_uuid}'.format(subscription_uuid=subscription_uuid)
     body = {k: params.get(k) for k in ['name', 'subscription_types']}
+    _with_lists(body, 'subscription_types')
     body['enabled'] = True if params.get('enabled') is None else bool(params.get('enabled'))
     body.update(params.get('additional_fields') or {})
     return _ndr_call(config, endpoint, 'PUT', None, body)
@@ -1109,6 +1097,7 @@ def get_investigation(config, params):
 def create_investigation(config, params):
     endpoint = investigation_cloud_region(config) + 'investigations'
     body = {k: params.get(k) for k in ['account_uuid', 'name', 'description', 'query_account_uuids']}
+    _with_lists(body, 'query_account_uuids')
     body.update(params.get('additional_fields') or {})
     return _ndr_call(config, endpoint, 'POST', None, body)
 
@@ -1181,7 +1170,7 @@ def get_playbook(config, params):
 def add_investigation_playbook(config, params):
     investigation_uuid = params.get('investigation_uuid')
     endpoint = investigation_cloud_region(config) + 'investigations/{investigation_uuid}/playbooks'.format(investigation_uuid=investigation_uuid)
-    body = {k: params.get(k) for k in ['playbook_uuid']}
+    body = {k: params.get(k) for k in ['playbook_uuid', 'start_date', 'end_date']}
     body.update(params.get('additional_fields') or {})
     return _ndr_call(config, endpoint, 'POST', None, body)
 

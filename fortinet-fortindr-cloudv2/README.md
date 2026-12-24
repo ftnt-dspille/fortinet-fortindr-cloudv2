@@ -37,6 +37,7 @@ Create a configuration under **Connectors**, then fill in:
 | API Key | Your FortiNDR Cloud API key. The field is masked in FortiSOAR. |
 | Account UUID | The account the operations act on. Used as the default for list and create calls. |
 | Verify SSL | Leave on unless your network inspects TLS. |
+| API Base URL (override) | Leave empty. Only for a proxy or test server that serves the same paths. |
 
 Run the health check. The configuration shows **Available** when the key and account work.
 

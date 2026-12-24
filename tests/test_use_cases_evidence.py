@@ -35,8 +35,8 @@ NAMES = {
     "triage": "Triage: Detection Context Pack for Alert",
     "resolve": "Close the Loop: Resolve Detection in FortiNDR",
 }
-ALERT = {"@id": "/api/3/alerts/33d7011f-ca73-493d-8fb8-4dd40b056cb4",
-         "sourceId": "622d5acb-c67d-4fd4-a11b-d12208d89535",
+ALERT = {"@id": "/api/3/alerts/00000000-0000-4000-8000-000000000033",
+         "sourceId": "00000000-0000-4000-8000-000000000040",
          "sourceIp": "192.0.2.10", "reportingDeviceName": "sensor-1",
          "ruleName": "Example rule", "name": "Example rule"}
 DETECTION = ALERT["sourceId"]

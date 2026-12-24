@@ -49,6 +49,17 @@
         "name": "account_uuid"
       },
       {
+        "title": "API Base URL (override)",
+        "description": "Leave empty to use the FortiNDR Cloud servers of the selected region. Set to a proxy or test server that serves the same paths, for example https://proxy.example.com/fortindr.",
+        "tooltip": "Leave empty to use the FortiNDR Cloud servers of the selected region.",
+        "name": "api_base_url",
+        "type": "text",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "value": ""
+      },
+      {
         "title": "Verify SSL",
         "description": "Specifies whether the SSL certificate for the server is to be verified or not.",
         "name": "verify_ssl",
@@ -4411,9 +4422,9 @@
           "title": "Query Account UUIDs",
           "name": "query_account_uuids",
           "type": "text",
-          "description": "Comma-separated or JSON list. Query Account UUIDs.",
-          "tooltip": "Comma-separated or JSON list. Query Account UUIDs.",
-          "required": false
+          "description": "Comma-separated or JSON list. The accounts whose events the queries of this investigation search.",
+          "tooltip": "The accounts whose events the queries of this investigation search.",
+          "required": true
         },
         {
           "title": "Additional Fields",
@@ -4923,8 +4934,24 @@
           "type": "select",
           "description": "Playbook UUID.",
           "tooltip": "Playbook UUID.",
-          "required": false,
+          "required": true,
           "apiOperation": "list_playbook_options"
+        },
+        {
+          "title": "Start Date",
+          "name": "start_date",
+          "type": "text",
+          "description": "Start of the time range the queries of the playbook search, for example 2026-01-31T00:00:00Z.",
+          "tooltip": "Start of the time range the queries of the playbook search, for example 2026-01-31T00:00:00Z.",
+          "required": true
+        },
+        {
+          "title": "End Date",
+          "name": "end_date",
+          "type": "text",
+          "description": "End of the time range the queries of the playbook search.",
+          "tooltip": "End of the time range the queries of the playbook search.",
+          "required": false
         },
         {
           "title": "Additional Fields",
