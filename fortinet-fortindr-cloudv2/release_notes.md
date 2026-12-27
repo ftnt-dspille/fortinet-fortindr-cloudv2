@@ -1,3 +1,13 @@
+## What's New in 1.2.16
+
+- Find AI Service Hits finds hits. It read fields the API does not send and always answered 0; it now looks up the rule by its UUID and reads the indicator's values.
+- Download PCAP Task File saves the file and attaches it. Before, every file was dropped. Not proven: this was tested offline and against a mock only, never on a live FortiNDR Cloud tenant.
+- List inputs (device IP fields, indicator fields, account UUIDs, subscription types) are sent as lists.
+- Create Investigation and Add Investigation Playbook ask for the fields the API requires.
+- Execute an API Call reports a refused call instead of returning nothing.
+- Responses are no longer written to the debug log.
+- An optional API base URL, for a proxy or a test server.
+
 ## What's New in 1.2.15
 
 - 23 use-case playbooks in four sample collections (Investigation, Evidence, Sensors and Posture, Tuning and Response), run against a live FortiNDR Cloud tenant. They chain operations the way an analyst does: attach detection events or a covering packet capture to the alert, build a "real or noise" context pack, mute or exclude noisy devices and undo it, blacklist-track an IP, annotate entities, check sensor and telemetry health, report detection posture, review and disable a rule, hunt other devices that hit the same detection, close out an investigation, and find Shadow AI hits.
