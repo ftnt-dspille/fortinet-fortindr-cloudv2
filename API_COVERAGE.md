@@ -1,7 +1,7 @@
 # FortiNDR Cloud API coverage (connector vs official 2025 reference)
 
 Source: official FNDN docs (file 460), downloaded to
-`~/PycharmProjects/fndn-fortiapi-specs/downloads/FortiNDR-Cloud/` - Detections,
+`~/PycharmProjects/tools/fndn-fortiapi-specs/downloads/FortiNDR-Cloud/` - Detections,
 Investigation, Sensor, Entity API References. Auth is `IBToken <key>` (header; docs
 also show a `cookie: IBToken=`). Regions: US `*.icebrg.io`, EU `*.fortindr.forticloud.com`.
 
