@@ -1,0 +1,846 @@
+{
+  "name": "get_annotated_entities ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v2/annotated_entities",
+    "queryParameters": {
+      "account_uuid": {
+        "equalTo": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "total": 24,
+      "limit": 100,
+      "offset": 0,
+      "account_entity_annotations": [
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "entity": {
+            "entity": "text-cdbccdf3",
+            "entity_type": "ip"
+          },
+          "annotations": [
+            {
+              "name": "text-3d6664d4",
+              "values": [
+                "text-8871e2cd"
+              ]
+            }
+          ]
+        },
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "entity": {
+            "entity": "text-23c0c180",
+            "entity_type": "ip"
+          },
+          "annotations": [
+            {
+              "name": "text-c45ac41c",
+              "values": [
+                "text-11189897"
+              ]
+            },
+            {
+              "name": "text-3d6664d4",
+              "values": [
+                "text-70068a99"
+              ]
+            }
+          ]
+        },
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "entity": {
+            "entity": "text-0a7c66b4",
+            "entity_type": "ip"
+          },
+          "annotations": [
+            {
+              "name": "text-fdbefefa",
+              "values": [
+                "text-44b24059"
+              ]
+            },
+            {
+              "name": "text-dad7383d",
+              "values": [
+                "text-084ceac7"
+              ]
+            },
+            {
+              "name": "text-88bb4c52",
+              "values": [
+                "text-3e6fdec2"
+              ]
+            },
+            {
+              "name": "text-3d6664d4",
+              "values": [
+                "Online"
+              ]
+            }
+          ]
+        },
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "entity": {
+            "entity": "text-ff28986f",
+            "entity_type": "ip"
+          },
+          "annotations": [
+            {
+              "name": "text-3d6664d4",
+              "values": [
+                "text-8d206943",
+                "text-84eb264c"
+              ]
+            }
+          ]
+        },
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "entity": {
+            "entity": "text-722e575e",
+            "entity_type": "ip"
+          },
+          "annotations": [
+            {
+              "name": "text-3d6664d4",
+              "values": [
+                "text-d52bf72d"
+              ]
+            }
+          ]
+        },
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "entity": {
+            "entity": "text-1d647845",
+            "entity_type": "ip"
+          },
+          "annotations": [
+            {
+              "name": "text-3d6664d4",
+              "values": [
+                "text-d52bf72d"
+              ]
+            }
+          ]
+        },
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "entity": {
+            "entity": "text-14d47899",
+            "entity_type": "ip"
+          },
+          "annotations": [
+            {
+              "name": "text-3d6664d4",
+              "values": [
+                "text-d52bf72d"
+              ]
+            }
+          ]
+        },
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "entity": {
+            "entity": "text-e99e750c",
+            "entity_type": "ip"
+          },
+          "annotations": [
+            {
+              "name": "text-c45ac41c",
+              "values": [
+                "text-5d931f9a",
+                "text-11189897",
+                "text-837e1de2"
+              ]
+            }
+          ]
+        },
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "entity": {
+            "entity": "text-bf04543e",
+            "entity_type": "ip"
+          },
+          "annotations": [
+            {
+              "name": "text-c45ac41c",
+              "values": [
+                "text-5d931f9a",
+                "text-11189897",
+                "text-837e1de2"
+              ]
+            }
+          ]
+        },
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "entity": {
+            "entity": "text-3318b39a",
+            "entity_type": "ip"
+          },
+          "annotations": [
+            {
+              "name": "text-c45ac41c",
+              "values": [
+                "text-5d931f9a"
+              ]
+            }
+          ]
+        },
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "entity": {
+            "entity": "text-a91b68fe",
+            "entity_type": "ip"
+          },
+          "annotations": [
+            {
+              "name": "text-c45ac41c",
+              "values": [
+                "text-5d931f9a"
+              ]
+            }
+          ]
+        },
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "entity": {
+            "entity": "text-7383ff94",
+            "entity_type": "ip"
+          },
+          "annotations": [
+            {
+              "name": "text-c45ac41c",
+              "values": [
+                "text-1c1f03a5"
+              ]
+            }
+          ]
+        },
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "entity": {
+            "entity": "text-a07ca528",
+            "entity_type": "ip"
+          },
+          "annotations": [
+            {
+              "name": "text-c45ac41c",
+              "values": [
+                "text-11189897"
+              ]
+            }
+          ]
+        },
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "entity": {
+            "entity": "text-1a870a73",
+            "entity_type": "ip"
+          },
+          "annotations": [
+            {
+              "name": "text-c45ac41c",
+              "values": [
+                "text-1c1f03a5"
+              ]
+            }
+          ]
+        },
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "entity": {
+            "entity": "text-75cf6a00",
+            "entity_type": "ip"
+          },
+          "annotations": [
+            {
+              "name": "text-c45ac41c",
+              "values": [
+                "text-11189897"
+              ]
+            }
+          ]
+        },
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "entity": {
+            "entity": "text-e084db72",
+            "entity_type": "ip"
+          },
+          "annotations": [
+            {
+              "name": "text-c45ac41c",
+              "values": [
+                "text-11189897"
+              ]
+            }
+          ]
+        },
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "entity": {
+            "entity": "text-c8243e8a",
+            "entity_type": "ip"
+          },
+          "annotations": [
+            {
+              "name": "text-c45ac41c",
+              "values": [
+                "text-11189897"
+              ]
+            }
+          ]
+        },
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "entity": {
+            "entity": "text-c1382dcd",
+            "entity_type": "ip"
+          },
+          "annotations": [
+            {
+              "name": "text-c45ac41c",
+              "values": [
+                "text-11189897"
+              ]
+            }
+          ]
+        },
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "entity": {
+            "entity": "text-70a0dc96",
+            "entity_type": "ip"
+          },
+          "annotations": [
+            {
+              "name": "text-c45ac41c",
+              "values": [
+                "text-1c1f03a5"
+              ]
+            }
+          ]
+        },
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "entity": {
+            "entity": "text-0584b33b",
+            "entity_type": "ip"
+          },
+          "annotations": [
+            {
+              "name": "text-c45ac41c",
+              "values": [
+                "text-11189897"
+              ]
+            }
+          ]
+        },
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "entity": {
+            "entity": "text-0049e71c",
+            "entity_type": "ip"
+          },
+          "annotations": [
+            {
+              "name": "text-c45ac41c",
+              "values": [
+                "text-11189897"
+              ]
+            }
+          ]
+        },
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "entity": {
+            "entity": "text-6b800ed1",
+            "entity_type": "ip"
+          },
+          "annotations": [
+            {
+              "name": "text-c45ac41c",
+              "values": [
+                "text-11189897"
+              ]
+            }
+          ]
+        },
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "entity": {
+            "entity": "text-6e0d6240",
+            "entity_type": "ip"
+          },
+          "annotations": [
+            {
+              "name": "text-c45ac41c",
+              "values": [
+                "text-11189897"
+              ]
+            }
+          ]
+        },
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "entity": {
+            "entity": "text-f43009f2",
+            "entity_type": "ip"
+          },
+          "annotations": [
+            {
+              "name": "text-c45ac41c",
+              "values": [
+                "text-f7f9905e"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_annotated_entities",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "total": 24,
+          "limit": 100,
+          "offset": 0,
+          "account_entity_annotations": [
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "entity": {
+                "entity": "text-cdbccdf3",
+                "entity_type": "ip"
+              },
+              "annotations": [
+                {
+                  "name": "text-3d6664d4",
+                  "values": [
+                    "text-8871e2cd"
+                  ]
+                }
+              ]
+            },
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "entity": {
+                "entity": "text-23c0c180",
+                "entity_type": "ip"
+              },
+              "annotations": [
+                {
+                  "name": "text-c45ac41c",
+                  "values": [
+                    "text-11189897"
+                  ]
+                },
+                {
+                  "name": "text-3d6664d4",
+                  "values": [
+                    "text-70068a99"
+                  ]
+                }
+              ]
+            },
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "entity": {
+                "entity": "text-0a7c66b4",
+                "entity_type": "ip"
+              },
+              "annotations": [
+                {
+                  "name": "text-fdbefefa",
+                  "values": [
+                    "text-44b24059"
+                  ]
+                },
+                {
+                  "name": "text-dad7383d",
+                  "values": [
+                    "text-084ceac7"
+                  ]
+                },
+                {
+                  "name": "text-88bb4c52",
+                  "values": [
+                    "text-3e6fdec2"
+                  ]
+                },
+                {
+                  "name": "text-3d6664d4",
+                  "values": [
+                    "Online"
+                  ]
+                }
+              ]
+            },
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "entity": {
+                "entity": "text-ff28986f",
+                "entity_type": "ip"
+              },
+              "annotations": [
+                {
+                  "name": "text-3d6664d4",
+                  "values": [
+                    "text-8d206943",
+                    "text-84eb264c"
+                  ]
+                }
+              ]
+            },
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "entity": {
+                "entity": "text-722e575e",
+                "entity_type": "ip"
+              },
+              "annotations": [
+                {
+                  "name": "text-3d6664d4",
+                  "values": [
+                    "text-d52bf72d"
+                  ]
+                }
+              ]
+            },
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "entity": {
+                "entity": "text-1d647845",
+                "entity_type": "ip"
+              },
+              "annotations": [
+                {
+                  "name": "text-3d6664d4",
+                  "values": [
+                    "text-d52bf72d"
+                  ]
+                }
+              ]
+            },
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "entity": {
+                "entity": "text-14d47899",
+                "entity_type": "ip"
+              },
+              "annotations": [
+                {
+                  "name": "text-3d6664d4",
+                  "values": [
+                    "text-d52bf72d"
+                  ]
+                }
+              ]
+            },
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "entity": {
+                "entity": "text-e99e750c",
+                "entity_type": "ip"
+              },
+              "annotations": [
+                {
+                  "name": "text-c45ac41c",
+                  "values": [
+                    "text-5d931f9a",
+                    "text-11189897",
+                    "text-837e1de2"
+                  ]
+                }
+              ]
+            },
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "entity": {
+                "entity": "text-bf04543e",
+                "entity_type": "ip"
+              },
+              "annotations": [
+                {
+                  "name": "text-c45ac41c",
+                  "values": [
+                    "text-5d931f9a",
+                    "text-11189897",
+                    "text-837e1de2"
+                  ]
+                }
+              ]
+            },
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "entity": {
+                "entity": "text-3318b39a",
+                "entity_type": "ip"
+              },
+              "annotations": [
+                {
+                  "name": "text-c45ac41c",
+                  "values": [
+                    "text-5d931f9a"
+                  ]
+                }
+              ]
+            },
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "entity": {
+                "entity": "text-a91b68fe",
+                "entity_type": "ip"
+              },
+              "annotations": [
+                {
+                  "name": "text-c45ac41c",
+                  "values": [
+                    "text-5d931f9a"
+                  ]
+                }
+              ]
+            },
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "entity": {
+                "entity": "text-7383ff94",
+                "entity_type": "ip"
+              },
+              "annotations": [
+                {
+                  "name": "text-c45ac41c",
+                  "values": [
+                    "text-1c1f03a5"
+                  ]
+                }
+              ]
+            },
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "entity": {
+                "entity": "text-a07ca528",
+                "entity_type": "ip"
+              },
+              "annotations": [
+                {
+                  "name": "text-c45ac41c",
+                  "values": [
+                    "text-11189897"
+                  ]
+                }
+              ]
+            },
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "entity": {
+                "entity": "text-1a870a73",
+                "entity_type": "ip"
+              },
+              "annotations": [
+                {
+                  "name": "text-c45ac41c",
+                  "values": [
+                    "text-1c1f03a5"
+                  ]
+                }
+              ]
+            },
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "entity": {
+                "entity": "text-75cf6a00",
+                "entity_type": "ip"
+              },
+              "annotations": [
+                {
+                  "name": "text-c45ac41c",
+                  "values": [
+                    "text-11189897"
+                  ]
+                }
+              ]
+            },
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "entity": {
+                "entity": "text-e084db72",
+                "entity_type": "ip"
+              },
+              "annotations": [
+                {
+                  "name": "text-c45ac41c",
+                  "values": [
+                    "text-11189897"
+                  ]
+                }
+              ]
+            },
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "entity": {
+                "entity": "text-c8243e8a",
+                "entity_type": "ip"
+              },
+              "annotations": [
+                {
+                  "name": "text-c45ac41c",
+                  "values": [
+                    "text-11189897"
+                  ]
+                }
+              ]
+            },
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "entity": {
+                "entity": "text-c1382dcd",
+                "entity_type": "ip"
+              },
+              "annotations": [
+                {
+                  "name": "text-c45ac41c",
+                  "values": [
+                    "text-11189897"
+                  ]
+                }
+              ]
+            },
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "entity": {
+                "entity": "text-70a0dc96",
+                "entity_type": "ip"
+              },
+              "annotations": [
+                {
+                  "name": "text-c45ac41c",
+                  "values": [
+                    "text-1c1f03a5"
+                  ]
+                }
+              ]
+            },
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "entity": {
+                "entity": "text-0584b33b",
+                "entity_type": "ip"
+              },
+              "annotations": [
+                {
+                  "name": "text-c45ac41c",
+                  "values": [
+                    "text-11189897"
+                  ]
+                }
+              ]
+            },
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "entity": {
+                "entity": "text-0049e71c",
+                "entity_type": "ip"
+              },
+              "annotations": [
+                {
+                  "name": "text-c45ac41c",
+                  "values": [
+                    "text-11189897"
+                  ]
+                }
+              ]
+            },
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "entity": {
+                "entity": "text-6b800ed1",
+                "entity_type": "ip"
+              },
+              "annotations": [
+                {
+                  "name": "text-c45ac41c",
+                  "values": [
+                    "text-11189897"
+                  ]
+                }
+              ]
+            },
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "entity": {
+                "entity": "text-6e0d6240",
+                "entity_type": "ip"
+              },
+              "annotations": [
+                {
+                  "name": "text-c45ac41c",
+                  "values": [
+                    "text-11189897"
+                  ]
+                }
+              ]
+            },
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "entity": {
+                "entity": "text-f43009f2",
+                "entity_type": "ip"
+              },
+              "annotations": [
+                {
+                  "name": "text-c45ac41c",
+                  "values": [
+                    "text-f7f9905e"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "error": null
+      }
+    }
+  }
+}

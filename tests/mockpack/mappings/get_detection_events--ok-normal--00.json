@@ -1,0 +1,427 @@
+{
+  "name": "get_detection_events ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1/events",
+    "queryParameters": {
+      "detection_uuid": {
+        "equalTo": "a28ca9b7-99de-5ba8-9e30-5ee17eb4a8e8"
+      },
+      "limit": {
+        "equalTo": "3"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "result_count": 1,
+      "total_count": 1,
+      "events": [
+        {
+          "rule_uuid": "34c4753d-20f5-5245-a9eb-cebfb5bc2211",
+          "event": {
+            "event_type": "http",
+            "uuid": "a2acf916-b4ba-5bf9-9477-a23810720a4e",
+            "customer_id": "id-5ed9ae2611b6",
+            "sensor_id": "id-253f52665a71",
+            "timestamp": "1970-01-01T09:14:56.266Z",
+            "flow_id": "id-f4cf8c5d6173",
+            "src": {
+              "ip": "198.51.100.229",
+              "port": 40958,
+              "ip_bytes": null,
+              "pkts": null,
+              "geo": null,
+              "asn": null,
+              "internal": true,
+              "annotations": {
+                "applications": null,
+                "environments": null,
+                "identified_assets": null,
+                "locations": null,
+                "owners": null,
+                "roles": null,
+                "tags": [
+                  "text-8871e2cd"
+                ]
+              },
+              "device_data_timestamp": null,
+              "device_enrichment_source": null,
+              "device_enrichments_raw": null,
+              "device_hostnames": null,
+              "device_mac": null,
+              "device_mac_from_edr": null,
+              "device_os_name_with_version": null,
+              "device_os_version": null,
+              "device_os_name": null,
+              "device_os_version_major": null,
+              "device_os_version_minor": null,
+              "device_last_logon": null,
+              "device_last_logoff": null
+            },
+            "dst": {
+              "ip": "198.51.100.8",
+              "port": 80,
+              "ip_bytes": null,
+              "pkts": null,
+              "geo": {
+                "location": null,
+                "country": "JP",
+                "subdivision": null,
+                "city": "text-39a8f2e2"
+              },
+              "asn": {
+                "asn": 20473,
+                "org": null,
+                "isp": null,
+                "asn_org": "The Constant Company, LLC"
+              },
+              "internal": false,
+              "device_data_timestamp": null,
+              "device_enrichment_source": null,
+              "device_enrichments_raw": null,
+              "device_hostnames": null,
+              "device_mac": null,
+              "device_mac_from_edr": null,
+              "device_os_name_with_version": null,
+              "device_os_version": null,
+              "device_os_name": null,
+              "device_os_version_major": null,
+              "device_os_version_minor": null,
+              "device_last_logon": null,
+              "device_last_logoff": null
+            },
+            "geo_distance": null,
+            "intel": null,
+            "source": "Zeek",
+            "trans_depth": 1,
+            "method": "GET",
+            "host": {
+              "ip": "198.51.100.8",
+              "port": null,
+              "ip_bytes": null,
+              "pkts": null,
+              "geo": {
+                "location": null,
+                "country": "JP",
+                "subdivision": null,
+                "city": "text-39a8f2e2"
+              },
+              "asn": {
+                "asn": 20473,
+                "org": null,
+                "isp": null,
+                "asn_org": "The Constant Company, LLC"
+              },
+              "internal": false,
+              "device_data_timestamp": null,
+              "device_enrichment_source": null,
+              "device_enrichments_raw": null,
+              "device_hostnames": null,
+              "device_mac": null,
+              "device_mac_from_edr": null,
+              "device_os_name_with_version": null,
+              "device_os_version": null,
+              "device_os_name": null,
+              "device_os_version_major": null,
+              "device_os_version_minor": null,
+              "device_last_logon": null,
+              "device_last_logoff": null
+            },
+            "uri": {
+              "uri": "text-d527e878",
+              "scheme": null,
+              "host": null,
+              "port": -1,
+              "path": "text-d527e878",
+              "query": null,
+              "fragment": null
+            },
+            "referrer": null,
+            "user_agent": "Wget/1.19.1 (linux-gnu)",
+            "request_len": 0,
+            "response_len": 2274080,
+            "status_code": 200,
+            "status_msg": "OK",
+            "info_msg": null,
+            "username": null,
+            "proxied": null,
+            "request_mime": null,
+            "request_mimes": null,
+            "response_mime": "application/x-executable",
+            "response_mimes": [
+              "application/x-executable"
+            ],
+            "headers": {
+              "accept": [
+                "*/*"
+              ],
+              "client_header_names": [
+                "User-Agent",
+                "Accept",
+                "Accept-Encoding",
+                "Host",
+                "Connection"
+              ],
+              "content_md5": null,
+              "content_type": "application/octet-stream",
+              "cookie_length": null,
+              "location": null,
+              "origin": null,
+              "proxied_client_ips": null,
+              "refresh": null,
+              "server": "SimpleHTTP/0.6 Python/2.7.14+",
+              "server_header_names": [
+                "Server",
+                "Date",
+                "Content-type",
+                "Content-Length",
+                "Last-Modified"
+              ],
+              "x_powered_by": null
+            },
+            "http_zscaler_action": null,
+            "cookie_vars": null,
+            "files": [
+              {
+                "name": null,
+                "md5": null,
+                "sha1": null,
+                "sha256": null,
+                "bytes": 2274080,
+                "mime_type": null
+              }
+            ],
+            "application": null
+          }
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_detection_events",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "detection_uuid": "a28ca9b7-99de-5ba8-9e30-5ee17eb4a8e8",
+          "limit": "3"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "detection_uuid": "a28ca9b7-99de-5ba8-9e30-5ee17eb4a8e8",
+          "limit": 3
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "result_count": 1,
+          "total_count": 1,
+          "events": [
+            {
+              "rule_uuid": "34c4753d-20f5-5245-a9eb-cebfb5bc2211",
+              "event": {
+                "event_type": "http",
+                "uuid": "a2acf916-b4ba-5bf9-9477-a23810720a4e",
+                "customer_id": "id-5ed9ae2611b6",
+                "sensor_id": "id-253f52665a71",
+                "timestamp": "1970-01-01T09:14:56.266Z",
+                "flow_id": "id-f4cf8c5d6173",
+                "src": {
+                  "ip": "198.51.100.229",
+                  "port": 40958,
+                  "ip_bytes": null,
+                  "pkts": null,
+                  "geo": null,
+                  "asn": null,
+                  "internal": true,
+                  "annotations": {
+                    "applications": null,
+                    "environments": null,
+                    "identified_assets": null,
+                    "locations": null,
+                    "owners": null,
+                    "roles": null,
+                    "tags": [
+                      "text-8871e2cd"
+                    ]
+                  },
+                  "device_data_timestamp": null,
+                  "device_enrichment_source": null,
+                  "device_enrichments_raw": null,
+                  "device_hostnames": null,
+                  "device_mac": null,
+                  "device_mac_from_edr": null,
+                  "device_os_name_with_version": null,
+                  "device_os_version": null,
+                  "device_os_name": null,
+                  "device_os_version_major": null,
+                  "device_os_version_minor": null,
+                  "device_last_logon": null,
+                  "device_last_logoff": null
+                },
+                "dst": {
+                  "ip": "198.51.100.8",
+                  "port": 80,
+                  "ip_bytes": null,
+                  "pkts": null,
+                  "geo": {
+                    "location": null,
+                    "country": "JP",
+                    "subdivision": null,
+                    "city": "text-39a8f2e2"
+                  },
+                  "asn": {
+                    "asn": 20473,
+                    "org": null,
+                    "isp": null,
+                    "asn_org": "The Constant Company, LLC"
+                  },
+                  "internal": false,
+                  "device_data_timestamp": null,
+                  "device_enrichment_source": null,
+                  "device_enrichments_raw": null,
+                  "device_hostnames": null,
+                  "device_mac": null,
+                  "device_mac_from_edr": null,
+                  "device_os_name_with_version": null,
+                  "device_os_version": null,
+                  "device_os_name": null,
+                  "device_os_version_major": null,
+                  "device_os_version_minor": null,
+                  "device_last_logon": null,
+                  "device_last_logoff": null
+                },
+                "geo_distance": null,
+                "intel": null,
+                "source": "Zeek",
+                "trans_depth": 1,
+                "method": "GET",
+                "host": {
+                  "ip": "198.51.100.8",
+                  "port": null,
+                  "ip_bytes": null,
+                  "pkts": null,
+                  "geo": {
+                    "location": null,
+                    "country": "JP",
+                    "subdivision": null,
+                    "city": "text-39a8f2e2"
+                  },
+                  "asn": {
+                    "asn": 20473,
+                    "org": null,
+                    "isp": null,
+                    "asn_org": "The Constant Company, LLC"
+                  },
+                  "internal": false,
+                  "device_data_timestamp": null,
+                  "device_enrichment_source": null,
+                  "device_enrichments_raw": null,
+                  "device_hostnames": null,
+                  "device_mac": null,
+                  "device_mac_from_edr": null,
+                  "device_os_name_with_version": null,
+                  "device_os_version": null,
+                  "device_os_name": null,
+                  "device_os_version_major": null,
+                  "device_os_version_minor": null,
+                  "device_last_logon": null,
+                  "device_last_logoff": null
+                },
+                "uri": {
+                  "uri": "text-d527e878",
+                  "scheme": null,
+                  "host": null,
+                  "port": -1,
+                  "path": "text-d527e878",
+                  "query": null,
+                  "fragment": null
+                },
+                "referrer": null,
+                "user_agent": "Wget/1.19.1 (linux-gnu)",
+                "request_len": 0,
+                "response_len": 2274080,
+                "status_code": 200,
+                "status_msg": "OK",
+                "info_msg": null,
+                "username": null,
+                "proxied": null,
+                "request_mime": null,
+                "request_mimes": null,
+                "response_mime": "application/x-executable",
+                "response_mimes": [
+                  "application/x-executable"
+                ],
+                "headers": {
+                  "accept": [
+                    "*/*"
+                  ],
+                  "client_header_names": [
+                    "User-Agent",
+                    "Accept",
+                    "Accept-Encoding",
+                    "Host",
+                    "Connection"
+                  ],
+                  "content_md5": null,
+                  "content_type": "application/octet-stream",
+                  "cookie_length": null,
+                  "location": null,
+                  "origin": null,
+                  "proxied_client_ips": null,
+                  "refresh": null,
+                  "server": "SimpleHTTP/0.6 Python/2.7.14+",
+                  "server_header_names": [
+                    "Server",
+                    "Date",
+                    "Content-type",
+                    "Content-Length",
+                    "Last-Modified"
+                  ],
+                  "x_powered_by": null
+                },
+                "http_zscaler_action": null,
+                "cookie_vars": null,
+                "files": [
+                  {
+                    "name": null,
+                    "md5": null,
+                    "sha1": null,
+                    "sha256": null,
+                    "bytes": 2274080,
+                    "mime_type": null
+                  }
+                ],
+                "application": null
+              }
+            }
+          ]
+        },
+        "error": null
+      }
+    }
+  }
+}

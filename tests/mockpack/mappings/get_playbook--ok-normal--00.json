@@ -1,0 +1,201 @@
+{
+  "name": "get_playbook ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1/playbooks/9dc32ef7-ddb3-554a-929f-e54a2d259921"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "playbook": {
+        "uuid": "9dc32ef7-ddb3-554a-929f-e54a2d259921",
+        "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+        "attack_ids": null,
+        "from_interval": {
+          "type": "hour",
+          "value": -25,
+          "relative_to_event": false
+        },
+        "to_interval": {
+          "type": "hour",
+          "value": 1,
+          "relative_to_event": false
+        },
+        "name": "text-f1f2bd6f",
+        "description": "text-51b4eea0",
+        "shared": true,
+        "tags": [
+          "text-b4b375c0",
+          "text-4bcfc2e2"
+        ],
+        "queries": [
+          {
+            "name": "text-88432122",
+            "description": "text-88432122",
+            "query_language": "iql",
+            "query": "text-f072e72d",
+            "limit": null,
+            "sort_by": null,
+            "sort_order": null
+          },
+          {
+            "name": "text-58c80a1d",
+            "description": "text-58c80a1d",
+            "query_language": "iql",
+            "query": "text-30fe4b3b",
+            "limit": null,
+            "sort_by": null,
+            "sort_order": null
+          },
+          {
+            "name": "text-e0d6eac3",
+            "description": "text-8daf1e72",
+            "query_language": "iql",
+            "query": "text-decaf68b",
+            "limit": null,
+            "sort_by": null,
+            "sort_order": null
+          },
+          {
+            "name": "text-a6ee77f0",
+            "description": "text-a6ee77f0",
+            "query_language": "iql",
+            "query": "text-4f978001",
+            "limit": null,
+            "sort_by": null,
+            "sort_order": null
+          },
+          {
+            "name": "text-a7b1de82",
+            "description": "text-a7b1de82",
+            "query_language": "iql",
+            "query": "text-4923dcd3",
+            "limit": null,
+            "sort_by": null,
+            "sort_order": null
+          }
+        ],
+        "variables": [],
+        "categories": [],
+        "created": "1970-01-01T23:20:43.592530Z",
+        "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+        "updated": "1970-01-01T21:32:16.288729Z",
+        "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_playbook",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "playbook_uuid": "9dc32ef7-ddb3-554a-929f-e54a2d259921"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "playbook": {
+            "uuid": "9dc32ef7-ddb3-554a-929f-e54a2d259921",
+            "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+            "attack_ids": null,
+            "from_interval": {
+              "type": "hour",
+              "value": -25,
+              "relative_to_event": false
+            },
+            "to_interval": {
+              "type": "hour",
+              "value": 1,
+              "relative_to_event": false
+            },
+            "name": "text-f1f2bd6f",
+            "description": "text-51b4eea0",
+            "shared": true,
+            "tags": [
+              "text-b4b375c0",
+              "text-4bcfc2e2"
+            ],
+            "queries": [
+              {
+                "name": "text-88432122",
+                "description": "text-88432122",
+                "query_language": "iql",
+                "query": "text-f072e72d",
+                "limit": null,
+                "sort_by": null,
+                "sort_order": null
+              },
+              {
+                "name": "text-58c80a1d",
+                "description": "text-58c80a1d",
+                "query_language": "iql",
+                "query": "text-30fe4b3b",
+                "limit": null,
+                "sort_by": null,
+                "sort_order": null
+              },
+              {
+                "name": "text-e0d6eac3",
+                "description": "text-8daf1e72",
+                "query_language": "iql",
+                "query": "text-decaf68b",
+                "limit": null,
+                "sort_by": null,
+                "sort_order": null
+              },
+              {
+                "name": "text-a6ee77f0",
+                "description": "text-a6ee77f0",
+                "query_language": "iql",
+                "query": "text-4f978001",
+                "limit": null,
+                "sort_by": null,
+                "sort_order": null
+              },
+              {
+                "name": "text-a7b1de82",
+                "description": "text-a7b1de82",
+                "query_language": "iql",
+                "query": "text-4923dcd3",
+                "limit": null,
+                "sort_by": null,
+                "sort_order": null
+              }
+            ],
+            "variables": [],
+            "categories": [],
+            "created": "1970-01-01T23:20:43.592530Z",
+            "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+            "updated": "1970-01-01T21:32:16.288729Z",
+            "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+          }
+        },
+        "error": null
+      }
+    }
+  }
+}

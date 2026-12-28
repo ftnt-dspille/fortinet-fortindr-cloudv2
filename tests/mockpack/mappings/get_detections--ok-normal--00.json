@@ -1,0 +1,719 @@
+{
+  "name": "get_detections ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1/detections",
+    "queryParameters": {
+      "limit": {
+        "equalTo": "3"
+      },
+      "include": {
+        "equalTo": "rules"
+      },
+      "account_uuid": {
+        "equalTo": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+      },
+      "status": {
+        "equalTo": "active"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "result_count": 3,
+      "total_count": 1125,
+      "detections": [
+        {
+          "uuid": "a28ca9b7-99de-5ba8-9e30-5ee17eb4a8e8",
+          "rule_uuid": "34c4753d-20f5-5245-a9eb-cebfb5bc2211",
+          "device_ip": "198.51.100.229",
+          "sensor_id": "id-253f52665a71",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "active",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": null,
+          "resolution": null,
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:host",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:uri.uri",
+              "values": [
+                "text-d527e878"
+              ]
+            },
+            {
+              "field": "http:user_agent",
+              "values": [
+                "text-20aea15c"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:14:56.266941Z",
+          "last_seen": "1970-01-01T09:14:56.266941Z",
+          "created": "1970-01-01T09:21:00.821752Z",
+          "updated": "1970-01-01T09:21:00.821752Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "00bc4835-5aa0-5148-b346-08292341190e",
+          "rule_uuid": "045409dc-be5b-51b3-bec6-de22c9a736b5",
+          "device_ip": "198.51.100.229",
+          "sensor_id": "id-253f52665a71",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "active",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": null,
+          "resolution": null,
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:host",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:uri.uri",
+              "values": [
+                "text-d527e878"
+              ]
+            },
+            {
+              "field": "http:user_agent",
+              "values": [
+                "text-20aea15c"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:14:56.266941Z",
+          "last_seen": "1970-01-01T09:14:56.266941Z",
+          "created": "1970-01-01T09:21:00.793481Z",
+          "updated": "1970-01-01T09:21:00.793481Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "50cd9a04-edcf-5a99-bfa8-633222791658",
+          "rule_uuid": "ccae8780-a721-5ded-8115-fdb0c6341b1a",
+          "device_ip": "198.51.100.153",
+          "sensor_id": "id-253f52665a71",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "active",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": null,
+          "resolution": null,
+          "resolution_comment": null,
+          "indicators": [],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T12:26:16.263270Z",
+          "last_seen": "1970-01-01T12:26:16.263270Z",
+          "created": "1970-01-01T12:30:50.160562Z",
+          "updated": "1970-01-01T12:30:50.160562Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": "failed",
+          "remediation_comment": "text-25f98881"
+        }
+      ],
+      "sort_by": "first_seen",
+      "sort_order": "desc",
+      "offset": 0,
+      "limit": 3,
+      "rules": [
+        {
+          "uuid": "045409dc-be5b-51b3-bec6-de22c9a736b5",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "shared_account_uuids": [
+            "ab87dc2e-13b3-50b7-a741-6d9b1e3dffef"
+          ],
+          "run_account_uuids": [
+            "ab87dc2e-13b3-50b7-a741-6d9b1e3dffef"
+          ],
+          "name": "text-787eb72a",
+          "category": "Attack:Installation",
+          "query_signature": "text-9fd871ed",
+          "description": "text-da50f217",
+          "severity": "high",
+          "confidence": "low",
+          "auto_resolution_minutes": 10080,
+          "enabled": true,
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "created": "1970-01-01T21:27:02.337000Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T21:29:57.950288Z",
+          "critical_updated": "1970-01-01T21:29:57.950288Z",
+          "primary_attack_id": "T1105",
+          "secondary_attack_id": null,
+          "specificity": "procedure",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 1,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 251,
+              "first_seen": "1970-01-01T09:35:58.269000Z",
+              "last_seen": "1970-01-01T09:14:56.266941Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "src.ip"
+          ],
+          "indicator_fields": [
+            "dst.ip",
+            "http:host",
+            "http:uri.uri",
+            "http:user_agent",
+            "http:files.sha256"
+          ],
+          "source_excludes": [],
+          "tags": [
+            "text-08cbe823",
+            "text-f2722e8a"
+          ],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "34c4753d-20f5-5245-a9eb-cebfb5bc2211",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "shared_account_uuids": [
+            "ab87dc2e-13b3-50b7-a741-6d9b1e3dffef"
+          ],
+          "run_account_uuids": [
+            "ab87dc2e-13b3-50b7-a741-6d9b1e3dffef"
+          ],
+          "name": "text-741b6974",
+          "category": "Attack:Installation",
+          "query_signature": "text-b6af3285",
+          "description": "text-52f7ec9c",
+          "severity": "moderate",
+          "confidence": "moderate",
+          "auto_resolution_minutes": 10080,
+          "enabled": true,
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "created": "1970-01-01T23:22:11.307000Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T16:51:23.325321Z",
+          "critical_updated": "1970-01-01T16:51:23.325321Z",
+          "primary_attack_id": "T1105",
+          "secondary_attack_id": null,
+          "specificity": "procedure",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": "dst.ip != '198.51.100.43'",
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 2,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 784,
+              "first_seen": "1970-01-01T09:03:07.538000Z",
+              "last_seen": "1970-01-01T09:14:56.266941Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "src.ip"
+          ],
+          "indicator_fields": [
+            "dst.ip",
+            "http:host",
+            "http:uri.uri",
+            "http:user_agent",
+            "http:files.sha256"
+          ],
+          "source_excludes": [],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "ccae8780-a721-5ded-8115-fdb0c6341b1a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-12303320",
+          "category": "Attack:Exfiltration",
+          "query_signature": "text-9d02feab",
+          "description": "text-921b130e",
+          "severity": "high",
+          "confidence": "moderate",
+          "auto_resolution_minutes": 10080,
+          "enabled": true,
+          "created_user_uuid": "7e4d4f53-469c-5104-9ae3-dac111cef3fc",
+          "created": "1970-01-01T15:26:31.390000Z",
+          "updated_user_uuid": "9a96fda3-bdf1-577d-9d98-7abf2cf80491",
+          "updated": "1970-01-01T22:41:06.012312Z",
+          "critical_updated": "1970-01-01T15:26:31.390000Z",
+          "primary_attack_id": "T1048.001",
+          "secondary_attack_id": null,
+          "specificity": "tool_implementation",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 2,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 301,
+              "first_seen": "1970-01-01T09:04:19.258000Z",
+              "last_seen": "1970-01-01T14:03:26.954690Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "DEFAULT"
+          ],
+          "indicator_fields": null,
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_detections",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "limit": "3",
+          "include": "rules",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "active"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "limit": 3,
+          "include": "rules,indicators"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "result_count": 3,
+          "total_count": 1125,
+          "detections": [
+            {
+              "uuid": "a28ca9b7-99de-5ba8-9e30-5ee17eb4a8e8",
+              "rule_uuid": "34c4753d-20f5-5245-a9eb-cebfb5bc2211",
+              "device_ip": "198.51.100.229",
+              "sensor_id": "id-253f52665a71",
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "status": "active",
+              "muted_device_uuid": null,
+              "muted_rule": false,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "resolution_user_uuid": null,
+              "resolved_by_user_id": null,
+              "resolution_timestamp": null,
+              "resolution": null,
+              "resolution_comment": null,
+              "indicators": [
+                {
+                  "field": "dst.ip",
+                  "values": [
+                    "text-041a60b4"
+                  ]
+                },
+                {
+                  "field": "http:host",
+                  "values": [
+                    "text-041a60b4"
+                  ]
+                },
+                {
+                  "field": "http:uri.uri",
+                  "values": [
+                    "text-d527e878"
+                  ]
+                },
+                {
+                  "field": "http:user_agent",
+                  "values": [
+                    "text-20aea15c"
+                  ]
+                }
+              ],
+              "event_count": 1,
+              "username": null,
+              "hostname": null,
+              "first_seen": "1970-01-01T09:14:56.266941Z",
+              "last_seen": "1970-01-01T09:14:56.266941Z",
+              "created": "1970-01-01T09:21:00.821752Z",
+              "updated": "1970-01-01T09:21:00.821752Z",
+              "assigned_user_uuid": null,
+              "assigned_comment": null,
+              "assigned_timestamp": null,
+              "initial_assigned_timestamp": null,
+              "remediation_status": null,
+              "remediation_comment": null
+            },
+            {
+              "uuid": "00bc4835-5aa0-5148-b346-08292341190e",
+              "rule_uuid": "045409dc-be5b-51b3-bec6-de22c9a736b5",
+              "device_ip": "198.51.100.229",
+              "sensor_id": "id-253f52665a71",
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "status": "active",
+              "muted_device_uuid": null,
+              "muted_rule": false,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "resolution_user_uuid": null,
+              "resolved_by_user_id": null,
+              "resolution_timestamp": null,
+              "resolution": null,
+              "resolution_comment": null,
+              "indicators": [
+                {
+                  "field": "dst.ip",
+                  "values": [
+                    "text-041a60b4"
+                  ]
+                },
+                {
+                  "field": "http:host",
+                  "values": [
+                    "text-041a60b4"
+                  ]
+                },
+                {
+                  "field": "http:uri.uri",
+                  "values": [
+                    "text-d527e878"
+                  ]
+                },
+                {
+                  "field": "http:user_agent",
+                  "values": [
+                    "text-20aea15c"
+                  ]
+                }
+              ],
+              "event_count": 1,
+              "username": null,
+              "hostname": null,
+              "first_seen": "1970-01-01T09:14:56.266941Z",
+              "last_seen": "1970-01-01T09:14:56.266941Z",
+              "created": "1970-01-01T09:21:00.793481Z",
+              "updated": "1970-01-01T09:21:00.793481Z",
+              "assigned_user_uuid": null,
+              "assigned_comment": null,
+              "assigned_timestamp": null,
+              "initial_assigned_timestamp": null,
+              "remediation_status": null,
+              "remediation_comment": null
+            },
+            {
+              "uuid": "50cd9a04-edcf-5a99-bfa8-633222791658",
+              "rule_uuid": "ccae8780-a721-5ded-8115-fdb0c6341b1a",
+              "device_ip": "198.51.100.153",
+              "sensor_id": "id-253f52665a71",
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "status": "active",
+              "muted_device_uuid": null,
+              "muted_rule": false,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "resolution_user_uuid": null,
+              "resolved_by_user_id": null,
+              "resolution_timestamp": null,
+              "resolution": null,
+              "resolution_comment": null,
+              "indicators": [],
+              "event_count": 1,
+              "username": null,
+              "hostname": null,
+              "first_seen": "1970-01-01T12:26:16.263270Z",
+              "last_seen": "1970-01-01T12:26:16.263270Z",
+              "created": "1970-01-01T12:30:50.160562Z",
+              "updated": "1970-01-01T12:30:50.160562Z",
+              "assigned_user_uuid": null,
+              "assigned_comment": null,
+              "assigned_timestamp": null,
+              "initial_assigned_timestamp": null,
+              "remediation_status": "failed",
+              "remediation_comment": "text-25f98881"
+            }
+          ],
+          "sort_by": "first_seen",
+          "sort_order": "desc",
+          "offset": 0,
+          "limit": 3,
+          "rules": [
+            {
+              "uuid": "045409dc-be5b-51b3-bec6-de22c9a736b5",
+              "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+              "shared_account_uuids": [
+                "ab87dc2e-13b3-50b7-a741-6d9b1e3dffef"
+              ],
+              "run_account_uuids": [
+                "ab87dc2e-13b3-50b7-a741-6d9b1e3dffef"
+              ],
+              "name": "text-787eb72a",
+              "category": "Attack:Installation",
+              "query_signature": "text-9fd871ed",
+              "description": "text-da50f217",
+              "severity": "high",
+              "confidence": "low",
+              "auto_resolution_minutes": 10080,
+              "enabled": true,
+              "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+              "created": "1970-01-01T21:27:02.337000Z",
+              "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+              "updated": "1970-01-01T21:29:57.950288Z",
+              "critical_updated": "1970-01-01T21:29:57.950288Z",
+              "primary_attack_id": "T1105",
+              "secondary_attack_id": null,
+              "specificity": "procedure",
+              "rule_accounts": [
+                {
+                  "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+                  "query_filter": null,
+                  "muted": false,
+                  "muted_comment": null,
+                  "muted_user_uuid": null,
+                  "muted_timestamp": null,
+                  "detection_count": 1,
+                  "detection_muted_count": 0,
+                  "detection_resolved_count": 251,
+                  "first_seen": "1970-01-01T09:35:58.269000Z",
+                  "last_seen": "1970-01-01T09:14:56.266941Z",
+                  "auto_resolution_minutes": null,
+                  "tags": []
+                }
+              ],
+              "device_ip_fields": [
+                "src.ip"
+              ],
+              "indicator_fields": [
+                "dst.ip",
+                "http:host",
+                "http:uri.uri",
+                "http:user_agent",
+                "http:files.sha256"
+              ],
+              "source_excludes": [],
+              "tags": [
+                "text-08cbe823",
+                "text-f2722e8a"
+              ],
+              "mitre_classification": "enterprise"
+            },
+            {
+              "uuid": "34c4753d-20f5-5245-a9eb-cebfb5bc2211",
+              "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+              "shared_account_uuids": [
+                "ab87dc2e-13b3-50b7-a741-6d9b1e3dffef"
+              ],
+              "run_account_uuids": [
+                "ab87dc2e-13b3-50b7-a741-6d9b1e3dffef"
+              ],
+              "name": "text-741b6974",
+              "category": "Attack:Installation",
+              "query_signature": "text-b6af3285",
+              "description": "text-52f7ec9c",
+              "severity": "moderate",
+              "confidence": "moderate",
+              "auto_resolution_minutes": 10080,
+              "enabled": true,
+              "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+              "created": "1970-01-01T23:22:11.307000Z",
+              "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+              "updated": "1970-01-01T16:51:23.325321Z",
+              "critical_updated": "1970-01-01T16:51:23.325321Z",
+              "primary_attack_id": "T1105",
+              "secondary_attack_id": null,
+              "specificity": "procedure",
+              "rule_accounts": [
+                {
+                  "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+                  "query_filter": "dst.ip != '198.51.100.43'",
+                  "muted": false,
+                  "muted_comment": null,
+                  "muted_user_uuid": null,
+                  "muted_timestamp": null,
+                  "detection_count": 2,
+                  "detection_muted_count": 0,
+                  "detection_resolved_count": 784,
+                  "first_seen": "1970-01-01T09:03:07.538000Z",
+                  "last_seen": "1970-01-01T09:14:56.266941Z",
+                  "auto_resolution_minutes": null,
+                  "tags": []
+                }
+              ],
+              "device_ip_fields": [
+                "src.ip"
+              ],
+              "indicator_fields": [
+                "dst.ip",
+                "http:host",
+                "http:uri.uri",
+                "http:user_agent",
+                "http:files.sha256"
+              ],
+              "source_excludes": [],
+              "tags": [],
+              "mitre_classification": "enterprise"
+            },
+            {
+              "uuid": "ccae8780-a721-5ded-8115-fdb0c6341b1a",
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "shared_account_uuids": null,
+              "run_account_uuids": [
+                "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+              ],
+              "name": "text-12303320",
+              "category": "Attack:Exfiltration",
+              "query_signature": "text-9d02feab",
+              "description": "text-921b130e",
+              "severity": "high",
+              "confidence": "moderate",
+              "auto_resolution_minutes": 10080,
+              "enabled": true,
+              "created_user_uuid": "7e4d4f53-469c-5104-9ae3-dac111cef3fc",
+              "created": "1970-01-01T15:26:31.390000Z",
+              "updated_user_uuid": "9a96fda3-bdf1-577d-9d98-7abf2cf80491",
+              "updated": "1970-01-01T22:41:06.012312Z",
+              "critical_updated": "1970-01-01T15:26:31.390000Z",
+              "primary_attack_id": "T1048.001",
+              "secondary_attack_id": null,
+              "specificity": "tool_implementation",
+              "rule_accounts": [
+                {
+                  "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+                  "query_filter": null,
+                  "muted": false,
+                  "muted_comment": null,
+                  "muted_user_uuid": null,
+                  "muted_timestamp": null,
+                  "detection_count": 2,
+                  "detection_muted_count": 0,
+                  "detection_resolved_count": 301,
+                  "first_seen": "1970-01-01T09:04:19.258000Z",
+                  "last_seen": "1970-01-01T14:03:26.954690Z",
+                  "auto_resolution_minutes": null,
+                  "tags": []
+                }
+              ],
+              "device_ip_fields": [
+                "DEFAULT"
+              ],
+              "indicator_fields": null,
+              "source_excludes": [
+                "Zscaler"
+              ],
+              "tags": [],
+              "mitre_classification": "enterprise"
+            }
+          ]
+        },
+        "error": null
+      }
+    }
+  }
+}

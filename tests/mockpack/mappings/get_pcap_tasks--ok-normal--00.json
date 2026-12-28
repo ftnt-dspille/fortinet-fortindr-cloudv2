@@ -1,0 +1,207 @@
+{
+  "name": "get_pcap_tasks ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1/pcaptasks",
+    "queryParameters": {
+      "page_size": {
+        "equalTo": "3"
+      },
+      "page_num": {
+        "equalTo": "1"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "pcaptasks": [
+        {
+          "task_uuid": "225dc650-931b-5676-88a8-84931e434ac7",
+          "task_type": "pcap",
+          "task_data": null,
+          "description": "text-9c732320",
+          "name": "text-e7691b69",
+          "sensor_ids": [],
+          "account_code": "id-5ed9ae2611b6",
+          "bpf": "text-05cd578a",
+          "created_uuid": "36f14051-9508-5d3c-9339-f0ee9669a1cb",
+          "updated_uuid": null,
+          "created_email": "user-253cf857",
+          "updated_email": null,
+          "created": "1970-01-01T09:48:04.014Z",
+          "updated": "1970-01-01T09:48:05.912Z",
+          "requested_start_time": "1970-01-01T23:00:00.000Z",
+          "requested_end_time": "1970-01-01T23:00:00.000Z",
+          "actual_start_time": "1970-01-01T23:00:00.000Z",
+          "actual_end_time": "1970-01-01T23:00:00.000Z",
+          "status": "inactive",
+          "files": [],
+          "has_files": false
+        },
+        {
+          "task_uuid": "fd38a410-e4f1-5359-8c37-068229cac3f6",
+          "task_type": "pcap",
+          "task_data": null,
+          "description": "text-9c732320",
+          "name": "text-e7691b69",
+          "sensor_ids": [],
+          "account_code": "id-5ed9ae2611b6",
+          "bpf": "text-05cd578a",
+          "created_uuid": "36f14051-9508-5d3c-9339-f0ee9669a1cb",
+          "updated_uuid": null,
+          "created_email": "user-253cf857",
+          "updated_email": null,
+          "created": "1970-01-01T09:22:04.440Z",
+          "updated": "1970-01-01T09:22:25.658Z",
+          "requested_start_time": "1970-01-01T23:00:00.000Z",
+          "requested_end_time": "1970-01-01T23:00:00.000Z",
+          "actual_start_time": "1970-01-01T23:00:00.000Z",
+          "actual_end_time": "1970-01-01T23:00:00.000Z",
+          "status": "inactive",
+          "files": [],
+          "has_files": false
+        },
+        {
+          "task_uuid": "4f01fd10-57b2-578a-9bbb-d08f5fe04059",
+          "task_type": "pcap",
+          "task_data": null,
+          "description": "text-9c732320",
+          "name": "text-e7691b69",
+          "sensor_ids": [],
+          "account_code": "id-5ed9ae2611b6",
+          "bpf": "text-05cd578a",
+          "created_uuid": "36f14051-9508-5d3c-9339-f0ee9669a1cb",
+          "updated_uuid": null,
+          "created_email": "user-253cf857",
+          "updated_email": null,
+          "created": "1970-01-01T09:15:13.537Z",
+          "updated": "1970-01-01T09:15:15.418Z",
+          "requested_start_time": "1970-01-01T23:00:00.000Z",
+          "requested_end_time": "1970-01-01T23:00:00.000Z",
+          "actual_start_time": "1970-01-01T23:00:00.000Z",
+          "actual_end_time": "1970-01-01T23:00:00.000Z",
+          "status": "inactive",
+          "files": [],
+          "has_files": false
+        }
+      ],
+      "result_count": 3
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_pcap_tasks",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "page_size": "3",
+          "page_num": "1"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "page_size": 3,
+          "page_num": 1
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "pcaptasks": [
+            {
+              "task_uuid": "225dc650-931b-5676-88a8-84931e434ac7",
+              "task_type": "pcap",
+              "task_data": null,
+              "description": "text-9c732320",
+              "name": "text-e7691b69",
+              "sensor_ids": [],
+              "account_code": "id-5ed9ae2611b6",
+              "bpf": "text-05cd578a",
+              "created_uuid": "36f14051-9508-5d3c-9339-f0ee9669a1cb",
+              "updated_uuid": null,
+              "created_email": "user-253cf857",
+              "updated_email": null,
+              "created": "1970-01-01T09:48:04.014Z",
+              "updated": "1970-01-01T09:48:05.912Z",
+              "requested_start_time": "1970-01-01T23:00:00.000Z",
+              "requested_end_time": "1970-01-01T23:00:00.000Z",
+              "actual_start_time": "1970-01-01T23:00:00.000Z",
+              "actual_end_time": "1970-01-01T23:00:00.000Z",
+              "status": "inactive",
+              "files": [],
+              "has_files": false
+            },
+            {
+              "task_uuid": "fd38a410-e4f1-5359-8c37-068229cac3f6",
+              "task_type": "pcap",
+              "task_data": null,
+              "description": "text-9c732320",
+              "name": "text-e7691b69",
+              "sensor_ids": [],
+              "account_code": "id-5ed9ae2611b6",
+              "bpf": "text-05cd578a",
+              "created_uuid": "36f14051-9508-5d3c-9339-f0ee9669a1cb",
+              "updated_uuid": null,
+              "created_email": "user-253cf857",
+              "updated_email": null,
+              "created": "1970-01-01T09:22:04.440Z",
+              "updated": "1970-01-01T09:22:25.658Z",
+              "requested_start_time": "1970-01-01T23:00:00.000Z",
+              "requested_end_time": "1970-01-01T23:00:00.000Z",
+              "actual_start_time": "1970-01-01T23:00:00.000Z",
+              "actual_end_time": "1970-01-01T23:00:00.000Z",
+              "status": "inactive",
+              "files": [],
+              "has_files": false
+            },
+            {
+              "task_uuid": "4f01fd10-57b2-578a-9bbb-d08f5fe04059",
+              "task_type": "pcap",
+              "task_data": null,
+              "description": "text-9c732320",
+              "name": "text-e7691b69",
+              "sensor_ids": [],
+              "account_code": "id-5ed9ae2611b6",
+              "bpf": "text-05cd578a",
+              "created_uuid": "36f14051-9508-5d3c-9339-f0ee9669a1cb",
+              "updated_uuid": null,
+              "created_email": "user-253cf857",
+              "updated_email": null,
+              "created": "1970-01-01T09:15:13.537Z",
+              "updated": "1970-01-01T09:15:15.418Z",
+              "requested_start_time": "1970-01-01T23:00:00.000Z",
+              "requested_end_time": "1970-01-01T23:00:00.000Z",
+              "actual_start_time": "1970-01-01T23:00:00.000Z",
+              "actual_end_time": "1970-01-01T23:00:00.000Z",
+              "status": "inactive",
+              "files": [],
+              "has_files": false
+            }
+          ],
+          "result_count": 3
+        },
+        "error": null
+      }
+    }
+  }
+}

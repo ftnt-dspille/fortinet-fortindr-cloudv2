@@ -1,0 +1,64 @@
+{
+  "name": "bulk_get_ip_tracking ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v2/entity/tracking/bulk/get/ip"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "entity_tracking_bulk_response": {
+        "total": 0,
+        "limit": 0,
+        "offset": 0,
+        "dhcp": []
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "bulk_get_ip_tracking",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"entities\":[{\"ip\":\"id-326664c76433\"}]}"
+      },
+      "read_only": true,
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "ip_addresses": "id-326664c76433"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "entity_tracking_bulk_response": {
+            "total": 0,
+            "limit": 0,
+            "offset": 0,
+            "dhcp": []
+          }
+        },
+        "error": null
+      }
+    }
+  }
+}

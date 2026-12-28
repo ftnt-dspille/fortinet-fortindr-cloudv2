@@ -1,0 +1,87 @@
+{
+  "name": "get_detections ok-empty step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1/detections",
+    "queryParameters": {
+      "limit": {
+        "equalTo": "3"
+      },
+      "device_ip": {
+        "equalTo": "198.51.100.33"
+      },
+      "account_uuid": {
+        "equalTo": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+      },
+      "status": {
+        "equalTo": "active"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "result_count": 0,
+      "total_count": 0,
+      "detections": [],
+      "sort_by": "first_seen",
+      "sort_order": "desc",
+      "offset": 0,
+      "limit": 3,
+      "rules": null
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_detections",
+      "case": "ok-empty",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "limit": "3",
+          "device_ip": "198.51.100.33",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "active"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "limit": 3,
+          "device_ip": "198.51.100.33"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "result_count": 0,
+          "total_count": 0,
+          "detections": [],
+          "sort_by": "first_seen",
+          "sort_order": "desc",
+          "offset": 0,
+          "limit": 3,
+          "rules": null
+        },
+        "error": null
+      }
+    }
+  }
+}

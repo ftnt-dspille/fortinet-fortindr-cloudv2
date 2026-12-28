@@ -1,0 +1,107 @@
+{
+  "name": "retrieve_annotation_for_entities ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v2/annotation_bulk/annotation_by_entity"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "entity_annotations": [
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "entity": {
+            "entity": "text-cdbccdf3",
+            "entity_type": "ip"
+          },
+          "annotations": [
+            {
+              "annotation_uuid": "e1dfa9c0-221e-5510-b662-7a4d00572d9b",
+              "account_code": "id-5ed9ae2611b6",
+              "description": "text-3fb3ed7a",
+              "created_user_uuid": "6222b904-d9d4-5aef-bbdf-68b9d5f112a4",
+              "created": "1970-01-01T14:25:37.358615Z",
+              "updated": "1970-01-01T14:25:37.358615Z",
+              "annotation": {
+                "name": "text-3d6664d4",
+                "values": [
+                  "text-8871e2cd"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "retrieve_annotation_for_entities",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"entities\":[{\"entity\":\"text-cdbccdf3\",\"entity_type\":\"ip\"}]}"
+      },
+      "read_only": true,
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "entities": [
+            {
+              "entity": "text-cdbccdf3",
+              "entity_type": "ip"
+            }
+          ]
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "entity_annotations": [
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "entity": {
+                "entity": "text-cdbccdf3",
+                "entity_type": "ip"
+              },
+              "annotations": [
+                {
+                  "annotation_uuid": "e1dfa9c0-221e-5510-b662-7a4d00572d9b",
+                  "account_code": "id-5ed9ae2611b6",
+                  "description": "text-3fb3ed7a",
+                  "created_user_uuid": "6222b904-d9d4-5aef-bbdf-68b9d5f112a4",
+                  "created": "1970-01-01T14:25:37.358615Z",
+                  "updated": "1970-01-01T14:25:37.358615Z",
+                  "annotation": {
+                    "name": "text-3d6664d4",
+                    "values": [
+                      "text-8871e2cd"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "error": null
+      }
+    }
+  }
+}

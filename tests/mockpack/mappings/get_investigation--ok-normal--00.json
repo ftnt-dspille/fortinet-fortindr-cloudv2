@@ -1,0 +1,95 @@
+{
+  "name": "get_investigation ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1/investigations/cde0be43-625c-50ca-a998-4ccef059d2d8"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "investigation": {
+        "uuid": "cde0be43-625c-50ca-a998-4ccef059d2d8",
+        "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+        "query_account_uuids": [
+          "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+        ],
+        "name": "text-95b88e16",
+        "description": "text-67fa4beb",
+        "status": "open",
+        "type": "report",
+        "total_query_count": 8,
+        "queued_query_count": 0,
+        "running_query_count": 0,
+        "complete_query_count": 8,
+        "error_query_count": 0,
+        "created": "1970-01-01T20:18:26.112989Z",
+        "created_user_uuid": "6323a0aa-53c8-5dee-836f-400f59fd870f",
+        "updated": "1970-01-01T20:21:11.028874Z",
+        "updated_user_uuid": "6323a0aa-53c8-5dee-836f-400f59fd870f",
+        "elements": [],
+        "private": false
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_investigation",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "investigation_uuid": "cde0be43-625c-50ca-a998-4ccef059d2d8"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "investigation": {
+            "uuid": "cde0be43-625c-50ca-a998-4ccef059d2d8",
+            "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+            "query_account_uuids": [
+              "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+            ],
+            "name": "text-95b88e16",
+            "description": "text-67fa4beb",
+            "status": "open",
+            "type": "report",
+            "total_query_count": 8,
+            "queued_query_count": 0,
+            "running_query_count": 0,
+            "complete_query_count": 8,
+            "error_query_count": 0,
+            "created": "1970-01-01T20:18:26.112989Z",
+            "created_user_uuid": "6323a0aa-53c8-5dee-836f-400f59fd870f",
+            "updated": "1970-01-01T20:21:11.028874Z",
+            "updated_user_uuid": "6323a0aa-53c8-5dee-836f-400f59fd870f",
+            "elements": [],
+            "private": false
+          }
+        },
+        "error": null
+      }
+    }
+  }
+}

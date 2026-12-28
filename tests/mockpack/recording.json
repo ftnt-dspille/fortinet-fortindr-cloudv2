@@ -1,0 +1,593 @@
+{
+  "data_class": "tenant",
+  "connector_config": {
+    "cloud_region": "US Region",
+    "api_key": "$env:FORTINDR_API_KEY",
+    "account_uuid": "$env:FORTINDR_ACCOUNT_UUID",
+    "verify_ssl": true
+  },
+  "cases": [
+    {
+      "operation": "get_sensors",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {},
+      "capture": {
+        "MP_SENSOR": "sensors.0.sensor_id"
+      }
+    },
+    {
+      "operation": "get_sensor_history",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "limit": 3
+      }
+    },
+    {
+      "operation": "get_telemetry_events",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "interval": "day",
+        "start_date": "2026-12-20T00:00:00Z",
+        "end_date": "2026-12-27T00:00:00Z"
+      }
+    },
+    {
+      "operation": "get_telemetry_bandwidth",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "interval": "day",
+        "limit": 3,
+        "start_date": "2026-12-20T00:00:00Z",
+        "end_date": "2026-12-27T00:00:00Z"
+      }
+    },
+    {
+      "operation": "get_telemetry_packetstats",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "interval": "day",
+        "start_date": "2026-12-20T00:00:00Z",
+        "end_date": "2026-12-27T00:00:00Z"
+      }
+    },
+    {
+      "operation": "get_pcap_tasks",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "page_size": 3,
+        "page_num": 1
+      }
+    },
+    {
+      "operation": "get_detections",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "limit": 3,
+        "include": "rules,indicators"
+      },
+      "capture": {
+        "MP_DET": "detections.0.uuid",
+        "MP_RULE": "detections.0.rule_uuid",
+        "MP_IP": "detections.0.device_ip"
+      }
+    },
+    {
+      "operation": "get_detections",
+      "case": "ok-empty",
+      "kind": "success",
+      "params": {
+        "limit": 3,
+        "device_ip": "192.0.2.1"
+      }
+    },
+    {
+      "operation": "get_detection_alerts",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "max_results": 3
+      }
+    },
+    {
+      "operation": "get_devices_with_detection",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "limit": 3
+      }
+    },
+    {
+      "operation": "get_detection_events",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "detection_uuid": "$env:MP_DET",
+        "limit": 3
+      }
+    },
+    {
+      "operation": "get_detection_rule_indicators",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "limit": 3,
+        "rule_uuid": "$env:MP_RULE"
+      }
+    },
+    {
+      "operation": "get_detection_rules",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "limit": 3
+      }
+    },
+    {
+      "operation": "get_detection_rule_details",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "rule_uuid": "$env:MP_RULE"
+      }
+    },
+    {
+      "operation": "get_detection_rule_events",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "rule_uuid": "$env:MP_RULE",
+        "limit": 3
+      }
+    },
+    {
+      "operation": "get_entity_summary",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "entity": "$env:MP_IP"
+      }
+    },
+    {
+      "operation": "get_entity_tracking",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "entity_type": "ip",
+        "entity_value": "$env:MP_IP",
+        "limit": 3
+      }
+    },
+    {
+      "operation": "get_entity_pdns",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "entity": "8.8.8.8",
+        "limit": 3
+      }
+    },
+    {
+      "operation": "retrieve_annotations",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "limit": 3
+      }
+    },
+    {
+      "operation": "retrieve_annotation_for_entities",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "entities": [
+          {
+            "entity": "$env:MP_IP",
+            "entity_type": "ip"
+          }
+        ]
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "get_annotated_entities",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "account_uuid": "$env:FORTINDR_ACCOUNT_UUID"
+      }
+    },
+    {
+      "operation": "get_annotated_values",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "account_uuid": "$env:FORTINDR_ACCOUNT_UUID"
+      }
+    },
+    {
+      "operation": "get_rules_by_uuid",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "rule_uuids": "$env:MP_RULE"
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "get_rule_muted_devices",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "rule_uuid": "$env:MP_RULE"
+      }
+    },
+    {
+      "operation": "get_active_detection_counts",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "account_uuid": "$env:FORTINDR_ACCOUNT_UUID"
+      }
+    },
+    {
+      "operation": "get_detected_resolved_counts",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "account_uuid": "$env:FORTINDR_ACCOUNT_UUID"
+      }
+    },
+    {
+      "operation": "get_rule_device_counts",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "rule_uuid": "$env:MP_RULE"
+      }
+    },
+    {
+      "operation": "get_rule_event_counts",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "rule_uuid": "$env:MP_RULE"
+      }
+    },
+    {
+      "operation": "list_muted_devices",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "account_uuid": "$env:FORTINDR_ACCOUNT_UUID"
+      }
+    },
+    {
+      "operation": "list_excluded_devices",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "account_uuid": "$env:FORTINDR_ACCOUNT_UUID"
+      }
+    },
+    {
+      "operation": "list_subscriptions",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "account_uuid": "$env:FORTINDR_ACCOUNT_UUID"
+      }
+    },
+    {
+      "operation": "get_ip_blacklist",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "account_uuid": "$env:FORTINDR_ACCOUNT_UUID"
+      }
+    },
+    {
+      "operation": "bulk_get_ip_tracking",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "ip_addresses": "$env:MP_IP"
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "list_investigations",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "account_uuid": "$env:FORTINDR_ACCOUNT_UUID",
+        "status": "open",
+        "limit": 3
+      },
+      "capture": {
+        "MP_INV": "investigations.0.uuid"
+      }
+    },
+    {
+      "operation": "get_investigation",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "investigation_uuid": "$env:MP_INV"
+      }
+    },
+    {
+      "operation": "bulk_read_investigations",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "investigation_uuids": "$env:MP_INV"
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "list_playbooks",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "limit": 3
+      },
+      "capture": {
+        "MP_PB": "playbooks.0.uuid"
+      }
+    },
+    {
+      "operation": "get_playbook",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "playbook_uuid": "$env:MP_PB"
+      }
+    },
+    {
+      "operation": "list_rule_options",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {}
+    },
+    {
+      "operation": "list_sensor_options",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {}
+    },
+    {
+      "operation": "list_investigation_options",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {}
+    },
+    {
+      "operation": "list_playbook_options",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {}
+    },
+    {
+      "operation": "list_subscription_options",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {}
+    },
+    {
+      "operation": "list_muted_device_options",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {}
+    },
+    {
+      "operation": "find_ai_service_hits",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "device_ip": "$env:MP_IP"
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "execute_an_api_call",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "method": "GET",
+        "endpoint": "https://sensor.icebrg.io/v1/sensors"
+      }
+    },
+    {
+      "operation": "get_detection_rule_details",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "rule_uuid": "00000000-0000-0000-0000-000000000000"
+      }
+    },
+    {
+      "operation": "get_sensors",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {},
+      "config": {
+        "api_key": "mockpack-wrong-key"
+      }
+    }
+  ],
+  "fields": {
+    "method": "keep",
+    "type": "keep",
+    "status": "keep",
+    "state": "keep",
+    "severity": "keep",
+    "classification": "keep",
+    "category": "keep",
+    "action": "keep",
+    "version": "keep",
+    "os": "keep",
+    "platform": "keep",
+    "time": "keep",
+    "timezone": "keep",
+    "level": "keep",
+    "protocol": "keep",
+    "verify_ssl": "keep",
+    "sha256": "keep",
+    "sha1": "keep",
+    "md5": "keep",
+    "limit": "keep",
+    "offset": "keep",
+    "scope": "keep",
+    "token_type": "keep",
+    "kind": "keep",
+    "ip": "keep",
+    "ipaddress": "keep",
+    "ip_address": "keep",
+    "hostname": "host",
+    "host": "host",
+    "fqdn": "host",
+    "computername": "host",
+    "username": "user",
+    "user_name": "user",
+    "firstname": "person",
+    "lastname": "person",
+    "first_name": "person",
+    "last_name": "person",
+    "displayname": "person",
+    "macaddress": "mac",
+    "mac_address": "mac",
+    "macaddresses": "mac",
+    "id": "id",
+    "uuid": "id",
+    "uid": "id",
+    "cloud_region": "keep",
+    "x": "keep",
+    "accept": "keep",
+    "alert_status": "keep",
+    "alert_type": "keep",
+    "asn_org": "keep",
+    "categories": "keep",
+    "cidr": "keep",
+    "client_header_names": "keep",
+    "code": "keep",
+    "columns": "keep",
+    "confidence": "keep",
+    "content_type": "keep",
+    "country": "keep",
+    "detection_status": "keep",
+    "device_enrichment_source": "keep",
+    "device_ip": "keep",
+    "device_ip_fields": "keep",
+    "device_os_name": "keep",
+    "device_os_name_with_version": "keep",
+    "device_os_version": "keep",
+    "digest_time": "keep",
+    "digest_time_zone": "keep",
+    "endpoint": "keep",
+    "entities": "text",
+    "entity": "text",
+    "entity_type": "keep",
+    "environments": "keep",
+    "event_type": "keep",
+    "field": "keep",
+    "include": "keep",
+    "indicator_fields": "keep",
+    "interval": "keep",
+    "ip_addresses": "keep",
+    "message": "keep",
+    "mitre_classification": "keep",
+    "query_language": "keep",
+    "query_type": "keep",
+    "record_type": "keep",
+    "remediation_status": "keep",
+    "resolution": "keep",
+    "resolved": "keep",
+    "response_mime": "keep",
+    "response_mimes": "keep",
+    "rule_category": "keep",
+    "rule_confidence": "keep",
+    "rule_severity": "keep",
+    "server": "keep",
+    "server_header_names": "keep",
+    "sort_by": "keep",
+    "sort_order": "keep",
+    "source": "keep",
+    "source_excludes": "keep",
+    "specificity": "keep",
+    "status_msg": "keep",
+    "subscription_types": "keep",
+    "user_agent": "keep",
+    "primary_attack_id": "keep",
+    "secondary_attack_id": "keep",
+    "value": "text",
+    "values": "text",
+    "query_filter": "keep",
+    "muted": "keep",
+    "direction": "keep",
+    "application": "keep",
+    "proto": "keep",
+    "service": "keep",
+    "account_uuid": "id",
+    "account_uuids": "id",
+    "annotation_uuid": "id",
+    "assigned_user_uuid": "id",
+    "created_user_uuid": "id",
+    "customer_id": "id",
+    "detection_uuid": "id",
+    "flow_id": "id",
+    "investigation_uuid": "id",
+    "investigation_uuids": "id",
+    "muted_user_uuid": "id",
+    "playbook_uuid": "id",
+    "query_account_uuids": "id",
+    "resolution_user_uuid": "id",
+    "rule_uuid": "id",
+    "rule_uuids": "id",
+    "run_account_uuids": "id",
+    "sensor_id": "id",
+    "serial_number": "id",
+    "shared_account_uuids": "id",
+    "updated_user_uuid": "id",
+    "user_account_uuid": "id",
+    "user_uuid": "id",
+    "uuids": "id",
+    "account_code": "id",
+    "domain_name": "domain",
+    "secondary_level_domain_name": "domain",
+    "alert_name": "text",
+    "city": "text",
+    "comment": "text",
+    "description": "text",
+    "description_text": "text",
+    "locations": "text",
+    "muted_comment": "text",
+    "name": "text",
+    "owners": "text",
+    "path": "text",
+    "query": "text",
+    "query_signature": "text",
+    "remediation_comment": "text",
+    "resolution_comment": "text",
+    "rule_description": "text",
+    "rule_name": "text",
+    "rule_signature": "text",
+    "tags": "text",
+    "text": "text",
+    "uri": "text",
+    "bpf": "text",
+    "entity_value": "text",
+    "created_email": "user",
+    "created_uuid": "id",
+    "task_uuid": "id",
+    "task_type": "keep"
+  }
+}

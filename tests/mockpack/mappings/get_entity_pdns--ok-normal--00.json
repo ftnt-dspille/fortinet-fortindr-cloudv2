@@ -1,0 +1,131 @@
+{
+  "name": "get_entity_pdns ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1/entity/198.51.100.98/pdns",
+    "queryParameters": {
+      "limit": {
+        "equalTo": "3"
+      },
+      "account_uuid": {
+        "equalTo": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "query_type": "ip_address",
+      "result_count": 3,
+      "passivedns": [
+        {
+          "resolved": "cdn.000000000c000000010000000000.ns1.brownswer.com",
+          "first_seen": "1970-01-01T00:00:00.000Z",
+          "last_seen": "1970-01-01T00:00:00.000Z",
+          "record_type": "a",
+          "source": "icebrg_dns",
+          "customer_id": null,
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "sensor_id": "id-9dadb04285fb"
+        },
+        {
+          "resolved": "cdn.76fc9f7702000000030000000000.ns1.brownswer.com",
+          "first_seen": "1970-01-01T00:00:00.000Z",
+          "last_seen": "1970-01-01T00:00:00.000Z",
+          "record_type": "a",
+          "source": "icebrg_dns",
+          "customer_id": null,
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "sensor_id": "id-9dadb04285fb"
+        },
+        {
+          "resolved": "cdn.76fc9f7704000000049003000000.35002f000a010000460000000b0009000006666f72646e73000a0008000600.1d00170018000b00020100000d001400120401050102010403050302030202.060106030023000000170000ff01000100.ns1.brownswer.com",
+          "first_seen": "1970-01-01T00:00:00.000Z",
+          "last_seen": "1970-01-01T00:00:00.000Z",
+          "record_type": "a",
+          "source": "icebrg_dns",
+          "customer_id": null,
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "sensor_id": "id-9dadb04285fb"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_entity_pdns",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "limit": "3",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "entity": "text-e084db72",
+          "limit": 3
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "query_type": "ip_address",
+          "result_count": 3,
+          "passivedns": [
+            {
+              "resolved": "cdn.000000000c000000010000000000.ns1.brownswer.com",
+              "first_seen": "1970-01-01T00:00:00.000Z",
+              "last_seen": "1970-01-01T00:00:00.000Z",
+              "record_type": "a",
+              "source": "icebrg_dns",
+              "customer_id": null,
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "sensor_id": "id-9dadb04285fb"
+            },
+            {
+              "resolved": "cdn.76fc9f7702000000030000000000.ns1.brownswer.com",
+              "first_seen": "1970-01-01T00:00:00.000Z",
+              "last_seen": "1970-01-01T00:00:00.000Z",
+              "record_type": "a",
+              "source": "icebrg_dns",
+              "customer_id": null,
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "sensor_id": "id-9dadb04285fb"
+            },
+            {
+              "resolved": "cdn.76fc9f7704000000049003000000.35002f000a010000460000000b0009000006666f72646e73000a0008000600.1d00170018000b00020100000d001400120401050102010403050302030202.060106030023000000170000ff01000100.ns1.brownswer.com",
+              "first_seen": "1970-01-01T00:00:00.000Z",
+              "last_seen": "1970-01-01T00:00:00.000Z",
+              "record_type": "a",
+              "source": "icebrg_dns",
+              "customer_id": null,
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "sensor_id": "id-9dadb04285fb"
+            }
+          ]
+        },
+        "error": null
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "get_ip_blacklist ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v2/entity/tracking/ip_blacklist/2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "ip_blacklist": {
+        "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+        "ip_blacklist_entries": []
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_ip_blacklist",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "ip_blacklist": {
+            "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+            "ip_blacklist_entries": []
+          }
+        },
+        "error": null
+      }
+    }
+  }
+}

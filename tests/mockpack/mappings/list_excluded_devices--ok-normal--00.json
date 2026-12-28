@@ -1,0 +1,64 @@
+{
+  "name": "list_excluded_devices ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1/excluded_devices",
+    "queryParameters": {
+      "account_uuid": {
+        "equalTo": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "result_count": 0,
+      "total_count": 0,
+      "excluded_devices": []
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_excluded_devices",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "result_count": 0,
+          "total_count": 0,
+          "excluded_devices": []
+        },
+        "error": null
+      }
+    }
+  }
+}

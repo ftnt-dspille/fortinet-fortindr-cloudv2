@@ -1,0 +1,167 @@
+{
+  "name": "get_detection_rule_details ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1/rules/34c4753d-20f5-5245-a9eb-cebfb5bc2211"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "rule": {
+        "uuid": "34c4753d-20f5-5245-a9eb-cebfb5bc2211",
+        "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+        "shared_account_uuids": null,
+        "run_account_uuids": null,
+        "name": "text-741b6974",
+        "category": "Attack:Installation",
+        "query_signature": "text-b6af3285",
+        "description": "text-52f7ec9c",
+        "severity": "moderate",
+        "confidence": "moderate",
+        "auto_resolution_minutes": 10080,
+        "enabled": true,
+        "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+        "created": "1970-01-01T23:22:11.307000Z",
+        "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+        "updated": "1970-01-01T16:51:23.325321Z",
+        "critical_updated": "1970-01-01T16:51:23.325321Z",
+        "primary_attack_id": "T1105",
+        "secondary_attack_id": null,
+        "specificity": "procedure",
+        "rule_accounts": [
+          {
+            "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+            "query_filter": "dst.ip != '198.51.100.43'",
+            "muted": false,
+            "muted_comment": null,
+            "muted_user_uuid": null,
+            "muted_timestamp": null,
+            "detection_count": 2,
+            "detection_muted_count": 0,
+            "detection_resolved_count": 784,
+            "first_seen": "1970-01-01T09:03:07.538000Z",
+            "last_seen": "1970-01-01T09:14:56.266941Z",
+            "auto_resolution_minutes": null,
+            "tags": []
+          }
+        ],
+        "device_ip_fields": [
+          "src.ip"
+        ],
+        "indicator_fields": [
+          "dst.ip",
+          "http:host",
+          "http:uri.uri",
+          "http:user_agent",
+          "http:files.sha256"
+        ],
+        "source_excludes": [],
+        "tags": [],
+        "mitre_classification": "enterprise"
+      },
+      "accounts": [
+        {
+          "uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "name": "text-824be5de"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_detection_rule_details",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "rule_uuid": "34c4753d-20f5-5245-a9eb-cebfb5bc2211"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "rule": {
+            "uuid": "34c4753d-20f5-5245-a9eb-cebfb5bc2211",
+            "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+            "shared_account_uuids": null,
+            "run_account_uuids": null,
+            "name": "text-741b6974",
+            "category": "Attack:Installation",
+            "query_signature": "text-b6af3285",
+            "description": "text-52f7ec9c",
+            "severity": "moderate",
+            "confidence": "moderate",
+            "auto_resolution_minutes": 10080,
+            "enabled": true,
+            "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+            "created": "1970-01-01T23:22:11.307000Z",
+            "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+            "updated": "1970-01-01T16:51:23.325321Z",
+            "critical_updated": "1970-01-01T16:51:23.325321Z",
+            "primary_attack_id": "T1105",
+            "secondary_attack_id": null,
+            "specificity": "procedure",
+            "rule_accounts": [
+              {
+                "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+                "query_filter": "dst.ip != '198.51.100.43'",
+                "muted": false,
+                "muted_comment": null,
+                "muted_user_uuid": null,
+                "muted_timestamp": null,
+                "detection_count": 2,
+                "detection_muted_count": 0,
+                "detection_resolved_count": 784,
+                "first_seen": "1970-01-01T09:03:07.538000Z",
+                "last_seen": "1970-01-01T09:14:56.266941Z",
+                "auto_resolution_minutes": null,
+                "tags": []
+              }
+            ],
+            "device_ip_fields": [
+              "src.ip"
+            ],
+            "indicator_fields": [
+              "dst.ip",
+              "http:host",
+              "http:uri.uri",
+              "http:user_agent",
+              "http:files.sha256"
+            ],
+            "source_excludes": [],
+            "tags": [],
+            "mitre_classification": "enterprise"
+          },
+          "accounts": [
+            {
+              "uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+              "name": "text-824be5de"
+            }
+          ]
+        },
+        "error": null
+      }
+    }
+  }
+}

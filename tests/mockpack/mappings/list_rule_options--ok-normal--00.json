@@ -1,0 +1,1309 @@
+{
+  "name": "list_rule_options ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1/rules",
+    "queryParameters": {
+      "account_uuid": {
+        "equalTo": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "result_count": 24,
+      "total_count": 24,
+      "active_rule_count": 19,
+      "enabled_rule_count": 22,
+      "rules": [
+        {
+          "uuid": "6691581f-6d18-5135-b337-d87ae8bad520",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-6b76e951",
+          "category": "Attack:Command and Control",
+          "query_signature": "text-74e2c8be",
+          "description": "text-ea9d8b48",
+          "severity": "high",
+          "confidence": "moderate",
+          "auto_resolution_minutes": 10080,
+          "enabled": true,
+          "created_user_uuid": "7e4d4f53-469c-5104-9ae3-dac111cef3fc",
+          "created": "1970-01-01T15:23:48.348000Z",
+          "updated_user_uuid": "6bde6a9c-a46b-57f7-a974-d0482b491943",
+          "updated": "1970-01-01T03:40:28.895979Z",
+          "critical_updated": "1970-01-01T15:23:48.348000Z",
+          "primary_attack_id": null,
+          "secondary_attack_id": null,
+          "specificity": null,
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 2,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 148,
+              "first_seen": "1970-01-01T09:03:54.818000Z",
+              "last_seen": "1970-01-01T12:52:14.961262Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "DEFAULT"
+          ],
+          "indicator_fields": null,
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "02bf613c-21f6-501f-bd25-b0301488ed59",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-e2d29e45",
+          "category": "Attack:Discovery",
+          "query_signature": "text-12349829",
+          "description": "text-a9661e06",
+          "severity": "high",
+          "confidence": "moderate",
+          "auto_resolution_minutes": null,
+          "enabled": true,
+          "created_user_uuid": "f92daaf7-0487-5b44-8e00-9a98569b4969",
+          "created": "1970-01-01T04:07:21.314036Z",
+          "updated_user_uuid": "f92daaf7-0487-5b44-8e00-9a98569b4969",
+          "updated": "1970-01-01T17:49:47.070242Z",
+          "critical_updated": "1970-01-01T04:07:21.314036Z",
+          "primary_attack_id": "T1135",
+          "secondary_attack_id": "T1595",
+          "specificity": "procedure",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 2,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 0,
+              "first_seen": "1970-01-01T19:19:06.349302Z",
+              "last_seen": "1970-01-01T18:19:27.623284Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "DEFAULT"
+          ],
+          "indicator_fields": null,
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "080b021c-2457-54b7-84dc-ac7da80909eb",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-6d28265f",
+          "category": "Attack:Lateral Movement",
+          "query_signature": "text-c7e65c0e",
+          "description": "text-324bb7a5",
+          "severity": "high",
+          "confidence": "high",
+          "auto_resolution_minutes": 10080,
+          "enabled": true,
+          "created_user_uuid": "9a96fda3-bdf1-577d-9d98-7abf2cf80491",
+          "created": "1970-01-01T15:36:04.488562Z",
+          "updated_user_uuid": "9a96fda3-bdf1-577d-9d98-7abf2cf80491",
+          "updated": "1970-01-01T15:53:08.929681Z",
+          "critical_updated": "1970-01-01T15:36:04.488562Z",
+          "primary_attack_id": "T1570",
+          "secondary_attack_id": null,
+          "specificity": "technique",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 0,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 34,
+              "first_seen": "1970-01-01T08:44:56.423717Z",
+              "last_seen": "1970-01-01T16:30:26.555433Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "dst.ip"
+          ],
+          "indicator_fields": null,
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "2bb640e0-2a09-5711-a2f4-41ae6b8b0c99",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-537acc3e",
+          "category": "Attack:Lateral Movement",
+          "query_signature": "text-72117a04",
+          "description": "text-324bb7a5",
+          "severity": "high",
+          "confidence": "high",
+          "auto_resolution_minutes": 10080,
+          "enabled": false,
+          "created_user_uuid": "9a96fda3-bdf1-577d-9d98-7abf2cf80491",
+          "created": "1970-01-01T01:11:23.422113Z",
+          "updated_user_uuid": "9a96fda3-bdf1-577d-9d98-7abf2cf80491",
+          "updated": "1970-01-01T15:52:50.653667Z",
+          "critical_updated": "1970-01-01T05:49:18.365305Z",
+          "primary_attack_id": "T1570",
+          "secondary_attack_id": null,
+          "specificity": "technique",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 0,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 1,
+              "first_seen": "1970-01-01T08:49:52.538095Z",
+              "last_seen": "1970-01-01T11:57:16.891893Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "dst.ip"
+          ],
+          "indicator_fields": null,
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "ccae8780-a721-5ded-8115-fdb0c6341b1a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-12303320",
+          "category": "Attack:Exfiltration",
+          "query_signature": "text-9d02feab",
+          "description": "text-921b130e",
+          "severity": "high",
+          "confidence": "moderate",
+          "auto_resolution_minutes": 10080,
+          "enabled": true,
+          "created_user_uuid": "7e4d4f53-469c-5104-9ae3-dac111cef3fc",
+          "created": "1970-01-01T15:26:31.390000Z",
+          "updated_user_uuid": "9a96fda3-bdf1-577d-9d98-7abf2cf80491",
+          "updated": "1970-01-01T22:41:06.012312Z",
+          "critical_updated": "1970-01-01T15:26:31.390000Z",
+          "primary_attack_id": "T1048.001",
+          "secondary_attack_id": null,
+          "specificity": "tool_implementation",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 2,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 301,
+              "first_seen": "1970-01-01T09:04:19.258000Z",
+              "last_seen": "1970-01-01T14:03:26.954690Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "DEFAULT"
+          ],
+          "indicator_fields": null,
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "e62110e1-fe34-5f89-b6f0-4f491bb59643",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-bd3fae5f",
+          "category": "Attack:Installation",
+          "query_signature": "text-d66a27cd",
+          "description": "text-07064c7a",
+          "severity": "high",
+          "confidence": "high",
+          "auto_resolution_minutes": null,
+          "enabled": true,
+          "created_user_uuid": "9a96fda3-bdf1-577d-9d98-7abf2cf80491",
+          "created": "1970-01-01T19:02:44.590489Z",
+          "updated_user_uuid": "9a96fda3-bdf1-577d-9d98-7abf2cf80491",
+          "updated": "1970-01-01T19:02:44.590489Z",
+          "critical_updated": "1970-01-01T19:02:44.590489Z",
+          "primary_attack_id": "T1036",
+          "secondary_attack_id": null,
+          "specificity": "technique",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 8,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 1,
+              "first_seen": "1970-01-01T05:35:51.836334Z",
+              "last_seen": "1970-01-01T21:46:46.832286Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "DEFAULT"
+          ],
+          "indicator_fields": null,
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "cccbc7e9-4b03-51dd-8bcf-2e25c0be1c36",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-fad97ecb",
+          "category": "Attack:Discovery",
+          "query_signature": "text-b632ba64",
+          "description": "text-89d997f8",
+          "severity": "high",
+          "confidence": "moderate",
+          "auto_resolution_minutes": null,
+          "enabled": true,
+          "created_user_uuid": "9a96fda3-bdf1-577d-9d98-7abf2cf80491",
+          "created": "1970-01-01T18:02:56.565715Z",
+          "updated_user_uuid": "9a96fda3-bdf1-577d-9d98-7abf2cf80491",
+          "updated": "1970-01-01T16:30:03.522155Z",
+          "critical_updated": "1970-01-01T16:30:03.522155Z",
+          "primary_attack_id": "T1595",
+          "secondary_attack_id": "T1592",
+          "specificity": "procedure",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 5,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 0,
+              "first_seen": "1970-01-01T20:24:22.114579Z",
+              "last_seen": "1970-01-01T17:18:41.076103Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "src.ip"
+          ],
+          "indicator_fields": null,
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "56d728be-c9e9-5b3c-80aa-0ad762eaad8c",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-ce3b243a",
+          "category": "Attack:Lateral Movement",
+          "query_signature": "text-71431002",
+          "description": "text-5086a583",
+          "severity": "moderate",
+          "confidence": "high",
+          "auto_resolution_minutes": null,
+          "enabled": true,
+          "created_user_uuid": "9a96fda3-bdf1-577d-9d98-7abf2cf80491",
+          "created": "1970-01-01T21:14:33.192473Z",
+          "updated_user_uuid": "9a96fda3-bdf1-577d-9d98-7abf2cf80491",
+          "updated": "1970-01-01T23:24:53.546773Z",
+          "critical_updated": "1970-01-01T21:14:33.192473Z",
+          "primary_attack_id": "T1572",
+          "secondary_attack_id": null,
+          "specificity": "procedure",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 3,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 0,
+              "first_seen": "1970-01-01T21:46:14.060233Z",
+              "last_seen": "1970-01-01T21:20:04.039703Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "DEFAULT"
+          ],
+          "indicator_fields": null,
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "4938a529-7fdd-5ee7-9066-1fe98e907dd1",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-ecd63021",
+          "category": "Attack:Command and Control",
+          "query_signature": "text-fbf9b36e",
+          "description": "text-4855fc12",
+          "severity": "high",
+          "confidence": "high",
+          "auto_resolution_minutes": null,
+          "enabled": true,
+          "created_user_uuid": "f92daaf7-0487-5b44-8e00-9a98569b4969",
+          "created": "1970-01-01T17:13:19.498009Z",
+          "updated_user_uuid": "9a96fda3-bdf1-577d-9d98-7abf2cf80491",
+          "updated": "1970-01-01T23:21:30.979574Z",
+          "critical_updated": "1970-01-01T17:13:19.498009Z",
+          "primary_attack_id": "T1071.001",
+          "secondary_attack_id": null,
+          "specificity": "procedure",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 73,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 2,
+              "first_seen": "1970-01-01T15:56:28.000000Z",
+              "last_seen": "1970-01-01T00:59:51.000000Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "src.ip"
+          ],
+          "indicator_fields": [
+            "src.ip",
+            "dst.ip",
+            "http:host",
+            "http:uri.uri",
+            "http:user_agent"
+          ],
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "dbb7fdd3-a21c-545f-81a1-2950b58fc266",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-35dea1e9",
+          "category": "Attack:Exfiltration",
+          "query_signature": "text-590cf0ca",
+          "description": "text-248e5083",
+          "severity": "high",
+          "confidence": "high",
+          "auto_resolution_minutes": null,
+          "enabled": true,
+          "created_user_uuid": "f92daaf7-0487-5b44-8e00-9a98569b4969",
+          "created": "1970-01-01T17:44:00.723531Z",
+          "updated_user_uuid": "9a96fda3-bdf1-577d-9d98-7abf2cf80491",
+          "updated": "1970-01-01T23:13:42.549992Z",
+          "critical_updated": "1970-01-01T17:44:00.723531Z",
+          "primary_attack_id": "T1567",
+          "secondary_attack_id": "T1567.002",
+          "specificity": "procedure",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 19,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 1,
+              "first_seen": "1970-01-01T20:44:10.428054Z",
+              "last_seen": "1970-01-01T22:55:43.628316Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "src.ip"
+          ],
+          "indicator_fields": [
+            "src.ip"
+          ],
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "d23bd60e-9312-5142-bb3c-5e5bd4522945",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-00258dc5",
+          "category": "Attack:Lateral Movement",
+          "query_signature": "text-aed31906",
+          "description": "text-82d6dd2a",
+          "severity": "high",
+          "confidence": "high",
+          "auto_resolution_minutes": null,
+          "enabled": true,
+          "created_user_uuid": "9a96fda3-bdf1-577d-9d98-7abf2cf80491",
+          "created": "1970-01-01T19:20:19.020723Z",
+          "updated_user_uuid": "9a96fda3-bdf1-577d-9d98-7abf2cf80491",
+          "updated": "1970-01-01T19:50:42.705326Z",
+          "critical_updated": "1970-01-01T19:20:19.020723Z",
+          "primary_attack_id": "T1021.002",
+          "secondary_attack_id": null,
+          "specificity": "procedure",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 1,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 0,
+              "first_seen": "1970-01-01T23:29:49.139948Z",
+              "last_seen": "1970-01-01T14:01:06.399566Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "src.ip"
+          ],
+          "indicator_fields": null,
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "f588f80c-6c30-5c7b-b257-5586f1be0620",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-2969d6cb",
+          "category": "Posture:Potentially Unauthorized Software or Device",
+          "query_signature": "text-37389739",
+          "description": "text-d0317269",
+          "severity": "low",
+          "confidence": "high",
+          "auto_resolution_minutes": null,
+          "enabled": true,
+          "created_user_uuid": "f92daaf7-0487-5b44-8e00-9a98569b4969",
+          "created": "1970-01-01T21:23:06.960664Z",
+          "updated_user_uuid": "9a96fda3-bdf1-577d-9d98-7abf2cf80491",
+          "updated": "1970-01-01T19:50:16.212387Z",
+          "critical_updated": "1970-01-01T21:23:06.960664Z",
+          "primary_attack_id": "T1219.002",
+          "secondary_attack_id": null,
+          "specificity": "tool_implementation",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 9,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 0,
+              "first_seen": "1970-01-01T20:55:36.706779Z",
+              "last_seen": "1970-01-01T18:12:04.325868Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "DEFAULT"
+          ],
+          "indicator_fields": null,
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "c0dea8e4-a591-59a0-b511-120e663be7db",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-0e35e641",
+          "category": "Attack:Discovery",
+          "query_signature": "text-b947ce09",
+          "description": "text-fce42d2c",
+          "severity": "moderate",
+          "confidence": "moderate",
+          "auto_resolution_minutes": 10080,
+          "enabled": true,
+          "created_user_uuid": "7e4d4f53-469c-5104-9ae3-dac111cef3fc",
+          "created": "1970-01-01T15:28:38.093000Z",
+          "updated_user_uuid": "ad28c483-9f5d-518c-955d-16a75268cfd9",
+          "updated": "1970-01-01T23:55:53.786085Z",
+          "critical_updated": "1970-01-01T15:28:38.093000Z",
+          "primary_attack_id": null,
+          "secondary_attack_id": null,
+          "specificity": null,
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 1,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 250,
+              "first_seen": "1970-01-01T09:04:35.714000Z",
+              "last_seen": "1970-01-01T09:06:29.336385Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "DEFAULT"
+          ],
+          "indicator_fields": null,
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "fe46b63d-248c-554e-ab42-3964d105b8b9",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-ee755460",
+          "category": "Attack:Installation",
+          "query_signature": "text-76d6baf4",
+          "description": "text-1156d91a",
+          "severity": "high",
+          "confidence": "high",
+          "auto_resolution_minutes": null,
+          "enabled": true,
+          "created_user_uuid": "f92daaf7-0487-5b44-8e00-9a98569b4969",
+          "created": "1970-01-01T02:13:04.012310Z",
+          "updated_user_uuid": "f92daaf7-0487-5b44-8e00-9a98569b4969",
+          "updated": "1970-01-01T02:13:04.012310Z",
+          "critical_updated": "1970-01-01T02:13:04.012310Z",
+          "primary_attack_id": "T1204.002",
+          "secondary_attack_id": null,
+          "specificity": "technique",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": true,
+              "muted_comment": "text-c2ab83a4",
+              "muted_user_uuid": "9a96fda3-bdf1-577d-9d98-7abf2cf80491",
+              "muted_timestamp": "1970-01-01T23:16:29.234048Z",
+              "detection_count": 9,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 0,
+              "first_seen": "1970-01-01T19:20:02.762911Z",
+              "last_seen": "1970-01-01T09:48:46.122175Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "DEFAULT"
+          ],
+          "indicator_fields": null,
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "2d6b9fbf-5167-5918-912b-84971e567aa9",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-1102d1eb",
+          "category": "Attack:Lateral Movement",
+          "query_signature": "text-07b1ed03",
+          "description": "text-d3b6e62a",
+          "severity": "high",
+          "confidence": "moderate",
+          "auto_resolution_minutes": null,
+          "enabled": true,
+          "created_user_uuid": "f92daaf7-0487-5b44-8e00-9a98569b4969",
+          "created": "1970-01-01T23:11:40.032367Z",
+          "updated_user_uuid": "f92daaf7-0487-5b44-8e00-9a98569b4969",
+          "updated": "1970-01-01T23:11:40.032367Z",
+          "critical_updated": "1970-01-01T23:11:40.032367Z",
+          "primary_attack_id": "T1003.006",
+          "secondary_attack_id": null,
+          "specificity": "procedure",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 9,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 1,
+              "first_seen": "1970-01-01T23:34:33.892531Z",
+              "last_seen": "1970-01-01T18:30:31.621015Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "DEFAULT"
+          ],
+          "indicator_fields": null,
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "108acd45-a59c-5b22-9dc1-93f5a1c8d6c6",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-ee755460",
+          "category": "Attack:Installation",
+          "query_signature": "text-76d6baf4",
+          "description": "text-1156d91a",
+          "severity": "high",
+          "confidence": "high",
+          "auto_resolution_minutes": null,
+          "enabled": true,
+          "created_user_uuid": "f92daaf7-0487-5b44-8e00-9a98569b4969",
+          "created": "1970-01-01T23:02:51.669223Z",
+          "updated_user_uuid": "f92daaf7-0487-5b44-8e00-9a98569b4969",
+          "updated": "1970-01-01T23:02:51.669223Z",
+          "critical_updated": "1970-01-01T23:02:51.669223Z",
+          "primary_attack_id": "T1204",
+          "secondary_attack_id": null,
+          "specificity": "technique",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 10,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 0,
+              "first_seen": "1970-01-01T23:30:39.745023Z",
+              "last_seen": "1970-01-01T09:48:46.122175Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "DEFAULT"
+          ],
+          "indicator_fields": null,
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "a1be3bd6-f098-58f4-bbf9-7bf6605d70a7",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-35dea1e9",
+          "category": "Attack:Exfiltration",
+          "query_signature": "text-e94373da",
+          "description": "text-70b89376",
+          "severity": "high",
+          "confidence": "high",
+          "auto_resolution_minutes": null,
+          "enabled": false,
+          "created_user_uuid": "f92daaf7-0487-5b44-8e00-9a98569b4969",
+          "created": "1970-01-01T23:30:03.393306Z",
+          "updated_user_uuid": "f92daaf7-0487-5b44-8e00-9a98569b4969",
+          "updated": "1970-01-01T01:27:28.482875Z",
+          "critical_updated": "1970-01-01T23:30:03.393306Z",
+          "primary_attack_id": "T1567",
+          "secondary_attack_id": "T1567.002",
+          "specificity": "procedure",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 2,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 0,
+              "first_seen": "1970-01-01T20:44:10.428054Z",
+              "last_seen": "1970-01-01T21:29:32.311880Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "src.ip"
+          ],
+          "indicator_fields": [
+            "src.ip"
+          ],
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "ac88fc90-1a41-5168-8140-288c42348199",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-94338de4",
+          "category": "Attack:Lateral Movement",
+          "query_signature": "text-cc059b53",
+          "description": "text-5560573a",
+          "severity": "high",
+          "confidence": "moderate",
+          "auto_resolution_minutes": null,
+          "enabled": true,
+          "created_user_uuid": "f92daaf7-0487-5b44-8e00-9a98569b4969",
+          "created": "1970-01-01T15:50:59.850770Z",
+          "updated_user_uuid": "f92daaf7-0487-5b44-8e00-9a98569b4969",
+          "updated": "1970-01-01T18:04:32.375379Z",
+          "critical_updated": "1970-01-01T15:52:32.560395Z",
+          "primary_attack_id": "T1021",
+          "secondary_attack_id": null,
+          "specificity": "technique",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 112,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 2,
+              "first_seen": "1970-01-01T18:38:56.545525Z",
+              "last_seen": "1970-01-01T17:15:59.886482Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "src.ip"
+          ],
+          "indicator_fields": [
+            "src.ip",
+            "dst.ip"
+          ],
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "6f9f59fb-d325-5659-9f43-87f6d55792a9",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-4bbd9e4e",
+          "category": "Attack:Installation",
+          "query_signature": "text-fdc8c702",
+          "description": "text-171e9b88",
+          "severity": "moderate",
+          "confidence": "moderate",
+          "auto_resolution_minutes": null,
+          "enabled": true,
+          "created_user_uuid": "7b9583f9-6de6-5e1a-9e62-88a9f5b21d05",
+          "created": "1970-01-01T14:45:08.267197Z",
+          "updated_user_uuid": "7b9583f9-6de6-5e1a-9e62-88a9f5b21d05",
+          "updated": "1970-01-01T14:45:08.267197Z",
+          "critical_updated": "1970-01-01T14:45:08.267197Z",
+          "primary_attack_id": null,
+          "secondary_attack_id": null,
+          "specificity": null,
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": true,
+              "muted_comment": null,
+              "muted_user_uuid": "ad28c483-9f5d-518c-955d-16a75268cfd9",
+              "muted_timestamp": "1970-01-01T22:00:08.547172Z",
+              "detection_count": 789,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 0,
+              "first_seen": "1970-01-01T11:00:23.325020Z",
+              "last_seen": "1970-01-01T12:40:28.081400Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "DEFAULT"
+          ],
+          "indicator_fields": null,
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "49002c49-1097-5dec-960e-3589b68b1b3f",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-70f20def",
+          "category": "Attack:Command and Control",
+          "query_signature": "text-66f8f502",
+          "description": "text-e1e14768",
+          "severity": "high",
+          "confidence": "moderate",
+          "auto_resolution_minutes": 10080,
+          "enabled": true,
+          "created_user_uuid": "7e4d4f53-469c-5104-9ae3-dac111cef3fc",
+          "created": "1970-01-01T15:27:31.150000Z",
+          "updated_user_uuid": "610919bc-b39d-5da8-8364-a94ecf2688a8",
+          "updated": "1970-01-01T19:52:00.317705Z",
+          "critical_updated": "1970-01-01T15:27:31.150000Z",
+          "primary_attack_id": null,
+          "secondary_attack_id": null,
+          "specificity": null,
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 2,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 285,
+              "first_seen": "1970-01-01T09:03:23.458000Z",
+              "last_seen": "1970-01-01T14:03:11.818273Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "DEFAULT"
+          ],
+          "indicator_fields": null,
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "0c81973e-5457-52d0-be19-15b2b1fff16a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-e8a01f1e",
+          "category": "Attack:Command and Control",
+          "query_signature": "text-151e0d3f",
+          "description": "text-0e464010",
+          "severity": "high",
+          "confidence": "moderate",
+          "auto_resolution_minutes": 10080,
+          "enabled": true,
+          "created_user_uuid": "7e4d4f53-469c-5104-9ae3-dac111cef3fc",
+          "created": "1970-01-01T15:22:27.041000Z",
+          "updated_user_uuid": "610919bc-b39d-5da8-8364-a94ecf2688a8",
+          "updated": "1970-01-01T19:50:50.237969Z",
+          "critical_updated": "1970-01-01T15:22:27.041000Z",
+          "primary_attack_id": null,
+          "secondary_attack_id": null,
+          "specificity": null,
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 1,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 239,
+              "first_seen": "1970-01-01T09:02:17.328000Z",
+              "last_seen": "1970-01-01T09:02:00.778330Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "DEFAULT"
+          ],
+          "indicator_fields": null,
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "ce267a75-b8f9-5d31-9fb3-417a55ec9c09",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-58120379",
+          "category": "Miscellaneous",
+          "query_signature": "text-6b95d0a2",
+          "description": "text-6508679e",
+          "severity": "moderate",
+          "confidence": "low",
+          "auto_resolution_minutes": 10080,
+          "enabled": true,
+          "created_user_uuid": "7e4d4f53-469c-5104-9ae3-dac111cef3fc",
+          "created": "1970-01-01T15:30:04.687000Z",
+          "updated_user_uuid": "610919bc-b39d-5da8-8364-a94ecf2688a8",
+          "updated": "1970-01-01T19:47:55.006784Z",
+          "critical_updated": "1970-01-01T15:30:04.687000Z",
+          "primary_attack_id": "T1071",
+          "secondary_attack_id": null,
+          "specificity": "campaign",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 0,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 5,
+              "first_seen": "1970-01-01T09:36:19.050000Z",
+              "last_seen": "1970-01-01T09:36:19.620000Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "DEFAULT"
+          ],
+          "indicator_fields": null,
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "9fce063b-104d-5927-bcd2-53118c917940",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-928d4e5d",
+          "category": "Attack:Installation",
+          "query_signature": "text-6e3ca5a0",
+          "description": "text-1552d9c5",
+          "severity": "high",
+          "confidence": "low",
+          "auto_resolution_minutes": 10080,
+          "enabled": true,
+          "created_user_uuid": "7e4d4f53-469c-5104-9ae3-dac111cef3fc",
+          "created": "1970-01-01T15:24:45.996000Z",
+          "updated_user_uuid": "5770f149-3e08-52be-83a9-1600e95bfccb",
+          "updated": "1970-01-01T19:37:11.490606Z",
+          "critical_updated": "1970-01-01T15:24:45.996000Z",
+          "primary_attack_id": null,
+          "secondary_attack_id": null,
+          "specificity": null,
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 2,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 226,
+              "first_seen": "1970-01-01T09:03:07.538000Z",
+              "last_seen": "1970-01-01T11:46:31.571798Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "DEFAULT"
+          ],
+          "indicator_fields": null,
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "72162e85-bf83-52df-8766-7e0cb7e6c81b",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-12632dc4",
+          "category": "Attack:Command and Control",
+          "query_signature": "text-3ea25d5b",
+          "description": "text-e6943a8c",
+          "severity": "high",
+          "confidence": "moderate",
+          "auto_resolution_minutes": 10080,
+          "enabled": true,
+          "created_user_uuid": "7e4d4f53-469c-5104-9ae3-dac111cef3fc",
+          "created": "1970-01-01T15:19:40.254000Z",
+          "updated_user_uuid": "48acc68a-60ce-52d6-999a-593b9f482380",
+          "updated": "1970-01-01T21:18:17.546569Z",
+          "critical_updated": "1970-01-01T15:19:40.254000Z",
+          "primary_attack_id": null,
+          "secondary_attack_id": null,
+          "specificity": null,
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 1,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 236,
+              "first_seen": "1970-01-01T09:03:30.175000Z",
+              "last_seen": "1970-01-01T09:08:38.148881Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "DEFAULT"
+          ],
+          "indicator_fields": null,
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        }
+      ],
+      "accounts": [
+        {
+          "uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "name": "text-92af4fa0"
+        }
+      ],
+      "sort_by": "updated",
+      "sort_order": "desc",
+      "offset": 0,
+      "limit": 100
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_rule_options",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {},
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": [
+          "text-2d25c7cc",
+          "text-23fd3a17",
+          "text-c45475c1",
+          "text-255935d2",
+          "text-d5a81be4",
+          "text-de730418",
+          "text-292ab126",
+          "text-a4c12630",
+          "text-6e85f740",
+          "text-45b0184f",
+          "text-831a9e95",
+          "text-0ca73d8f",
+          "text-64a7dbc9",
+          "text-c8801dcb",
+          "text-acd0aca9",
+          "text-22944e5a",
+          "text-65c1b1ca",
+          "text-2d6e9f53",
+          "text-5586b058",
+          "text-bab1bd94",
+          "text-d12f5983",
+          "text-d5fdd853",
+          "text-e49a7da7",
+          "text-1bbd6034"
+        ],
+        "error": null
+      }
+    }
+  }
+}

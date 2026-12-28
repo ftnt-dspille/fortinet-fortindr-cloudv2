@@ -1,0 +1,119 @@
+{
+  "name": "get_detection_rule_indicators ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1/indicators/rule_counts",
+    "queryParameters": {
+      "limit": {
+        "equalTo": "3"
+      },
+      "rule_uuid": {
+        "equalTo": "34c4753d-20f5-5245-a9eb-cebfb5bc2211"
+      },
+      "detection_status": {
+        "equalTo": "active"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "result_count": 3,
+      "total_count": 8,
+      "rule_counts": [
+        {
+          "rule_uuid": "34c4753d-20f5-5245-a9eb-cebfb5bc2211",
+          "field": "dst.ip",
+          "value": "text-041a60b4",
+          "count": 1
+        },
+        {
+          "rule_uuid": "34c4753d-20f5-5245-a9eb-cebfb5bc2211",
+          "field": "dst.ip",
+          "value": "text-c397a9f6",
+          "count": 1
+        },
+        {
+          "rule_uuid": "34c4753d-20f5-5245-a9eb-cebfb5bc2211",
+          "field": "http:files.sha256",
+          "value": "text-c68f95cb",
+          "count": 1
+        }
+      ],
+      "sort_by": "count",
+      "sort_order": "desc",
+      "offset": 0,
+      "limit": 3
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_detection_rule_indicators",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "limit": "3",
+          "rule_uuid": "34c4753d-20f5-5245-a9eb-cebfb5bc2211",
+          "detection_status": "active"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "limit": 3,
+          "rule_uuid": "34c4753d-20f5-5245-a9eb-cebfb5bc2211"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "result_count": 3,
+          "total_count": 8,
+          "rule_counts": [
+            {
+              "rule_uuid": "34c4753d-20f5-5245-a9eb-cebfb5bc2211",
+              "field": "dst.ip",
+              "value": "text-041a60b4",
+              "count": 1
+            },
+            {
+              "rule_uuid": "34c4753d-20f5-5245-a9eb-cebfb5bc2211",
+              "field": "dst.ip",
+              "value": "text-c397a9f6",
+              "count": 1
+            },
+            {
+              "rule_uuid": "34c4753d-20f5-5245-a9eb-cebfb5bc2211",
+              "field": "http:files.sha256",
+              "value": "text-c68f95cb",
+              "count": 1
+            }
+          ],
+          "sort_by": "count",
+          "sort_order": "desc",
+          "offset": 0,
+          "limit": 3
+        },
+        "error": null
+      }
+    }
+  }
+}

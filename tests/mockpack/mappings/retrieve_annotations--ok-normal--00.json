@@ -1,0 +1,152 @@
+{
+  "name": "retrieve_annotations ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v2/annotation/",
+    "queryParameters": {
+      "limit": {
+        "equalTo": "3"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "total": 18,
+      "limit": 3,
+      "offset": 0,
+      "annotation_details": [
+        {
+          "annotation_uuid": "d9f74f7d-d39f-5a97-8231-27dad4e83d0e",
+          "account_code": "id-5ed9ae2611b6",
+          "description": "",
+          "created_user_uuid": "610919bc-b39d-5da8-8364-a94ecf2688a8",
+          "created": "1970-01-01T15:10:47.747708Z",
+          "updated": "1970-01-01T15:10:47.747708Z",
+          "annotation": {
+            "name": "text-3d6664d4",
+            "values": [
+              "text-84eb264c"
+            ]
+          }
+        },
+        {
+          "annotation_uuid": "e1dfa9c0-221e-5510-b662-7a4d00572d9b",
+          "account_code": "id-5ed9ae2611b6",
+          "description": "text-3fb3ed7a",
+          "created_user_uuid": "6222b904-d9d4-5aef-bbdf-68b9d5f112a4",
+          "created": "1970-01-01T14:25:37.358615Z",
+          "updated": "1970-01-01T14:25:37.358615Z",
+          "annotation": {
+            "name": "text-3d6664d4",
+            "values": [
+              "text-8871e2cd"
+            ]
+          }
+        },
+        {
+          "annotation_uuid": "f6d199b5-164d-513d-adde-4d2bde7f76f1",
+          "account_code": "id-5ed9ae2611b6",
+          "description": "",
+          "created_user_uuid": "c5d82645-2804-5964-87d3-666ec34d1558",
+          "created": "1970-01-01T11:53:00.864972Z",
+          "updated": "1970-01-01T11:53:00.864972Z",
+          "annotation": {
+            "name": "text-3d6664d4",
+            "values": [
+              "text-d02028be"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "retrieve_annotations",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "limit": "3"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "limit": 3
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "total": 18,
+          "limit": 3,
+          "offset": 0,
+          "annotation_details": [
+            {
+              "annotation_uuid": "d9f74f7d-d39f-5a97-8231-27dad4e83d0e",
+              "account_code": "id-5ed9ae2611b6",
+              "description": "",
+              "created_user_uuid": "610919bc-b39d-5da8-8364-a94ecf2688a8",
+              "created": "1970-01-01T15:10:47.747708Z",
+              "updated": "1970-01-01T15:10:47.747708Z",
+              "annotation": {
+                "name": "text-3d6664d4",
+                "values": [
+                  "text-84eb264c"
+                ]
+              }
+            },
+            {
+              "annotation_uuid": "e1dfa9c0-221e-5510-b662-7a4d00572d9b",
+              "account_code": "id-5ed9ae2611b6",
+              "description": "text-3fb3ed7a",
+              "created_user_uuid": "6222b904-d9d4-5aef-bbdf-68b9d5f112a4",
+              "created": "1970-01-01T14:25:37.358615Z",
+              "updated": "1970-01-01T14:25:37.358615Z",
+              "annotation": {
+                "name": "text-3d6664d4",
+                "values": [
+                  "text-8871e2cd"
+                ]
+              }
+            },
+            {
+              "annotation_uuid": "f6d199b5-164d-513d-adde-4d2bde7f76f1",
+              "account_code": "id-5ed9ae2611b6",
+              "description": "",
+              "created_user_uuid": "c5d82645-2804-5964-87d3-666ec34d1558",
+              "created": "1970-01-01T11:53:00.864972Z",
+              "updated": "1970-01-01T11:53:00.864972Z",
+              "annotation": {
+                "name": "text-3d6664d4",
+                "values": [
+                  "text-d02028be"
+                ]
+              }
+            }
+          ]
+        },
+        "error": null
+      }
+    }
+  }
+}

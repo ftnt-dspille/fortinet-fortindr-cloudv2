@@ -1,0 +1,83 @@
+{
+  "name": "get_entity_summary ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1/entity/id-326664c76433/summary"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "query_type": "ip_address",
+      "summary": {
+        "entity": "text-cdbccdf3",
+        "first_seen": "1970-01-01T11:04:25.279Z",
+        "last_seen": "1970-01-01T10:46:31.222Z",
+        "tags": [
+          {
+            "text": "text-8871e2cd",
+            "account_code": "id-5ed9ae2611b6",
+            "user_uuid": "6222b904-d9d4-5aef-bbdf-68b9d5f112a4",
+            "create_date": "1970-01-01T14:25:37.358Z",
+            "entity": "text-cdbccdf3",
+            "public": false
+          }
+        ]
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_entity_summary",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "entity": "text-cdbccdf3"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "query_type": "ip_address",
+          "summary": {
+            "entity": "text-cdbccdf3",
+            "first_seen": "1970-01-01T11:04:25.279Z",
+            "last_seen": "1970-01-01T10:46:31.222Z",
+            "tags": [
+              {
+                "text": "text-8871e2cd",
+                "account_code": "id-5ed9ae2611b6",
+                "user_uuid": "6222b904-d9d4-5aef-bbdf-68b9d5f112a4",
+                "create_date": "1970-01-01T14:25:37.358Z",
+                "entity": "text-cdbccdf3",
+                "public": false
+              }
+            ]
+          }
+        },
+        "error": null
+      }
+    }
+  }
+}

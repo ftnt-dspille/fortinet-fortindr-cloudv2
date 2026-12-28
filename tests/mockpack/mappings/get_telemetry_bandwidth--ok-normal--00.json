@@ -1,0 +1,125 @@
+{
+  "name": "get_telemetry_bandwidth ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1/telemetry/network_usage",
+    "queryParameters": {
+      "limit": {
+        "equalTo": "3"
+      },
+      "start_date": {
+        "equalTo": "1970-01-01T00:00:00Z"
+      },
+      "end_date": {
+        "equalTo": "1970-01-01T00:00:00Z"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "result_count": 3,
+      "total_count": 14,
+      "network_usage": [
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "percentile_bps": 12486627,
+          "percentile": 95,
+          "interval": "month_to_day",
+          "timestamp": "1970-01-01T00:00:00.000000Z"
+        },
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "percentile_bps": 7929337,
+          "percentile": 95,
+          "interval": "day",
+          "timestamp": "1970-01-01T00:00:00.000000Z"
+        },
+        {
+          "account_code": "id-5ed9ae2611b6",
+          "percentile_bps": 12720752,
+          "percentile": 95,
+          "interval": "month_to_day",
+          "timestamp": "1970-01-01T00:00:00.000000Z"
+        }
+      ],
+      "sort_order": "desc",
+      "limit": 3,
+      "offset": 0
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_telemetry_bandwidth",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "limit": "3",
+          "start_date": "1970-01-01T00:00:00Z",
+          "end_date": "1970-01-01T00:00:00Z"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "interval": "day",
+          "limit": 3,
+          "start_date": "1970-01-01T00:00:00Z",
+          "end_date": "1970-01-01T00:00:00Z"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "result_count": 3,
+          "total_count": 14,
+          "network_usage": [
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "percentile_bps": 12486627,
+              "percentile": 95,
+              "interval": "month_to_day",
+              "timestamp": "1970-01-01T00:00:00.000000Z"
+            },
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "percentile_bps": 7929337,
+              "percentile": 95,
+              "interval": "day",
+              "timestamp": "1970-01-01T00:00:00.000000Z"
+            },
+            {
+              "account_code": "id-5ed9ae2611b6",
+              "percentile_bps": 12720752,
+              "percentile": 95,
+              "interval": "month_to_day",
+              "timestamp": "1970-01-01T00:00:00.000000Z"
+            }
+          ],
+          "sort_order": "desc",
+          "limit": 3,
+          "offset": 0
+        },
+        "error": null
+      }
+    }
+  }
+}

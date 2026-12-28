@@ -1,0 +1,428 @@
+{
+  "name": "get_annotated_values ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v2/annotated_values",
+    "queryParameters": {
+      "account_uuid": {
+        "equalTo": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "total": 18,
+      "limit": 100,
+      "offset": 0,
+      "values": [
+        {
+          "annotation_uuid": "50558c98-105c-59b9-96c0-901a0c281b0e",
+          "account_code": "id-5ed9ae2611b6",
+          "description": "text-35a18782",
+          "created_user_uuid": "25949df2-2237-5f65-94df-e37fb20549d8",
+          "created": "1970-01-01T18:05:34.293738Z",
+          "updated": "1970-01-01T18:05:34.293738Z",
+          "name": "text-fdbefefa",
+          "value": "text-44b24059"
+        },
+        {
+          "annotation_uuid": "8e8b34a0-d1f5-5763-a6b6-78a6dcc43f1c",
+          "account_code": "id-5ed9ae2611b6",
+          "description": "text-a93a9c6f",
+          "created_user_uuid": "ef409fab-be0d-5136-9d46-304a2ee8c429",
+          "created": "1970-01-01T19:43:46.266954Z",
+          "updated": "1970-01-01T19:43:46.266954Z",
+          "name": "text-c45ac41c",
+          "value": "text-837e1de2"
+        },
+        {
+          "annotation_uuid": "b2abc9a9-7bac-553e-a09a-2acfcb217870",
+          "account_code": "id-5ed9ae2611b6",
+          "description": "text-06f96b47",
+          "created_user_uuid": "ef409fab-be0d-5136-9d46-304a2ee8c429",
+          "created": "1970-01-01T20:38:03.596245Z",
+          "updated": "1970-01-01T20:38:03.596245Z",
+          "name": "text-c45ac41c",
+          "value": "text-5d931f9a"
+        },
+        {
+          "annotation_uuid": "dbefce61-97a7-52dc-97bd-487c17a4d9f7",
+          "account_code": "id-5ed9ae2611b6",
+          "description": "text-240c08d1",
+          "created_user_uuid": "ef409fab-be0d-5136-9d46-304a2ee8c429",
+          "created": "1970-01-01T23:47:34.373089Z",
+          "updated": "1970-01-01T23:47:34.373089Z",
+          "name": "text-c45ac41c",
+          "value": "text-11189897"
+        },
+        {
+          "annotation_uuid": "a0fa2abe-dc56-511f-a666-3ab9f07102fa",
+          "account_code": "id-5ed9ae2611b6",
+          "description": "text-27161386",
+          "created_user_uuid": "6503efab-d1fc-57ab-9520-c482e59621fc",
+          "created": "1970-01-01T10:04:28.230672Z",
+          "updated": "1970-01-01T10:04:28.230672Z",
+          "name": "text-c45ac41c",
+          "value": "text-1c1f03a5"
+        },
+        {
+          "annotation_uuid": "999f9014-605b-5e6e-b284-30d2e2844d39",
+          "account_code": "id-5ed9ae2611b6",
+          "description": "text-e04bd965",
+          "created_user_uuid": "6503efab-d1fc-57ab-9520-c482e59621fc",
+          "created": "1970-01-01T19:07:22.923575Z",
+          "updated": "1970-01-01T19:07:22.923575Z",
+          "name": "text-c45ac41c",
+          "value": "text-f7f9905e"
+        },
+        {
+          "annotation_uuid": "446ce02b-0c32-57af-827b-e2871f9e4c1b",
+          "account_code": "id-5ed9ae2611b6",
+          "description": "",
+          "created_user_uuid": "25949df2-2237-5f65-94df-e37fb20549d8",
+          "created": "1970-01-01T18:06:58.863526Z",
+          "updated": "1970-01-01T18:06:58.863526Z",
+          "name": "text-dad7383d",
+          "value": "text-084ceac7"
+        },
+        {
+          "annotation_uuid": "4bf77022-e8b9-50dd-9ed4-1e43a366f1f0",
+          "account_code": "id-5ed9ae2611b6",
+          "description": "",
+          "created_user_uuid": "8412bcf5-c88c-591a-9c40-5d817775fac6",
+          "created": "1970-01-01T22:09:50.754749Z",
+          "updated": "1970-01-01T22:09:50.754749Z",
+          "name": "text-88bb4c52",
+          "value": "text-44825e73"
+        },
+        {
+          "annotation_uuid": "66b2e4e5-5851-566c-8f99-a83d09ad9e37",
+          "account_code": "id-5ed9ae2611b6",
+          "description": "",
+          "created_user_uuid": "25949df2-2237-5f65-94df-e37fb20549d8",
+          "created": "1970-01-01T18:07:57.940874Z",
+          "updated": "1970-01-01T18:07:57.940874Z",
+          "name": "text-88bb4c52",
+          "value": "text-3e6fdec2"
+        },
+        {
+          "annotation_uuid": "b512eac7-fc3b-5dcb-afcf-ee552cf88312",
+          "account_code": "id-5ed9ae2611b6",
+          "description": "",
+          "created_user_uuid": "8412bcf5-c88c-591a-9c40-5d817775fac6",
+          "created": "1970-01-01T01:36:06.224819Z",
+          "updated": "1970-01-01T01:36:06.224819Z",
+          "name": "text-3d6664d4",
+          "value": "text-70068a99"
+        },
+        {
+          "annotation_uuid": "b05461f9-f108-5956-a77f-82a4733c0790",
+          "account_code": "id-5ed9ae2611b6",
+          "description": "text-e48e59f5",
+          "created_user_uuid": "f92daaf7-0487-5b44-8e00-9a98569b4969",
+          "created": "1970-01-01T15:21:37.536417Z",
+          "updated": "1970-01-01T15:21:37.536417Z",
+          "name": "text-3d6664d4",
+          "value": "text-d52bf72d"
+        },
+        {
+          "annotation_uuid": "7210fada-a16a-58ac-a8d3-19def3b6d19f",
+          "account_code": "id-5ed9ae2611b6",
+          "description": "text-e5eb8ce8",
+          "created_user_uuid": "f92daaf7-0487-5b44-8e00-9a98569b4969",
+          "created": "1970-01-01T15:18:07.147441Z",
+          "updated": "1970-01-01T15:18:31.792809Z",
+          "name": "text-3d6664d4",
+          "value": "text-8d206943"
+        },
+        {
+          "annotation_uuid": "f6d199b5-164d-513d-adde-4d2bde7f76f1",
+          "account_code": "id-5ed9ae2611b6",
+          "description": "",
+          "created_user_uuid": "c5d82645-2804-5964-87d3-666ec34d1558",
+          "created": "1970-01-01T11:53:00.864972Z",
+          "updated": "1970-01-01T11:53:00.864972Z",
+          "name": "text-3d6664d4",
+          "value": "text-d02028be"
+        },
+        {
+          "annotation_uuid": "e1dfa9c0-221e-5510-b662-7a4d00572d9b",
+          "account_code": "id-5ed9ae2611b6",
+          "description": "text-3fb3ed7a",
+          "created_user_uuid": "6222b904-d9d4-5aef-bbdf-68b9d5f112a4",
+          "created": "1970-01-01T14:25:37.358615Z",
+          "updated": "1970-01-01T14:25:37.358615Z",
+          "name": "text-3d6664d4",
+          "value": "text-8871e2cd"
+        },
+        {
+          "annotation_uuid": "6bfe3654-3fa7-5e45-a687-00cb6be8bad2",
+          "account_code": "id-5ed9ae2611b6",
+          "description": "",
+          "created_user_uuid": "25949df2-2237-5f65-94df-e37fb20549d8",
+          "created": "1970-01-01T18:08:36.261263Z",
+          "updated": "1970-01-01T18:08:36.261263Z",
+          "name": "text-3d6664d4",
+          "value": "Online"
+        },
+        {
+          "annotation_uuid": "d9f74f7d-d39f-5a97-8231-27dad4e83d0e",
+          "account_code": "id-5ed9ae2611b6",
+          "description": "",
+          "created_user_uuid": "610919bc-b39d-5da8-8364-a94ecf2688a8",
+          "created": "1970-01-01T15:10:47.747708Z",
+          "updated": "1970-01-01T15:10:47.747708Z",
+          "name": "text-3d6664d4",
+          "value": "text-84eb264c"
+        },
+        {
+          "annotation_uuid": "e5962864-99b0-500e-98e0-7c1bc5772675",
+          "account_code": "id-5ed9ae2611b6",
+          "description": "text-5ece6601",
+          "created_user_uuid": "c88fc8ba-8c9c-50ef-823c-ae05c7f70c9e",
+          "created": "1970-01-01T19:17:04.493185Z",
+          "updated": "1970-01-01T19:17:04.493185Z",
+          "name": "text-3d6664d4",
+          "value": "text-cef03eab"
+        },
+        {
+          "annotation_uuid": "491c0693-0a23-5bfc-9cf9-e65a4f563e3c",
+          "account_code": "id-5ed9ae2611b6",
+          "description": "text-87b71fe8",
+          "created_user_uuid": "7e4d4f53-469c-5104-9ae3-dac111cef3fc",
+          "created": "1970-01-01T12:46:12.183892Z",
+          "updated": "1970-01-01T12:46:12.183892Z",
+          "name": "text-3d6664d4",
+          "value": "text-6601339b"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_annotated_values",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "total": 18,
+          "limit": 100,
+          "offset": 0,
+          "values": [
+            {
+              "annotation_uuid": "50558c98-105c-59b9-96c0-901a0c281b0e",
+              "account_code": "id-5ed9ae2611b6",
+              "description": "text-35a18782",
+              "created_user_uuid": "25949df2-2237-5f65-94df-e37fb20549d8",
+              "created": "1970-01-01T18:05:34.293738Z",
+              "updated": "1970-01-01T18:05:34.293738Z",
+              "name": "text-fdbefefa",
+              "value": "text-44b24059"
+            },
+            {
+              "annotation_uuid": "8e8b34a0-d1f5-5763-a6b6-78a6dcc43f1c",
+              "account_code": "id-5ed9ae2611b6",
+              "description": "text-a93a9c6f",
+              "created_user_uuid": "ef409fab-be0d-5136-9d46-304a2ee8c429",
+              "created": "1970-01-01T19:43:46.266954Z",
+              "updated": "1970-01-01T19:43:46.266954Z",
+              "name": "text-c45ac41c",
+              "value": "text-837e1de2"
+            },
+            {
+              "annotation_uuid": "b2abc9a9-7bac-553e-a09a-2acfcb217870",
+              "account_code": "id-5ed9ae2611b6",
+              "description": "text-06f96b47",
+              "created_user_uuid": "ef409fab-be0d-5136-9d46-304a2ee8c429",
+              "created": "1970-01-01T20:38:03.596245Z",
+              "updated": "1970-01-01T20:38:03.596245Z",
+              "name": "text-c45ac41c",
+              "value": "text-5d931f9a"
+            },
+            {
+              "annotation_uuid": "dbefce61-97a7-52dc-97bd-487c17a4d9f7",
+              "account_code": "id-5ed9ae2611b6",
+              "description": "text-240c08d1",
+              "created_user_uuid": "ef409fab-be0d-5136-9d46-304a2ee8c429",
+              "created": "1970-01-01T23:47:34.373089Z",
+              "updated": "1970-01-01T23:47:34.373089Z",
+              "name": "text-c45ac41c",
+              "value": "text-11189897"
+            },
+            {
+              "annotation_uuid": "a0fa2abe-dc56-511f-a666-3ab9f07102fa",
+              "account_code": "id-5ed9ae2611b6",
+              "description": "text-27161386",
+              "created_user_uuid": "6503efab-d1fc-57ab-9520-c482e59621fc",
+              "created": "1970-01-01T10:04:28.230672Z",
+              "updated": "1970-01-01T10:04:28.230672Z",
+              "name": "text-c45ac41c",
+              "value": "text-1c1f03a5"
+            },
+            {
+              "annotation_uuid": "999f9014-605b-5e6e-b284-30d2e2844d39",
+              "account_code": "id-5ed9ae2611b6",
+              "description": "text-e04bd965",
+              "created_user_uuid": "6503efab-d1fc-57ab-9520-c482e59621fc",
+              "created": "1970-01-01T19:07:22.923575Z",
+              "updated": "1970-01-01T19:07:22.923575Z",
+              "name": "text-c45ac41c",
+              "value": "text-f7f9905e"
+            },
+            {
+              "annotation_uuid": "446ce02b-0c32-57af-827b-e2871f9e4c1b",
+              "account_code": "id-5ed9ae2611b6",
+              "description": "",
+              "created_user_uuid": "25949df2-2237-5f65-94df-e37fb20549d8",
+              "created": "1970-01-01T18:06:58.863526Z",
+              "updated": "1970-01-01T18:06:58.863526Z",
+              "name": "text-dad7383d",
+              "value": "text-084ceac7"
+            },
+            {
+              "annotation_uuid": "4bf77022-e8b9-50dd-9ed4-1e43a366f1f0",
+              "account_code": "id-5ed9ae2611b6",
+              "description": "",
+              "created_user_uuid": "8412bcf5-c88c-591a-9c40-5d817775fac6",
+              "created": "1970-01-01T22:09:50.754749Z",
+              "updated": "1970-01-01T22:09:50.754749Z",
+              "name": "text-88bb4c52",
+              "value": "text-44825e73"
+            },
+            {
+              "annotation_uuid": "66b2e4e5-5851-566c-8f99-a83d09ad9e37",
+              "account_code": "id-5ed9ae2611b6",
+              "description": "",
+              "created_user_uuid": "25949df2-2237-5f65-94df-e37fb20549d8",
+              "created": "1970-01-01T18:07:57.940874Z",
+              "updated": "1970-01-01T18:07:57.940874Z",
+              "name": "text-88bb4c52",
+              "value": "text-3e6fdec2"
+            },
+            {
+              "annotation_uuid": "b512eac7-fc3b-5dcb-afcf-ee552cf88312",
+              "account_code": "id-5ed9ae2611b6",
+              "description": "",
+              "created_user_uuid": "8412bcf5-c88c-591a-9c40-5d817775fac6",
+              "created": "1970-01-01T01:36:06.224819Z",
+              "updated": "1970-01-01T01:36:06.224819Z",
+              "name": "text-3d6664d4",
+              "value": "text-70068a99"
+            },
+            {
+              "annotation_uuid": "b05461f9-f108-5956-a77f-82a4733c0790",
+              "account_code": "id-5ed9ae2611b6",
+              "description": "text-e48e59f5",
+              "created_user_uuid": "f92daaf7-0487-5b44-8e00-9a98569b4969",
+              "created": "1970-01-01T15:21:37.536417Z",
+              "updated": "1970-01-01T15:21:37.536417Z",
+              "name": "text-3d6664d4",
+              "value": "text-d52bf72d"
+            },
+            {
+              "annotation_uuid": "7210fada-a16a-58ac-a8d3-19def3b6d19f",
+              "account_code": "id-5ed9ae2611b6",
+              "description": "text-e5eb8ce8",
+              "created_user_uuid": "f92daaf7-0487-5b44-8e00-9a98569b4969",
+              "created": "1970-01-01T15:18:07.147441Z",
+              "updated": "1970-01-01T15:18:31.792809Z",
+              "name": "text-3d6664d4",
+              "value": "text-8d206943"
+            },
+            {
+              "annotation_uuid": "f6d199b5-164d-513d-adde-4d2bde7f76f1",
+              "account_code": "id-5ed9ae2611b6",
+              "description": "",
+              "created_user_uuid": "c5d82645-2804-5964-87d3-666ec34d1558",
+              "created": "1970-01-01T11:53:00.864972Z",
+              "updated": "1970-01-01T11:53:00.864972Z",
+              "name": "text-3d6664d4",
+              "value": "text-d02028be"
+            },
+            {
+              "annotation_uuid": "e1dfa9c0-221e-5510-b662-7a4d00572d9b",
+              "account_code": "id-5ed9ae2611b6",
+              "description": "text-3fb3ed7a",
+              "created_user_uuid": "6222b904-d9d4-5aef-bbdf-68b9d5f112a4",
+              "created": "1970-01-01T14:25:37.358615Z",
+              "updated": "1970-01-01T14:25:37.358615Z",
+              "name": "text-3d6664d4",
+              "value": "text-8871e2cd"
+            },
+            {
+              "annotation_uuid": "6bfe3654-3fa7-5e45-a687-00cb6be8bad2",
+              "account_code": "id-5ed9ae2611b6",
+              "description": "",
+              "created_user_uuid": "25949df2-2237-5f65-94df-e37fb20549d8",
+              "created": "1970-01-01T18:08:36.261263Z",
+              "updated": "1970-01-01T18:08:36.261263Z",
+              "name": "text-3d6664d4",
+              "value": "Online"
+            },
+            {
+              "annotation_uuid": "d9f74f7d-d39f-5a97-8231-27dad4e83d0e",
+              "account_code": "id-5ed9ae2611b6",
+              "description": "",
+              "created_user_uuid": "610919bc-b39d-5da8-8364-a94ecf2688a8",
+              "created": "1970-01-01T15:10:47.747708Z",
+              "updated": "1970-01-01T15:10:47.747708Z",
+              "name": "text-3d6664d4",
+              "value": "text-84eb264c"
+            },
+            {
+              "annotation_uuid": "e5962864-99b0-500e-98e0-7c1bc5772675",
+              "account_code": "id-5ed9ae2611b6",
+              "description": "text-5ece6601",
+              "created_user_uuid": "c88fc8ba-8c9c-50ef-823c-ae05c7f70c9e",
+              "created": "1970-01-01T19:17:04.493185Z",
+              "updated": "1970-01-01T19:17:04.493185Z",
+              "name": "text-3d6664d4",
+              "value": "text-cef03eab"
+            },
+            {
+              "annotation_uuid": "491c0693-0a23-5bfc-9cf9-e65a4f563e3c",
+              "account_code": "id-5ed9ae2611b6",
+              "description": "text-87b71fe8",
+              "created_user_uuid": "7e4d4f53-469c-5104-9ae3-dac111cef3fc",
+              "created": "1970-01-01T12:46:12.183892Z",
+              "updated": "1970-01-01T12:46:12.183892Z",
+              "name": "text-3d6664d4",
+              "value": "text-6601339b"
+            }
+          ]
+        },
+        "error": null
+      }
+    }
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "name": "get_telemetry_packetstats ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1/telemetry/packetstats",
+    "queryParameters": {
+      "interval": {
+        "equalTo": "day"
+      },
+      "start_date": {
+        "equalTo": "1970-01-01T00:00:00Z"
+      },
+      "end_date": {
+        "equalTo": "1970-01-01T00:00:00Z"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "result_count": 8,
+      "columns": null,
+      "data": [
+        {
+          "timestamp": "1970-01-01T00:00:00.000Z",
+          "sensor_id": null,
+          "account_code": null,
+          "interface_name": null,
+          "tx_bytes": 44076228134,
+          "tx_packets": 96019558,
+          "tx_errors": 0,
+          "rx_bytes": 4345628866084,
+          "rx_packets": 5683337959,
+          "rx_errors": 0,
+          "rx_bits_per_second": 4021746
+        },
+        {
+          "timestamp": "1970-01-01T00:00:00.000Z",
+          "sensor_id": null,
+          "account_code": null,
+          "interface_name": null,
+          "tx_bytes": 44722423779,
+          "tx_packets": 97559864,
+          "tx_errors": 0,
+          "rx_bytes": 4389337154378,
+          "rx_packets": 5744003058,
+          "rx_errors": 0,
+          "rx_bits_per_second": 4047063
+        },
+        {
+          "timestamp": "1970-01-01T00:00:00.000Z",
+          "sensor_id": null,
+          "account_code": null,
+          "interface_name": null,
+          "tx_bytes": 45368090353,
+          "tx_packets": 99090099,
+          "tx_errors": 0,
+          "rx_bytes": 4428000894288,
+          "rx_packets": 5800178926,
+          "rx_errors": 0,
+          "rx_bits_per_second": 3579975
+        },
+        {
+          "timestamp": "1970-01-01T00:00:00.000Z",
+          "sensor_id": null,
+          "account_code": null,
+          "interface_name": null,
+          "tx_bytes": 46019992644,
+          "tx_packets": 100621167,
+          "tx_errors": 0,
+          "rx_bytes": 4454425992693,
+          "rx_packets": 5845561038,
+          "rx_errors": 0,
+          "rx_bits_per_second": 2446768
+        },
+        {
+          "timestamp": "1970-01-01T00:00:00.000Z",
+          "sensor_id": null,
+          "account_code": null,
+          "interface_name": null,
+          "tx_bytes": 46666500096,
+          "tx_packets": 102125144,
+          "tx_errors": 0,
+          "rx_bytes": 4479132010397,
+          "rx_packets": 5889280196,
+          "rx_errors": 0,
+          "rx_bits_per_second": 2287594
+        },
+        {
+          "timestamp": "1970-01-01T00:00:00.000Z",
+          "sensor_id": null,
+          "account_code": null,
+          "interface_name": null,
+          "tx_bytes": 47314081754,
+          "tx_packets": 103646420,
+          "tx_errors": 0,
+          "rx_bytes": 4503193170503,
+          "rx_packets": 5932784363,
+          "rx_errors": 0,
+          "rx_bits_per_second": 2227885
+        },
+        {
+          "timestamp": "1970-01-01T00:00:00.000Z",
+          "sensor_id": null,
+          "account_code": null,
+          "interface_name": null,
+          "tx_bytes": 47972089854,
+          "tx_packets": 105165005,
+          "tx_errors": 0,
+          "rx_bytes": 4527091687019,
+          "rx_packets": 5976562240,
+          "rx_errors": 0,
+          "rx_bits_per_second": 2212825
+        },
+        {
+          "timestamp": "1970-01-01T00:00:00.000Z",
+          "sensor_id": null,
+          "account_code": null,
+          "interface_name": null,
+          "tx_bytes": 48200960457,
+          "tx_packets": 105676794,
+          "tx_errors": 0,
+          "rx_bytes": 4534689139930,
+          "rx_packets": 5991627020,
+          "rx_errors": 0,
+          "rx_bits_per_second": 703467
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_telemetry_packetstats",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "interval": "day",
+          "start_date": "1970-01-01T00:00:00Z",
+          "end_date": "1970-01-01T00:00:00Z"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "interval": "day",
+          "start_date": "1970-01-01T00:00:00Z",
+          "end_date": "1970-01-01T00:00:00Z"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "result_count": 8,
+          "columns": null,
+          "data": [
+            {
+              "timestamp": "1970-01-01T00:00:00.000Z",
+              "sensor_id": null,
+              "account_code": null,
+              "interface_name": null,
+              "tx_bytes": 44076228134,
+              "tx_packets": 96019558,
+              "tx_errors": 0,
+              "rx_bytes": 4345628866084,
+              "rx_packets": 5683337959,
+              "rx_errors": 0,
+              "rx_bits_per_second": 4021746
+            },
+            {
+              "timestamp": "1970-01-01T00:00:00.000Z",
+              "sensor_id": null,
+              "account_code": null,
+              "interface_name": null,
+              "tx_bytes": 44722423779,
+              "tx_packets": 97559864,
+              "tx_errors": 0,
+              "rx_bytes": 4389337154378,
+              "rx_packets": 5744003058,
+              "rx_errors": 0,
+              "rx_bits_per_second": 4047063
+            },
+            {
+              "timestamp": "1970-01-01T00:00:00.000Z",
+              "sensor_id": null,
+              "account_code": null,
+              "interface_name": null,
+              "tx_bytes": 45368090353,
+              "tx_packets": 99090099,
+              "tx_errors": 0,
+              "rx_bytes": 4428000894288,
+              "rx_packets": 5800178926,
+              "rx_errors": 0,
+              "rx_bits_per_second": 3579975
+            },
+            {
+              "timestamp": "1970-01-01T00:00:00.000Z",
+              "sensor_id": null,
+              "account_code": null,
+              "interface_name": null,
+              "tx_bytes": 46019992644,
+              "tx_packets": 100621167,
+              "tx_errors": 0,
+              "rx_bytes": 4454425992693,
+              "rx_packets": 5845561038,
+              "rx_errors": 0,
+              "rx_bits_per_second": 2446768
+            },
+            {
+              "timestamp": "1970-01-01T00:00:00.000Z",
+              "sensor_id": null,
+              "account_code": null,
+              "interface_name": null,
+              "tx_bytes": 46666500096,
+              "tx_packets": 102125144,
+              "tx_errors": 0,
+              "rx_bytes": 4479132010397,
+              "rx_packets": 5889280196,
+              "rx_errors": 0,
+              "rx_bits_per_second": 2287594
+            },
+            {
+              "timestamp": "1970-01-01T00:00:00.000Z",
+              "sensor_id": null,
+              "account_code": null,
+              "interface_name": null,
+              "tx_bytes": 47314081754,
+              "tx_packets": 103646420,
+              "tx_errors": 0,
+              "rx_bytes": 4503193170503,
+              "rx_packets": 5932784363,
+              "rx_errors": 0,
+              "rx_bits_per_second": 2227885
+            },
+            {
+              "timestamp": "1970-01-01T00:00:00.000Z",
+              "sensor_id": null,
+              "account_code": null,
+              "interface_name": null,
+              "tx_bytes": 47972089854,
+              "tx_packets": 105165005,
+              "tx_errors": 0,
+              "rx_bytes": 4527091687019,
+              "rx_packets": 5976562240,
+              "rx_errors": 0,
+              "rx_bits_per_second": 2212825
+            },
+            {
+              "timestamp": "1970-01-01T00:00:00.000Z",
+              "sensor_id": null,
+              "account_code": null,
+              "interface_name": null,
+              "tx_bytes": 48200960457,
+              "tx_packets": 105676794,
+              "tx_errors": 0,
+              "rx_bytes": 4534689139930,
+              "rx_packets": 5991627020,
+              "rx_errors": 0,
+              "rx_bits_per_second": 703467
+            }
+          ]
+        },
+        "error": null
+      }
+    }
+  }
+}

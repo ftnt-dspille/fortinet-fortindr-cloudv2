@@ -1,0 +1,1949 @@
+{
+  "name": "list_playbook_options ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1/playbooks"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "result_count": 43,
+      "total_count": 43,
+      "playbooks": [
+        {
+          "uuid": "9dc32ef7-ddb3-554a-929f-e54a2d259921",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "attack_ids": null,
+          "from_interval": {
+            "type": "hour",
+            "value": -25,
+            "relative_to_event": false
+          },
+          "to_interval": {
+            "type": "hour",
+            "value": 1,
+            "relative_to_event": false
+          },
+          "name": "text-f1f2bd6f",
+          "description": "text-51b4eea0",
+          "shared": true,
+          "tags": [
+            "text-b4b375c0",
+            "text-4bcfc2e2"
+          ],
+          "queries": [
+            {
+              "name": "text-88432122",
+              "description": "text-88432122",
+              "query_language": "iql",
+              "query": "text-f072e72d",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-58c80a1d",
+              "description": "text-58c80a1d",
+              "query_language": "iql",
+              "query": "text-30fe4b3b",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-e0d6eac3",
+              "description": "text-8daf1e72",
+              "query_language": "iql",
+              "query": "text-decaf68b",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-a6ee77f0",
+              "description": "text-a6ee77f0",
+              "query_language": "iql",
+              "query": "text-4f978001",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-a7b1de82",
+              "description": "text-a7b1de82",
+              "query_language": "iql",
+              "query": "text-4923dcd3",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            }
+          ],
+          "variables": [],
+          "categories": [],
+          "created": "1970-01-01T23:20:43.592530Z",
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T21:32:16.288729Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+        },
+        {
+          "uuid": "05a72143-1d17-51a7-a23f-667d0fc56468",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "attack_ids": null,
+          "from_interval": {
+            "type": "hour",
+            "value": -25,
+            "relative_to_event": false
+          },
+          "to_interval": {
+            "type": "hour",
+            "value": 1,
+            "relative_to_event": false
+          },
+          "name": "text-b3317642",
+          "description": "text-af59b985",
+          "shared": true,
+          "tags": [
+            "text-b4b375c0",
+            "text-4bcfc2e2"
+          ],
+          "queries": [
+            {
+              "name": "text-88432122",
+              "description": "text-88432122",
+              "query_language": "iql",
+              "query": "text-24d40881",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-58c80a1d",
+              "description": "text-58c80a1d",
+              "query_language": "iql",
+              "query": "text-f79fec19",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-0cae0c35",
+              "description": "text-8daf1e72",
+              "query_language": "iql",
+              "query": "text-8c821a18",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-a6ee77f0",
+              "description": "text-a6ee77f0",
+              "query_language": "iql",
+              "query": "text-4661bc59",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-a7b1de82",
+              "description": "text-a7b1de82",
+              "query_language": "iql",
+              "query": "text-c41feeb3",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            }
+          ],
+          "variables": [
+            {
+              "name": "text-a1946c08",
+              "type": "text",
+              "is_array": false,
+              "is_quoted": true,
+              "array_join": null
+            }
+          ],
+          "categories": [],
+          "created": "1970-01-01T23:14:23.544683Z",
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T21:34:07.371059Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+        },
+        {
+          "uuid": "7bf6ef95-0d6d-53e1-8c0b-add430fd2059",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "attack_ids": null,
+          "from_interval": {
+            "type": "hour",
+            "value": -24,
+            "relative_to_event": true
+          },
+          "to_interval": {
+            "type": "minute",
+            "value": 1,
+            "relative_to_event": true
+          },
+          "name": "text-92d15d05",
+          "description": "text-91d03eab",
+          "shared": true,
+          "tags": [],
+          "queries": [
+            {
+              "name": "text-9d2abd52",
+              "description": "text-91d03eab",
+              "query_language": "iql",
+              "query": "text-d581570e",
+              "limit": 10000,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-6a63f81a",
+              "description": "text-62fee43a",
+              "query_language": "iql",
+              "query": "text-089b5298",
+              "limit": 10000,
+              "sort_by": null,
+              "sort_order": null
+            }
+          ],
+          "variables": [],
+          "categories": [],
+          "created": "1970-01-01T17:02:17.876247Z",
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T18:14:33.331370Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+        },
+        {
+          "uuid": "f982e1fe-15a5-59ad-9a39-8930bc7da6da",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "attack_ids": null,
+          "from_interval": {
+            "type": "hour",
+            "value": -24,
+            "relative_to_event": true
+          },
+          "to_interval": {
+            "type": "minute",
+            "value": 1,
+            "relative_to_event": true
+          },
+          "name": "text-b71fc3c3",
+          "description": "text-5157f86f",
+          "shared": true,
+          "tags": [],
+          "queries": [
+            {
+              "name": "text-23449719",
+              "description": "text-5157f86f",
+              "query_language": "iql",
+              "query": "text-64ab8b03",
+              "limit": 10000,
+              "sort_by": null,
+              "sort_order": null
+            }
+          ],
+          "variables": [],
+          "categories": [
+            "Discovery"
+          ],
+          "created": "1970-01-01T16:43:13.583444Z",
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T21:02:21.764571Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+        },
+        {
+          "uuid": "ddd647d1-1e8d-5d68-971b-5c5da2384d38",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "attack_ids": null,
+          "from_interval": {
+            "type": "day",
+            "value": -7,
+            "relative_to_event": false
+          },
+          "to_interval": {
+            "type": "hour",
+            "value": 1,
+            "relative_to_event": false
+          },
+          "name": "text-8123619a",
+          "description": "text-e84490ae",
+          "shared": true,
+          "tags": [],
+          "queries": [
+            {
+              "name": "text-3ffc0280",
+              "description": null,
+              "query_language": "iql",
+              "query": "text-db91e230",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-e825f134",
+              "description": null,
+              "query_language": "iql",
+              "query": "text-9d2fb7dd",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-63cea4cd",
+              "description": null,
+              "query_language": "iql",
+              "query": "text-230047db",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            }
+          ],
+          "variables": [],
+          "categories": [],
+          "created": "1970-01-01T16:54:43.342829Z",
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T00:53:46.020425Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+        },
+        {
+          "uuid": "8fbe2e06-741b-5b70-86f2-cf47b227835b",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "attack_ids": null,
+          "from_interval": {
+            "type": "hour",
+            "value": -2,
+            "relative_to_event": true
+          },
+          "to_interval": {
+            "type": "hour",
+            "value": 2,
+            "relative_to_event": true
+          },
+          "name": "text-c24e79f9",
+          "description": "text-7530b1d0",
+          "shared": true,
+          "tags": [
+            "text-823d6ccf",
+            "text-b4b375c0"
+          ],
+          "queries": [
+            {
+              "name": "text-b53a77c3",
+              "description": "text-c357927f",
+              "query_language": "iql",
+              "query": "text-84cd0f47",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-3902daa4",
+              "description": "text-7c6fcdc7",
+              "query_language": "iql",
+              "query": "text-736ac4bc",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-84f5efd4",
+              "description": "text-307dbf59",
+              "query_language": "iql",
+              "query": "text-1d640cc4",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-a8cfc1e9",
+              "description": "text-2608f54d",
+              "query_language": "iql",
+              "query": "text-a7fe4eda",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-8480ab38",
+              "description": "text-8046f8be",
+              "query_language": "iql",
+              "query": "text-1ced6854",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-ec06d1a2",
+              "description": "text-ab440ac3",
+              "query_language": "iql",
+              "query": "text-ab202b01",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-f69e4d17",
+              "description": "text-2f4054d2",
+              "query_language": "iql",
+              "query": "text-99e7b1f2",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-69e44370",
+              "description": "text-eeb62bcf",
+              "query_language": "iql",
+              "query": "text-ac99473c",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            }
+          ],
+          "variables": [],
+          "categories": [
+            "Exfiltration"
+          ],
+          "created": "1970-01-01T21:42:37.700538Z",
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T22:46:22.590275Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+        },
+        {
+          "uuid": "b9cc40b7-74ba-578a-9756-f94c333e8cf1",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "attack_ids": null,
+          "from_interval": {
+            "type": "day",
+            "value": -7,
+            "relative_to_event": false
+          },
+          "to_interval": {
+            "type": "hour",
+            "value": 1,
+            "relative_to_event": false
+          },
+          "name": "text-24be566e",
+          "description": "text-41a24024",
+          "shared": true,
+          "tags": [],
+          "queries": [
+            {
+              "name": "text-35c2c9ae",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-010750de",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-da42bb60",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-b4fba69a",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-250d4b31",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-4a80f92d",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-bc95fec6",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-66a397af",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            }
+          ],
+          "variables": [],
+          "categories": [],
+          "created": "1970-01-01T20:59:46.526569Z",
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T23:32:14.531777Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+        },
+        {
+          "uuid": "63f3fdea-2639-528b-a6f2-c9f2329bf86a",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "attack_ids": null,
+          "from_interval": {
+            "type": "day",
+            "value": -7,
+            "relative_to_event": false
+          },
+          "to_interval": {
+            "type": "hour",
+            "value": 1,
+            "relative_to_event": false
+          },
+          "name": "text-e159dbec",
+          "description": "text-c1db1aa8",
+          "shared": true,
+          "tags": [],
+          "queries": [
+            {
+              "name": "text-f669366e",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-6e59d9fc",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-d9de97d7",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-fef1b2c3",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-31fc36b8",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-8055f791",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-da909a7b",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-d62c56d9",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-01b71e4e",
+              "description": "text-fe4a741c",
+              "query_language": "iql",
+              "query": "text-8858df98",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            }
+          ],
+          "variables": [],
+          "categories": [],
+          "created": "1970-01-01T18:55:14.177971Z",
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T06:34:51.584669Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+        },
+        {
+          "uuid": "e0e63dfc-b973-59d9-b3cb-d00e78a3fd85",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "attack_ids": null,
+          "from_interval": {
+            "type": "day",
+            "value": -7,
+            "relative_to_event": false
+          },
+          "to_interval": {
+            "type": "hour",
+            "value": 1,
+            "relative_to_event": false
+          },
+          "name": "text-4c1cae70",
+          "description": "text-33782dc2",
+          "shared": true,
+          "tags": [],
+          "queries": [
+            {
+              "name": "text-07c159e7",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-4cb3c063",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-b9eed14b",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-0f8a5be0",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-7e01f0c6",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-e6d631ea",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            }
+          ],
+          "variables": [],
+          "categories": [],
+          "created": "1970-01-01T18:51:05.588611Z",
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T23:29:59.257287Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+        },
+        {
+          "uuid": "073acbc7-a4ed-517a-8269-dd60231394df",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "attack_ids": null,
+          "from_interval": {
+            "type": "day",
+            "value": -7,
+            "relative_to_event": false
+          },
+          "to_interval": {
+            "type": "hour",
+            "value": 1,
+            "relative_to_event": false
+          },
+          "name": "text-7c512690",
+          "description": "text-bf251490",
+          "shared": true,
+          "tags": [],
+          "queries": [
+            {
+              "name": "text-f14670fc",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-381bcb57",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-5d13b5c3",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-bb08844f",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            }
+          ],
+          "variables": [],
+          "categories": [],
+          "created": "1970-01-01T18:43:07.290313Z",
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T23:29:15.598308Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+        },
+        {
+          "uuid": "5190cc1f-1333-5cf1-a03a-b76a5bec41c5",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "attack_ids": null,
+          "from_interval": {
+            "type": "day",
+            "value": -7,
+            "relative_to_event": false
+          },
+          "to_interval": {
+            "type": "hour",
+            "value": 1,
+            "relative_to_event": false
+          },
+          "name": "text-b486869c",
+          "description": "text-523c9d9b",
+          "shared": true,
+          "tags": [],
+          "queries": [
+            {
+              "name": "text-3928defb",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-53469149",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-9c17ba73",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-eaaf49f9",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-3e536623",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-ce802554",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-d1912d23",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-2a5d4af2",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-99a6070f",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-dca9877f",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-a60b3f6b",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-7bf28bce",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-0317076c",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-968c59a6",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            }
+          ],
+          "variables": [],
+          "categories": [],
+          "created": "1970-01-01T17:08:56.016345Z",
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T22:40:11.818060Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+        },
+        {
+          "uuid": "67cad473-d034-50ec-a525-2b73160af0c7",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "attack_ids": null,
+          "from_interval": {
+            "type": "day",
+            "value": -7,
+            "relative_to_event": false
+          },
+          "to_interval": {
+            "type": "hour",
+            "value": 1,
+            "relative_to_event": false
+          },
+          "name": "text-b61a6fc2",
+          "description": "text-42ad4775",
+          "shared": true,
+          "tags": [],
+          "queries": [
+            {
+              "name": "text-f9eb779f",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-51c73ac5",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-8e01f507",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-138ff2e0",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-e3c305e7",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-3a9a58b5",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-0c7b659c",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-c011c891",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            }
+          ],
+          "variables": [],
+          "categories": [],
+          "created": "1970-01-01T16:56:20.148121Z",
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T22:41:18.189610Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+        },
+        {
+          "uuid": "b45fdb1b-737b-56fc-969a-3ef0e25c3f38",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "attack_ids": null,
+          "from_interval": {
+            "type": "day",
+            "value": -7,
+            "relative_to_event": false
+          },
+          "to_interval": {
+            "type": "hour",
+            "value": 1,
+            "relative_to_event": false
+          },
+          "name": "text-e8b9b8c3",
+          "description": "text-a002ce1a",
+          "shared": true,
+          "tags": [
+            "text-823d6ccf"
+          ],
+          "queries": [
+            {
+              "name": "text-0ebc8b36",
+              "description": null,
+              "query_language": "iql",
+              "query": "text-6cf2ffab",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-a665fe99",
+              "description": null,
+              "query_language": "iql",
+              "query": "text-f9726c54",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-dba86082",
+              "description": null,
+              "query_language": "iql",
+              "query": "text-5414b0ce",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            }
+          ],
+          "variables": [],
+          "categories": [
+            "Lateral Movement"
+          ],
+          "created": "1970-01-01T15:04:12.885804Z",
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T22:31:34.586286Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+        },
+        {
+          "uuid": "5a40bc03-9fb1-591b-b081-5462c1e47b0b",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "attack_ids": null,
+          "from_interval": {
+            "type": "day",
+            "value": -7,
+            "relative_to_event": false
+          },
+          "to_interval": {
+            "type": "hour",
+            "value": 1,
+            "relative_to_event": false
+          },
+          "name": "text-51ec7c02",
+          "description": "text-c48d73f6",
+          "shared": true,
+          "tags": [
+            "text-823d6ccf",
+            "ssh"
+          ],
+          "queries": [
+            {
+              "name": "text-01cf802d",
+              "description": null,
+              "query_language": "iql",
+              "query": "text-d2995eee",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-b231dae3",
+              "description": null,
+              "query_language": "iql",
+              "query": "text-80d3f0aa",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-7d4401d3",
+              "description": null,
+              "query_language": "iql",
+              "query": "text-98eb65d6",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-862fe1be",
+              "description": null,
+              "query_language": "iql",
+              "query": "text-b5c18a43",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            }
+          ],
+          "variables": [],
+          "categories": [
+            "Lateral Movement"
+          ],
+          "created": "1970-01-01T23:50:08.183799Z",
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T19:02:21.971034Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+        },
+        {
+          "uuid": "466ffbe4-cf3f-5321-a444-c111cc9cbce1",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "attack_ids": null,
+          "from_interval": {
+            "type": "day",
+            "value": -7,
+            "relative_to_event": false
+          },
+          "to_interval": {
+            "type": "hour",
+            "value": 1,
+            "relative_to_event": false
+          },
+          "name": "text-b292b277",
+          "description": "text-bfc3bf41",
+          "shared": true,
+          "tags": [
+            "text-823d6ccf",
+            "ssh"
+          ],
+          "queries": [
+            {
+              "name": "text-8c711d1b",
+              "description": null,
+              "query_language": "iql",
+              "query": "text-09947b89",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-7e37a168",
+              "description": null,
+              "query_language": "iql",
+              "query": "text-1e898bce",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-822abe93",
+              "description": null,
+              "query_language": "iql",
+              "query": "text-4f1bb39c",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-b70761d1",
+              "description": null,
+              "query_language": "iql",
+              "query": "text-4d497e72",
+              "limit": 100,
+              "sort_by": null,
+              "sort_order": null
+            }
+          ],
+          "variables": [],
+          "categories": [
+            "Lateral Movement"
+          ],
+          "created": "1970-01-01T21:42:42.481788Z",
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T23:23:44.729329Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+        },
+        {
+          "uuid": "ec334a1e-b3cc-5561-905c-ef847c1c1f93",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "attack_ids": [
+            "T1071"
+          ],
+          "from_interval": {
+            "type": "day",
+            "value": -7,
+            "relative_to_event": false
+          },
+          "to_interval": {
+            "type": "hour",
+            "value": 1,
+            "relative_to_event": false
+          },
+          "name": "text-77aa4315",
+          "description": "text-ba918448",
+          "shared": true,
+          "tags": [
+            "http"
+          ],
+          "queries": [
+            {
+              "name": "text-8dbf4efd",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-2f78cc07",
+              "limit": 1000,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-fc66203a",
+              "description": "text-2918360b",
+              "query_language": "iql",
+              "query": "text-f2a651fc",
+              "limit": 1000,
+              "sort_by": null,
+              "sort_order": null
+            }
+          ],
+          "variables": [],
+          "categories": [
+            "Command and Control"
+          ],
+          "created": "1970-01-01T22:01:33.920935Z",
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T22:22:59.068869Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+        },
+        {
+          "uuid": "a406ee15-34d8-5d54-98db-900c39ee6942",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "attack_ids": [
+            "T1071"
+          ],
+          "from_interval": {
+            "type": "day",
+            "value": -7,
+            "relative_to_event": true
+          },
+          "to_interval": {
+            "type": "day",
+            "value": 7,
+            "relative_to_event": true
+          },
+          "name": "text-7845a1ab",
+          "description": "text-bf5de27a",
+          "shared": true,
+          "tags": [],
+          "queries": [
+            {
+              "name": "text-69ae8a4d",
+              "description": "text-a225a67c",
+              "query_language": "iql",
+              "query": "text-5b1e89fb",
+              "limit": 10000,
+              "sort_by": null,
+              "sort_order": null
+            }
+          ],
+          "variables": [],
+          "categories": [
+            "Initial Access"
+          ],
+          "created": "1970-01-01T16:16:06.847128Z",
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T19:46:17.430195Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+        },
+        {
+          "uuid": "ac1d67d5-6a28-5613-aadd-30ccde55d528",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "attack_ids": [
+            "T1071",
+            "T1105"
+          ],
+          "from_interval": {
+            "type": "day",
+            "value": -29,
+            "relative_to_event": true
+          },
+          "to_interval": {
+            "type": "hour",
+            "value": 24,
+            "relative_to_event": true
+          },
+          "name": "text-1da2b30f",
+          "description": "text-fee49ad4",
+          "shared": true,
+          "tags": [
+            "dns",
+            "https",
+            "text-9da6b6e9",
+            "text-b333b7a7",
+            "smtp",
+            "text-e135f610"
+          ],
+          "queries": [
+            {
+              "name": "text-43534383",
+              "description": "text-b4f0c57c",
+              "query_language": "iql",
+              "query": "text-ec87799d",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-5d7316c4",
+              "description": "text-351ece3e",
+              "query_language": "iql",
+              "query": "text-995e95a5",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-469261be",
+              "description": "text-077526e3",
+              "query_language": "iql",
+              "query": "text-44bd3563",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-d5e61f32",
+              "description": "text-4fe06ed4",
+              "query_language": "iql",
+              "query": "text-e6efaaaa",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-8c6b8069",
+              "description": "text-2e5f85e3",
+              "query_language": "iql",
+              "query": "text-22499ee2",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-9935c1e4",
+              "description": "text-2e5f85e3",
+              "query_language": "iql",
+              "query": "text-f132aa96",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            }
+          ],
+          "variables": [
+            {
+              "name": "text-d9af7cfc",
+              "type": "domain",
+              "is_array": false,
+              "is_quoted": true,
+              "array_join": null
+            }
+          ],
+          "categories": [
+            "Command and Control"
+          ],
+          "created": "1970-01-01T22:10:04.294717Z",
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T19:05:53.614947Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+        },
+        {
+          "uuid": "788f9d37-dca7-5430-bfda-40c20a72ecfa",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "attack_ids": [
+            "T1190",
+            "T1195"
+          ],
+          "from_interval": {
+            "type": "hour",
+            "value": -24,
+            "relative_to_event": true
+          },
+          "to_interval": {
+            "type": "hour",
+            "value": 24,
+            "relative_to_event": true
+          },
+          "name": "text-55aab01b",
+          "description": "text-31721d7f",
+          "shared": true,
+          "tags": [
+            "text-b4b375c0",
+            "http",
+            "text-00b79586",
+            "text-ded984c4",
+            "text-4bb310ce"
+          ],
+          "queries": [
+            {
+              "name": "text-ffea679b",
+              "description": "text-924ce465",
+              "query_language": "iql",
+              "query": "text-f23469c1",
+              "limit": 10000,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-a84766ee",
+              "description": "text-92e0cf0b",
+              "query_language": "iql",
+              "query": "text-e721bf21",
+              "limit": 10000,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-77d3f9b6",
+              "description": "text-91f4d7d6",
+              "query_language": "iql",
+              "query": "text-88ed586f",
+              "limit": 10000,
+              "sort_by": null,
+              "sort_order": null
+            }
+          ],
+          "variables": [
+            {
+              "name": "text-b691db27",
+              "type": "ip",
+              "is_array": true,
+              "is_quoted": false,
+              "array_join": null
+            }
+          ],
+          "categories": [
+            "Initial Access"
+          ],
+          "created": "1970-01-01T20:24:47.985731Z",
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T22:21:13.969618Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+        },
+        {
+          "uuid": "4416cbca-1ac8-5f74-b0ef-f18825d20010",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "attack_ids": null,
+          "from_interval": {
+            "type": "day",
+            "value": -3,
+            "relative_to_event": true
+          },
+          "to_interval": {
+            "type": "day",
+            "value": 3,
+            "relative_to_event": true
+          },
+          "name": "text-c77682cd",
+          "description": "text-e9327934",
+          "shared": true,
+          "tags": [
+            "text-cb5c9d4f",
+            "text-35365049",
+            "text-00b79586",
+            "text-58fe2f2c"
+          ],
+          "queries": [
+            {
+              "name": "text-550cda5d",
+              "description": "text-c8acabbd",
+              "query_language": "iql",
+              "query": "text-d9cdd0ec",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-e42e2500",
+              "description": "text-d90e8e9f",
+              "query_language": "iql",
+              "query": "text-1b894b40",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            }
+          ],
+          "variables": [
+            {
+              "name": "text-b691db27",
+              "type": "ip",
+              "is_array": true,
+              "is_quoted": false,
+              "array_join": null
+            }
+          ],
+          "categories": [
+            "Initial Access"
+          ],
+          "created": "1970-01-01T22:03:46.230562Z",
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T22:20:21.853864Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+        },
+        {
+          "uuid": "536cfba1-1023-5d48-ba1f-5147cac642e1",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "attack_ids": [
+            "T1021",
+            "T1104"
+          ],
+          "from_interval": {
+            "type": "day",
+            "value": -3,
+            "relative_to_event": true
+          },
+          "to_interval": {
+            "type": "day",
+            "value": 3,
+            "relative_to_event": true
+          },
+          "name": "text-02b4fee3",
+          "description": "text-af295ba3",
+          "shared": true,
+          "tags": [
+            "text-9da6b6e9",
+            "text-c4f85a11"
+          ],
+          "queries": [
+            {
+              "name": "text-430f16cb",
+              "description": "text-2ff66eea",
+              "query_language": "iql",
+              "query": "text-e0cd5ecd",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-ee0b6a37",
+              "description": "text-8f2a205c",
+              "query_language": "iql",
+              "query": "text-e87ee423",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-610ed847",
+              "description": "text-7d155f01",
+              "query_language": "iql",
+              "query": "text-1358479c",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-79f6891e",
+              "description": "text-3d411736",
+              "query_language": "iql",
+              "query": "text-ea30b19a",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            }
+          ],
+          "variables": [
+            {
+              "name": "text-b691db27",
+              "type": "ip",
+              "is_array": true,
+              "is_quoted": false,
+              "array_join": null
+            }
+          ],
+          "categories": [
+            "Lateral Movement"
+          ],
+          "created": "1970-01-01T14:16:03.399715Z",
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T22:18:15.969372Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+        },
+        {
+          "uuid": "979be42a-eaf4-5fe2-8f56-0b16947d51be",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "attack_ids": null,
+          "from_interval": {
+            "type": "hour",
+            "value": -25,
+            "relative_to_event": false
+          },
+          "to_interval": {
+            "type": "hour",
+            "value": 1,
+            "relative_to_event": false
+          },
+          "name": "text-95d2f277",
+          "description": "text-8f270f02",
+          "shared": true,
+          "tags": [
+            "text-b4b375c0",
+            "text-c0d44bf2",
+            "text-4bcfc2e2"
+          ],
+          "queries": [
+            {
+              "name": "text-ad1e5b60",
+              "description": "text-ba769d65",
+              "query_language": "iql",
+              "query": "text-82484a24",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-d63774c1",
+              "description": "text-92cc55b4",
+              "query_language": "iql",
+              "query": "text-43c08f99",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-9732bfcb",
+              "description": "text-6250c6f3",
+              "query_language": "iql",
+              "query": "text-dc662d42",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-d385da66",
+              "description": "text-e2749173",
+              "query_language": "iql",
+              "query": "text-f9eae565",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-ef146c64",
+              "description": "text-bceb0bf8",
+              "query_language": "iql",
+              "query": "text-f4035b6e",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-035b3d71",
+              "description": "text-ab510541",
+              "query_language": "iql",
+              "query": "text-86b094fe",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-49e393f4",
+              "description": "text-4be04a5c",
+              "query_language": "iql",
+              "query": "text-a0a18469",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-01ecd629",
+              "description": "text-63751f5a",
+              "query_language": "iql",
+              "query": "text-1516f7f9",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-efcc002e",
+              "description": "text-0f6f31f8",
+              "query_language": "iql",
+              "query": "text-707b7cbb",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-d2858db2",
+              "description": "text-df4658c6",
+              "query_language": "iql",
+              "query": "text-a5ce8559",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-f9d4700f",
+              "description": "text-352cd640",
+              "query_language": "iql",
+              "query": "text-9e2d00a6",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-a0682614",
+              "description": "text-1791ac16",
+              "query_language": "iql",
+              "query": "text-59d71d6e",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-9bd629ed",
+              "description": "text-f082cda6",
+              "query_language": "iql",
+              "query": "text-d6796089",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            }
+          ],
+          "variables": [
+            {
+              "name": "text-a1946c08",
+              "type": "text",
+              "is_array": false,
+              "is_quoted": true,
+              "array_join": null
+            }
+          ],
+          "categories": [],
+          "created": "1970-01-01T15:11:03.025942Z",
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T22:16:01.464190Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+        },
+        {
+          "uuid": "dcdc67ac-ef32-5e9e-aa7e-3bab2027f5d7",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "attack_ids": [
+            "T1071"
+          ],
+          "from_interval": {
+            "type": "day",
+            "value": -7,
+            "relative_to_event": true
+          },
+          "to_interval": {
+            "type": "hour",
+            "value": 24,
+            "relative_to_event": true
+          },
+          "name": "text-9cb2249b",
+          "description": "text-0d405266",
+          "shared": true,
+          "tags": [
+            "dns",
+            "text-d026847d",
+            "text-81762730",
+            "text-00b79586"
+          ],
+          "queries": [
+            {
+              "name": "text-e9daa58d",
+              "description": "text-fb82c88c",
+              "query_language": "iql",
+              "query": "text-87b111f1",
+              "limit": 10000,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-deac8fff",
+              "description": "text-4f0b531c",
+              "query_language": "iql",
+              "query": "text-c3d766b9",
+              "limit": 10000,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-c98b9db1",
+              "description": "text-0170cd36",
+              "query_language": "iql",
+              "query": "text-17e100ae",
+              "limit": 10000,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-394a6f62",
+              "description": "text-6ff20c13",
+              "query_language": "iql",
+              "query": "text-e77ac8db",
+              "limit": 10000,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-8bc3bf10",
+              "description": "text-cdbe937d",
+              "query_language": "iql",
+              "query": "text-875af4f4",
+              "limit": 10000,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-dac04a18",
+              "description": "text-abaab835",
+              "query_language": "iql",
+              "query": "text-5b4eaefb",
+              "limit": 10000,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-1be4336a",
+              "description": "text-51d0e922",
+              "query_language": "iql",
+              "query": "text-5651bc59",
+              "limit": 10000,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-a7851546",
+              "description": "text-83c846fd",
+              "query_language": "iql",
+              "query": "text-64cbd21a",
+              "limit": 10000,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-3ac4011e",
+              "description": "text-ce824e4a",
+              "query_language": "iql",
+              "query": "text-c02b2e25",
+              "limit": 10000,
+              "sort_by": null,
+              "sort_order": null
+            }
+          ],
+          "variables": [
+            {
+              "name": "text-b691db27",
+              "type": "ip",
+              "is_array": true,
+              "is_quoted": false,
+              "array_join": null
+            }
+          ],
+          "categories": [
+            "Command and Control"
+          ],
+          "created": "1970-01-01T15:52:12.144915Z",
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T17:59:25.295521Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+        },
+        {
+          "uuid": "74c9faf9-c025-54ed-9907-813f025949e2",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "attack_ids": [
+            "T1021",
+            "T1570"
+          ],
+          "from_interval": {
+            "type": "day",
+            "value": -3,
+            "relative_to_event": true
+          },
+          "to_interval": {
+            "type": "day",
+            "value": 3,
+            "relative_to_event": true
+          },
+          "name": "text-73576287",
+          "description": "text-b009f729",
+          "shared": true,
+          "tags": [
+            "text-c4f85a11"
+          ],
+          "queries": [
+            {
+              "name": "text-e40b86c4",
+              "description": "text-c4211480",
+              "query_language": "iql",
+              "query": "text-4a00d9ce",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-576f5ae4",
+              "description": "text-00dc38a2",
+              "query_language": "iql",
+              "query": "text-7840084b",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-c4eac718",
+              "description": "text-791e6e8c",
+              "query_language": "iql",
+              "query": "text-644c72d3",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-c20b7b3e",
+              "description": "text-77294d75",
+              "query_language": "iql",
+              "query": "text-03ee7e50",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-070908c8",
+              "description": "text-39944865",
+              "query_language": "iql",
+              "query": "text-a46e77e2",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-1dea1c08",
+              "description": "text-4023a4ed",
+              "query_language": "iql",
+              "query": "text-ea93716c",
+              "limit": null,
+              "sort_by": null,
+              "sort_order": null
+            }
+          ],
+          "variables": [
+            {
+              "name": "text-59f7ceac",
+              "type": "ip",
+              "is_array": true,
+              "is_quoted": false,
+              "array_join": null
+            }
+          ],
+          "categories": [
+            "Lateral Movement"
+          ],
+          "created": "1970-01-01T21:02:34.783547Z",
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T22:14:17.415150Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+        },
+        {
+          "uuid": "940544bf-80ea-5c66-ac3b-2beb71ed68a0",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "attack_ids": [
+            "T1505.003"
+          ],
+          "from_interval": {
+            "type": "day",
+            "value": -7,
+            "relative_to_event": false
+          },
+          "to_interval": {
+            "type": "hour",
+            "value": 1,
+            "relative_to_event": false
+          },
+          "name": "text-79f86907",
+          "description": "text-b5a12367",
+          "shared": true,
+          "tags": [
+            "http",
+            "text-00b79586",
+            "text-4bb310ce"
+          ],
+          "queries": [
+            {
+              "name": "text-d6d040e2",
+              "description": "text-90c9c1e5",
+              "query_language": "iql",
+              "query": "text-a70c7188",
+              "limit": 10000,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-beb06080",
+              "description": "text-67994093",
+              "query_language": "iql",
+              "query": "text-2b9ca7ff",
+              "limit": 10000,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-724e45d5",
+              "description": "text-b7c40e53",
+              "query_language": "iql",
+              "query": "text-8a1e0f12",
+              "limit": 10000,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-0aabe3d1",
+              "description": "text-5a5deacc",
+              "query_language": "iql",
+              "query": "text-d5df6d3d",
+              "limit": 10000,
+              "sort_by": null,
+              "sort_order": null
+            },
+            {
+              "name": "text-9d4dfe3f",
+              "description": "text-39b344f9",
+              "query_language": "iql",
+              "query": "text-65691e0e",
+              "limit": 10000,
+              "sort_by": null,
+              "sort_order": null
+            }
+          ],
+          "variables": [
+            {
+              "name": "text-b691db27",
+              "type": "ip",
+              "is_array": true,
+              "is_quoted": false,
+              "array_join": null
+            }
+          ],
+          "categories": [
+            "Persistence"
+          ],
+          "created": "1970-01-01T17:30:17.119830Z",
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T22:12:28.287450Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb"
+        }
+      ],
+      "sort_by": "created",
+      "sort_order": "desc",
+      "offset": 0,
+      "limit": 100
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_playbook_options",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {},
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": [
+          "text-7aa94668",
+          "text-13326100",
+          "text-94f52b20",
+          "text-933b9859",
+          "text-a50d1fc6",
+          "text-c678de1f",
+          "text-1011b953",
+          "text-79695c14",
+          "text-9b74f38b",
+          "text-2e66909a",
+          "text-18907179",
+          "text-0b5a427e",
+          "text-41e70bac",
+          "text-cbbafbff",
+          "text-9695d2c2",
+          "text-2f132954",
+          "text-66a1e678",
+          "text-91a1977e",
+          "text-508865d7",
+          "text-73ff6ae7",
+          "text-4376d262",
+          "text-4bde2bdc",
+          "text-966479cb",
+          "text-fbb02837",
+          "text-2007fb0f",
+          "text-e455544a",
+          "text-d69cb4af",
+          "text-85ad51d2",
+          "text-90dd87da",
+          "text-94c2a4fc",
+          "text-8e06be08",
+          "text-d5c5a7c6",
+          "text-7ca61b0a",
+          "text-a46c88c7",
+          "text-56192bbc",
+          "text-993b8c66",
+          "text-ccd93f38",
+          "text-1f9bd0ae",
+          "text-01da6b75",
+          "text-53c04b98",
+          "text-a149a434",
+          "text-04a36091",
+          "text-a834c62f"
+        ],
+        "error": null
+      }
+    }
+  }
+}

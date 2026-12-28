@@ -1,0 +1,64 @@
+{
+  "name": "list_muted_device_options ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1/muted_devices"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "result_count": 1,
+      "total_count": 1,
+      "muted_devices": [
+        {
+          "uuid": "91ef9f6c-2a9f-5059-8c28-31ccc1a990be",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "cidr": "198.51.100.219/32",
+          "description": "",
+          "created_user_uuid": "ad28c483-9f5d-518c-955d-16a75268cfd9",
+          "created": "1970-01-01T17:32:34.564916Z",
+          "updated_user_uuid": "ad28c483-9f5d-518c-955d-16a75268cfd9",
+          "updated": "1970-01-01T17:32:34.564916Z"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_muted_device_options",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {},
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": [
+          "text-ac05beb1"
+        ],
+        "error": null
+      }
+    }
+  }
+}

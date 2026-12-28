@@ -1,0 +1,2701 @@
+{
+  "name": "find_ai_service_hits ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1/detections",
+    "queryParameters": {
+      "account_uuid": {
+        "equalTo": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+      },
+      "device_ip": {
+        "equalTo": "id-326664c76433"
+      },
+      "include": {
+        "equalTo": "rules"
+      },
+      "sort_by": {
+        "equalTo": "first_seen"
+      },
+      "sort_order": {
+        "equalTo": "asc"
+      },
+      "limit": {
+        "equalTo": "1000"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "result_count": 1000,
+      "total_count": 1018,
+      "detections": [
+        {
+          "uuid": "1d09884e-5692-5bd6-a8d9-4142799c8133",
+          "rule_uuid": "22d97e2e-9428-573a-9c49-d95d44060a3f",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:37:17.553000Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-dd2ab86d"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:36:19.449000Z",
+          "last_seen": "1970-01-01T09:36:19.449000Z",
+          "created": "1970-01-01T09:53:35.305000Z",
+          "updated": "1970-01-01T09:53:35.305000Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "15d2af1e-bcc9-5dfc-a07d-fc120876bb06",
+          "rule_uuid": "72162e85-bf83-52df-8766-7e0cb7e6c81b",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:06:38.481000Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [],
+          "event_count": 9,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:03:30.175000Z",
+          "last_seen": "1970-01-01T09:06:13.384000Z",
+          "created": "1970-01-01T11:03:57.563000Z",
+          "updated": "1970-01-01T11:03:57.563000Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "32dc9b05-8455-5588-91d5-7567e9bbb761",
+          "rule_uuid": "887e8d2c-bb6a-5161-8bb6-9657cba54704",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": true,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T08:06:54.180679Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "src.ip",
+              "values": [
+                "text-971596aa"
+              ]
+            },
+            {
+              "field": "http:host",
+              "values": [
+                "text-537f9fa2"
+              ]
+            },
+            {
+              "field": "http:uri.uri",
+              "values": [
+                "text-fac0585c"
+              ]
+            },
+            {
+              "field": "http:user_agent",
+              "values": [
+                "text-87132bcb"
+              ]
+            }
+          ],
+          "event_count": 99,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:03:30.175000Z",
+          "last_seen": "1970-01-01T08:06:13.148000Z",
+          "created": "1970-01-01T11:14:01.758000Z",
+          "updated": "1970-01-01T09:13:48.632756Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "229eaa95-f3a8-504c-92e3-38c870b1ce45",
+          "rule_uuid": "22d97e2e-9428-573a-9c49-d95d44060a3f",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:37:10.961000Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-dd2ab86d"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:36:19.429000Z",
+          "last_seen": "1970-01-01T09:36:19.429000Z",
+          "created": "1970-01-01T09:53:26.155000Z",
+          "updated": "1970-01-01T09:53:26.155000Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "bdd57944-7824-5141-b9b9-cd52b6a8fe2e",
+          "rule_uuid": "72162e85-bf83-52df-8766-7e0cb7e6c81b",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:06:36.810000Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [],
+          "event_count": 9,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:03:30.405000Z",
+          "last_seen": "1970-01-01T09:06:13.615000Z",
+          "created": "1970-01-01T10:03:39.313000Z",
+          "updated": "1970-01-01T10:03:39.313000Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "c26f3550-be88-54cd-bbae-a9b1b31cd39b",
+          "rule_uuid": "22d97e2e-9428-573a-9c49-d95d44060a3f",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:36:57.566000Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-dd2ab86d"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:36:19.754000Z",
+          "last_seen": "1970-01-01T09:36:19.754000Z",
+          "created": "1970-01-01T09:53:55.840000Z",
+          "updated": "1970-01-01T09:53:55.840000Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "715daf4b-0187-5d96-ae55-314e28ed3a4e",
+          "rule_uuid": "72162e85-bf83-52df-8766-7e0cb7e6c81b",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:07:09.559000Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [],
+          "event_count": 9,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:03:30.077000Z",
+          "last_seen": "1970-01-01T09:06:13.287000Z",
+          "created": "1970-01-01T10:03:22.539000Z",
+          "updated": "1970-01-01T10:03:22.539000Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "d358b92a-3d50-5296-a855-1a9ca32d0603",
+          "rule_uuid": "22d97e2e-9428-573a-9c49-d95d44060a3f",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:37:02.366000Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-dd2ab86d"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:36:19.997000Z",
+          "last_seen": "1970-01-01T09:36:19.997000Z",
+          "created": "1970-01-01T09:53:06.334000Z",
+          "updated": "1970-01-01T09:53:06.334000Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "d4e9b60e-7262-5bb9-a430-f28e28bcb73c",
+          "rule_uuid": "72162e85-bf83-52df-8766-7e0cb7e6c81b",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:07:13.249000Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [],
+          "event_count": 9,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:03:30.477000Z",
+          "last_seen": "1970-01-01T09:06:13.687000Z",
+          "created": "1970-01-01T10:04:05.866000Z",
+          "updated": "1970-01-01T10:04:05.866000Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "9015b674-c246-5f0b-8c14-0350b2209c66",
+          "rule_uuid": "22d97e2e-9428-573a-9c49-d95d44060a3f",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:36:45.470000Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-dd2ab86d"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:36:20.020000Z",
+          "last_seen": "1970-01-01T09:36:20.020000Z",
+          "created": "1970-01-01T09:53:23.051000Z",
+          "updated": "1970-01-01T09:53:23.051000Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "a5ac0325-3e93-5ad1-8ef8-e90982a4e9d5",
+          "rule_uuid": "72162e85-bf83-52df-8766-7e0cb7e6c81b",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:07:00.816000Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [],
+          "event_count": 9,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:03:30.989000Z",
+          "last_seen": "1970-01-01T09:06:14.198000Z",
+          "created": "1970-01-01T10:03:07.363000Z",
+          "updated": "1970-01-01T10:03:07.363000Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "177791e5-e480-5e60-9282-3c9678b3b7c2",
+          "rule_uuid": "22d97e2e-9428-573a-9c49-d95d44060a3f",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:36:45.591729Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-dd2ab86d"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:36:19.789000Z",
+          "last_seen": "1970-01-01T09:36:19.789000Z",
+          "created": "1970-01-01T09:53:18.305000Z",
+          "updated": "1970-01-01T09:53:18.305000Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "76bc9fc9-6e82-5548-b1b5-83a32df1ab3d",
+          "rule_uuid": "045409dc-be5b-51b3-bec6-de22c9a736b5",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:36:24.551483Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:host",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:uri.uri",
+              "values": [
+                "text-d527e878"
+              ]
+            },
+            {
+              "field": "http:user_agent",
+              "values": [
+                "text-20aea15c"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:35:58.269000Z",
+          "last_seen": "1970-01-01T09:35:58.269000Z",
+          "created": "1970-01-01T10:17:20.085199Z",
+          "updated": "1970-01-01T10:17:20.085199Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "fd90e10e-405f-5bbd-ad70-af183bd107e3",
+          "rule_uuid": "1239fa49-2d0f-510b-9eb0-62c3d5177736",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:36:45.499362Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:host",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:uri.uri",
+              "values": [
+                "text-d527e878"
+              ]
+            },
+            {
+              "field": "http:user_agent",
+              "values": [
+                "text-20aea15c"
+              ]
+            }
+          ],
+          "event_count": 3,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:35:58.269000Z",
+          "last_seen": "1970-01-01T09:35:58.189000Z",
+          "created": "1970-01-01T10:09:08.556602Z",
+          "updated": "1970-01-01T10:08:25.812601Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "976f89b5-a80e-5d68-8e13-95a4a5811845",
+          "rule_uuid": "34c4753d-20f5-5245-a9eb-cebfb5bc2211",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:36:24.564395Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:host",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:uri.uri",
+              "values": [
+                "text-d527e878"
+              ]
+            },
+            {
+              "field": "http:user_agent",
+              "values": [
+                "text-20aea15c"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:35:58.269000Z",
+          "last_seen": "1970-01-01T09:35:58.269000Z",
+          "created": "1970-01-01T10:22:13.465898Z",
+          "updated": "1970-01-01T10:22:13.465898Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "76abf5ea-b3d2-5a50-be66-ac54af836b2a",
+          "rule_uuid": "22d97e2e-9428-573a-9c49-d95d44060a3f",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:36:24.586499Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-dd2ab86d"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:36:19.699000Z",
+          "last_seen": "1970-01-01T09:36:19.699000Z",
+          "created": "1970-01-01T09:53:58.347397Z",
+          "updated": "1970-01-01T09:53:58.347397Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "2dff45bb-ba53-5bac-9c3e-3f34027291b6",
+          "rule_uuid": "72162e85-bf83-52df-8766-7e0cb7e6c81b",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:06:18.505056Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [],
+          "event_count": 9,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:03:30.934000Z",
+          "last_seen": "1970-01-01T09:06:14.144000Z",
+          "created": "1970-01-01T10:03:55.995557Z",
+          "updated": "1970-01-01T10:03:55.995557Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "3996a114-1f05-5322-9ccf-bfefd9aa6814",
+          "rule_uuid": "c0dea8e4-a591-59a0-b511-120e663be7db",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:05:18.420990Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:04:35.714000Z",
+          "last_seen": "1970-01-01T09:04:35.714000Z",
+          "created": "1970-01-01T22:20:17.304909Z",
+          "updated": "1970-01-01T22:20:17.304909Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "59342918-f13f-5f29-a65d-0d6e22226c86",
+          "rule_uuid": "34c4753d-20f5-5245-a9eb-cebfb5bc2211",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:36:47.444801Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:host",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:uri.uri",
+              "values": [
+                "text-d527e878"
+              ]
+            },
+            {
+              "field": "http:user_agent",
+              "values": [
+                "text-20aea15c"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:35:57.835000Z",
+          "last_seen": "1970-01-01T09:35:57.835000Z",
+          "created": "1970-01-01T10:22:46.715238Z",
+          "updated": "1970-01-01T10:22:46.715238Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "a5c17acc-473a-5eae-bf08-c19d8e455f2c",
+          "rule_uuid": "045409dc-be5b-51b3-bec6-de22c9a736b5",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:36:47.431082Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:host",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:uri.uri",
+              "values": [
+                "text-d527e878"
+              ]
+            },
+            {
+              "field": "http:user_agent",
+              "values": [
+                "text-20aea15c"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:35:57.835000Z",
+          "last_seen": "1970-01-01T09:35:57.835000Z",
+          "created": "1970-01-01T10:17:52.317649Z",
+          "updated": "1970-01-01T10:17:52.317649Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "289bafb9-40c3-5ca4-98c2-0fbe84d54657",
+          "rule_uuid": "22d97e2e-9428-573a-9c49-d95d44060a3f",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": "db4d5efe-84c0-5afa-98e7-c919f9213f8f",
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T21:53:35.748688Z",
+          "resolution": "true_positive_no_action",
+          "resolution_comment": "text-3e3a2930",
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-dd2ab86d"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:36:19.265000Z",
+          "last_seen": "1970-01-01T09:36:19.265000Z",
+          "created": "1970-01-01T09:53:39.887238Z",
+          "updated": "1970-01-01T21:53:35.748691Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "404fe756-2dd4-588c-a805-7507025b41ec",
+          "rule_uuid": "72162e85-bf83-52df-8766-7e0cb7e6c81b",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:06:40.387170Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [],
+          "event_count": 9,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:03:30.626000Z",
+          "last_seen": "1970-01-01T09:06:13.837000Z",
+          "created": "1970-01-01T10:03:29.017107Z",
+          "updated": "1970-01-01T10:03:29.017107Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "cc2ab1e5-7fa4-5a8d-8a84-77a3a87b7717",
+          "rule_uuid": "c0dea8e4-a591-59a0-b511-120e663be7db",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:04:40.219007Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:04:35.407000Z",
+          "last_seen": "1970-01-01T09:04:35.407000Z",
+          "created": "1970-01-01T22:20:59.138307Z",
+          "updated": "1970-01-01T22:20:59.138307Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "a6997f3f-0fb1-59f4-af56-36b2eb8dbd5d",
+          "rule_uuid": "34c4753d-20f5-5245-a9eb-cebfb5bc2211",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:36:26.586122Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:host",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:uri.uri",
+              "values": [
+                "text-d527e878"
+              ]
+            },
+            {
+              "field": "http:user_agent",
+              "values": [
+                "text-20aea15c"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:35:58.189000Z",
+          "last_seen": "1970-01-01T09:35:58.189000Z",
+          "created": "1970-01-01T10:22:33.852955Z",
+          "updated": "1970-01-01T10:22:33.852955Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "b10da0d4-847d-550d-bf17-eec7e16fa2a0",
+          "rule_uuid": "045409dc-be5b-51b3-bec6-de22c9a736b5",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:36:26.565984Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:host",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:uri.uri",
+              "values": [
+                "text-d527e878"
+              ]
+            },
+            {
+              "field": "http:user_agent",
+              "values": [
+                "text-20aea15c"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:35:58.189000Z",
+          "last_seen": "1970-01-01T09:35:58.189000Z",
+          "created": "1970-01-01T10:17:33.427923Z",
+          "updated": "1970-01-01T10:17:33.427923Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "997426b9-77b6-5ae3-b3fb-2fc03629947f",
+          "rule_uuid": "22d97e2e-9428-573a-9c49-d95d44060a3f",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:36:26.607557Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-dd2ab86d"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:36:19.619000Z",
+          "last_seen": "1970-01-01T09:36:19.619000Z",
+          "created": "1970-01-01T09:53:18.743987Z",
+          "updated": "1970-01-01T09:53:18.743987Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "7d74f08e-2d86-54b6-9e5b-e37fcae7a1f8",
+          "rule_uuid": "72162e85-bf83-52df-8766-7e0cb7e6c81b",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:06:33.799218Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [],
+          "event_count": 9,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:03:30.051000Z",
+          "last_seen": "1970-01-01T09:06:13.261000Z",
+          "created": "1970-01-01T10:03:55.270289Z",
+          "updated": "1970-01-01T10:03:55.270289Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "68fba818-c768-5215-bab4-bb20b27dfd40",
+          "rule_uuid": "c0dea8e4-a591-59a0-b511-120e663be7db",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:05:33.714898Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:04:34.831000Z",
+          "last_seen": "1970-01-01T09:04:34.831000Z",
+          "created": "1970-01-01T22:20:52.328620Z",
+          "updated": "1970-01-01T22:20:52.328620Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "02e6b27a-e75d-5664-89dd-932b060eba0c",
+          "rule_uuid": "22d97e2e-9428-573a-9c49-d95d44060a3f",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:36:45.489407Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-dd2ab86d"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:36:19.598000Z",
+          "last_seen": "1970-01-01T09:36:19.598000Z",
+          "created": "1970-01-01T09:53:11.067436Z",
+          "updated": "1970-01-01T09:53:11.067436Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "663c1475-c549-5f86-9105-34fd919238e4",
+          "rule_uuid": "045409dc-be5b-51b3-bec6-de22c9a736b5",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:36:51.056005Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:host",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:uri.uri",
+              "values": [
+                "text-d527e878"
+              ]
+            },
+            {
+              "field": "http:user_agent",
+              "values": [
+                "text-20aea15c"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:35:57.696000Z",
+          "last_seen": "1970-01-01T09:35:57.696000Z",
+          "created": "1970-01-01T10:18:09.093672Z",
+          "updated": "1970-01-01T10:18:09.093672Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "51679a1f-6ae0-599b-a35c-4588c4376363",
+          "rule_uuid": "34c4753d-20f5-5245-a9eb-cebfb5bc2211",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:36:51.070994Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:host",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:uri.uri",
+              "values": [
+                "text-d527e878"
+              ]
+            },
+            {
+              "field": "http:user_agent",
+              "values": [
+                "text-20aea15c"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:35:57.696000Z",
+          "last_seen": "1970-01-01T09:35:57.696000Z",
+          "created": "1970-01-01T10:22:28.404846Z",
+          "updated": "1970-01-01T10:22:28.404846Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "471fa086-7694-53b0-9352-21c8cefdad46",
+          "rule_uuid": "1239fa49-2d0f-510b-9eb0-62c3d5177736",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T08:36:50.485685Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:host",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:uri.uri",
+              "values": [
+                "text-d527e878"
+              ]
+            },
+            {
+              "field": "http:user_agent",
+              "values": [
+                "text-20aea15c"
+              ]
+            }
+          ],
+          "event_count": 4,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:35:57.696000Z",
+          "last_seen": "1970-01-01T08:35:57.680000Z",
+          "created": "1970-01-01T10:09:04.972238Z",
+          "updated": "1970-01-01T09:08:28.797497Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "f09c2684-63bc-5963-9ba0-a820f2918aa8",
+          "rule_uuid": "22d97e2e-9428-573a-9c49-d95d44060a3f",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:36:51.093633Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-dd2ab86d"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:36:19.126000Z",
+          "last_seen": "1970-01-01T09:36:19.126000Z",
+          "created": "1970-01-01T09:53:55.064868Z",
+          "updated": "1970-01-01T09:53:55.064868Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "79763e02-24c0-50cc-aaed-5413574e1b82",
+          "rule_uuid": "72162e85-bf83-52df-8766-7e0cb7e6c81b",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:06:52.038064Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [],
+          "event_count": 9,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:03:29.917000Z",
+          "last_seen": "1970-01-01T09:06:13.127000Z",
+          "created": "1970-01-01T10:03:58.221062Z",
+          "updated": "1970-01-01T10:03:58.221062Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "00511ac1-0efd-58f3-b10a-7e6c86be8d51",
+          "rule_uuid": "c0dea8e4-a591-59a0-b511-120e663be7db",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:04:51.858935Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [],
+          "event_count": 3,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:04:34.697000Z",
+          "last_seen": "1970-01-01T09:04:34.697000Z",
+          "created": "1970-01-01T22:20:56.968777Z",
+          "updated": "1970-01-01T22:20:56.968777Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "70387b90-6350-55a9-ad10-c538ca06b99e",
+          "rule_uuid": "045409dc-be5b-51b3-bec6-de22c9a736b5",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T08:36:30.675791Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:host",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:uri.uri",
+              "values": [
+                "text-d527e878"
+              ]
+            },
+            {
+              "field": "http:user_agent",
+              "values": [
+                "text-20aea15c"
+              ]
+            }
+          ],
+          "event_count": 2,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T15:09:48.136000Z",
+          "last_seen": "1970-01-01T08:35:57.448000Z",
+          "created": "1970-01-01T16:17:26.358646Z",
+          "updated": "1970-01-01T09:17:40.344406Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "753acea8-efb0-5a1a-b2bb-05b843924530",
+          "rule_uuid": "34c4753d-20f5-5245-a9eb-cebfb5bc2211",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T08:36:30.690954Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:host",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:uri.uri",
+              "values": [
+                "text-d527e878"
+              ]
+            },
+            {
+              "field": "http:user_agent",
+              "values": [
+                "text-20aea15c"
+              ]
+            }
+          ],
+          "event_count": 2,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T15:09:48.136000Z",
+          "last_seen": "1970-01-01T08:35:57.448000Z",
+          "created": "1970-01-01T16:22:32.146887Z",
+          "updated": "1970-01-01T09:22:36.966110Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "84656875-c33a-5132-bfae-e194e7f6f6bb",
+          "rule_uuid": "22d97e2e-9428-573a-9c49-d95d44060a3f",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T08:36:30.729212Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-dd2ab86d"
+              ]
+            }
+          ],
+          "event_count": 2,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T15:10:09.566000Z",
+          "last_seen": "1970-01-01T08:36:18.878000Z",
+          "created": "1970-01-01T15:53:14.613689Z",
+          "updated": "1970-01-01T08:53:18.921285Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "222a1658-26a0-5130-8815-20f7e714299e",
+          "rule_uuid": "72162e85-bf83-52df-8766-7e0cb7e6c81b",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T08:06:32.487032Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [],
+          "event_count": 18,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:03:30.667000Z",
+          "last_seen": "1970-01-01T08:06:13.148000Z",
+          "created": "1970-01-01T10:04:04.370013Z",
+          "updated": "1970-01-01T09:03:46.973064Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "4d0ca70f-932d-549b-8a8f-06a24869f995",
+          "rule_uuid": "c0dea8e4-a591-59a0-b511-120e663be7db",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:05:19.764612Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T09:04:35.447000Z",
+          "last_seen": "1970-01-01T09:04:35.447000Z",
+          "created": "1970-01-01T22:22:36.667489Z",
+          "updated": "1970-01-01T22:22:36.667489Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "60bb952b-a550-5b4d-9537-766440a7cd36",
+          "rule_uuid": "c0dea8e4-a591-59a0-b511-120e663be7db",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T08:05:32.400896Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T08:04:34.718000Z",
+          "last_seen": "1970-01-01T08:04:34.718000Z",
+          "created": "1970-01-01T21:20:27.704486Z",
+          "updated": "1970-01-01T21:20:27.704486Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "c2822b76-cc1b-56ad-9937-557bbd3abb8f",
+          "rule_uuid": "34c4753d-20f5-5245-a9eb-cebfb5bc2211",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T08:36:54.541060Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:host",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:uri.uri",
+              "values": [
+                "text-d527e878"
+              ]
+            },
+            {
+              "field": "http:user_agent",
+              "values": [
+                "text-20aea15c"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T08:35:57.680000Z",
+          "last_seen": "1970-01-01T08:35:57.680000Z",
+          "created": "1970-01-01T09:22:29.038790Z",
+          "updated": "1970-01-01T09:22:29.038790Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "d988dc56-e254-53ce-8c98-bc84d603a02b",
+          "rule_uuid": "045409dc-be5b-51b3-bec6-de22c9a736b5",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T08:36:54.527483Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:host",
+              "values": [
+                "text-041a60b4"
+              ]
+            },
+            {
+              "field": "http:uri.uri",
+              "values": [
+                "text-d527e878"
+              ]
+            },
+            {
+              "field": "http:user_agent",
+              "values": [
+                "text-20aea15c"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T08:35:57.680000Z",
+          "last_seen": "1970-01-01T08:35:57.680000Z",
+          "created": "1970-01-01T09:17:30.321819Z",
+          "updated": "1970-01-01T09:17:30.321819Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "fc3a80fd-d9a2-5d70-8d6e-30480469d2f1",
+          "rule_uuid": "22d97e2e-9428-573a-9c49-d95d44060a3f",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-855bf9a7e20a",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T08:36:54.561612Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-dd2ab86d"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T08:36:19.110000Z",
+          "last_seen": "1970-01-01T08:36:19.110000Z",
+          "created": "1970-01-01T08:53:19.799316Z",
+          "updated": "1970-01-01T08:53:19.799316Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "e914d32d-098b-5e72-a98f-b2f7054dc991",
+          "rule_uuid": "22d97e2e-9428-573a-9c49-d95d44060a3f",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-6ab86fb6df31",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T08:36:38.037198Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-dd2ab86d"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T08:36:20.016000Z",
+          "last_seen": "1970-01-01T08:36:20.016000Z",
+          "created": "1970-01-01T08:53:44.320114Z",
+          "updated": "1970-01-01T08:53:44.320114Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "fd0cf9b7-b803-5888-b78e-ce097a57e22c",
+          "rule_uuid": "887e8d2c-bb6a-5161-8bb6-9657cba54704",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-6ab86fb6df31",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": true,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T09:06:17.711649Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "src.ip",
+              "values": [
+                "text-971596aa"
+              ]
+            },
+            {
+              "field": "http:host",
+              "values": [
+                "text-537f9fa2"
+              ]
+            },
+            {
+              "field": "http:uri.uri",
+              "values": [
+                "text-fac0585c"
+              ]
+            },
+            {
+              "field": "http:user_agent",
+              "values": [
+                "text-87132bcb"
+              ]
+            }
+          ],
+          "event_count": 324,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T08:03:30.713000Z",
+          "last_seen": "1970-01-01T09:06:14.200937Z",
+          "created": "1970-01-01T09:13:50.225137Z",
+          "updated": "1970-01-01T09:20:57.009556Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "22b7149f-e846-553a-b3d3-b690c423f17f",
+          "rule_uuid": "72162e85-bf83-52df-8766-7e0cb7e6c81b",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-6ab86fb6df31",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T08:06:45.267820Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [],
+          "event_count": 9,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T08:03:30.713000Z",
+          "last_seen": "1970-01-01T08:06:13.923000Z",
+          "created": "1970-01-01T09:03:49.377722Z",
+          "updated": "1970-01-01T09:03:49.377722Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "740867b2-f366-5a72-ba97-aa07d0683118",
+          "rule_uuid": "c0dea8e4-a591-59a0-b511-120e663be7db",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-6ab86fb6df31",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T08:04:45.009042Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T08:04:35.493000Z",
+          "last_seen": "1970-01-01T08:04:35.493000Z",
+          "created": "1970-01-01T21:20:47.465382Z",
+          "updated": "1970-01-01T21:20:47.465382Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "c803773c-1b6d-58de-b2a0-cfa6d51e1c14",
+          "rule_uuid": "22d97e2e-9428-573a-9c49-d95d44060a3f",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-6ab86fb6df31",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T08:36:36.841128Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [
+            {
+              "field": "dst.ip",
+              "values": [
+                "text-dd2ab86d"
+              ]
+            }
+          ],
+          "event_count": 1,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T08:36:19.480000Z",
+          "last_seen": "1970-01-01T08:36:19.480000Z",
+          "created": "1970-01-01T08:53:43.974496Z",
+          "updated": "1970-01-01T08:53:43.974496Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        },
+        {
+          "uuid": "3074fe9b-306e-568a-8e5b-554405d1af78",
+          "rule_uuid": "72162e85-bf83-52df-8766-7e0cb7e6c81b",
+          "device_ip": "id-326664c76433",
+          "sensor_id": "id-6ab86fb6df31",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "status": "resolved",
+          "muted_device_uuid": null,
+          "muted_rule": false,
+          "muted": false,
+          "muted_comment": null,
+          "muted_user_uuid": null,
+          "muted_timestamp": null,
+          "resolution_user_uuid": null,
+          "resolved_by_user_id": null,
+          "resolution_timestamp": "1970-01-01T08:07:02.977597Z",
+          "resolution": "auto_resolved",
+          "resolution_comment": null,
+          "indicators": [],
+          "event_count": 9,
+          "username": null,
+          "hostname": null,
+          "first_seen": "1970-01-01T08:03:30.024000Z",
+          "last_seen": "1970-01-01T08:06:13.234000Z",
+          "created": "1970-01-01T09:03:46.020780Z",
+          "updated": "1970-01-01T09:03:46.020780Z",
+          "assigned_user_uuid": null,
+          "assigned_comment": null,
+          "assigned_timestamp": null,
+          "initial_assigned_timestamp": null,
+          "remediation_status": null,
+          "remediation_comment": null
+        }
+      ],
+      "sort_by": "first_seen",
+      "sort_order": "asc",
+      "offset": 0,
+      "limit": 1000,
+      "rules": [
+        {
+          "uuid": "887e8d2c-bb6a-5161-8bb6-9657cba54704",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "shared_account_uuids": [
+            "ab87dc2e-13b3-50b7-a741-6d9b1e3dffef"
+          ],
+          "run_account_uuids": [
+            "ab87dc2e-13b3-50b7-a741-6d9b1e3dffef"
+          ],
+          "name": "text-38c246cc",
+          "category": "Attack:Command and Control",
+          "query_signature": "text-0a146601",
+          "description": "text-f53670ea",
+          "severity": "high",
+          "confidence": "moderate",
+          "auto_resolution_minutes": 30240,
+          "enabled": true,
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "created": "1970-01-01T14:31:21.938000Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T04:13:53.866889Z",
+          "critical_updated": "1970-01-01T00:51:41.253000Z",
+          "primary_attack_id": "T1505.003",
+          "secondary_attack_id": null,
+          "specificity": "tool_implementation",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": true,
+              "muted_comment": null,
+              "muted_user_uuid": "610919bc-b39d-5da8-8364-a94ecf2688a8",
+              "muted_timestamp": "1970-01-01T18:36:15.647000Z",
+              "detection_count": 1,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 9,
+              "first_seen": "1970-01-01T09:03:30.175000Z",
+              "last_seen": "1970-01-01T09:08:38.148881Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "dst.ip"
+          ],
+          "indicator_fields": [
+            "src.ip",
+            "http:host",
+            "http:uri.uri",
+            "http:user_agent"
+          ],
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [
+            "text-033423a3",
+            "text-9761fb88"
+          ],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "045409dc-be5b-51b3-bec6-de22c9a736b5",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "shared_account_uuids": [
+            "ab87dc2e-13b3-50b7-a741-6d9b1e3dffef"
+          ],
+          "run_account_uuids": [
+            "ab87dc2e-13b3-50b7-a741-6d9b1e3dffef"
+          ],
+          "name": "text-787eb72a",
+          "category": "Attack:Installation",
+          "query_signature": "text-9fd871ed",
+          "description": "text-da50f217",
+          "severity": "high",
+          "confidence": "low",
+          "auto_resolution_minutes": 10080,
+          "enabled": true,
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "created": "1970-01-01T21:27:02.337000Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T21:29:57.950288Z",
+          "critical_updated": "1970-01-01T21:29:57.950288Z",
+          "primary_attack_id": "T1105",
+          "secondary_attack_id": null,
+          "specificity": "procedure",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 1,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 251,
+              "first_seen": "1970-01-01T09:35:58.269000Z",
+              "last_seen": "1970-01-01T09:14:56.266941Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "src.ip"
+          ],
+          "indicator_fields": [
+            "dst.ip",
+            "http:host",
+            "http:uri.uri",
+            "http:user_agent",
+            "http:files.sha256"
+          ],
+          "source_excludes": [],
+          "tags": [
+            "text-08cbe823",
+            "text-f2722e8a"
+          ],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "c0dea8e4-a591-59a0-b511-120e663be7db",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-0e35e641",
+          "category": "Attack:Discovery",
+          "query_signature": "text-b947ce09",
+          "description": "text-fce42d2c",
+          "severity": "moderate",
+          "confidence": "moderate",
+          "auto_resolution_minutes": 10080,
+          "enabled": true,
+          "created_user_uuid": "7e4d4f53-469c-5104-9ae3-dac111cef3fc",
+          "created": "1970-01-01T15:28:38.093000Z",
+          "updated_user_uuid": "ad28c483-9f5d-518c-955d-16a75268cfd9",
+          "updated": "1970-01-01T23:55:53.786085Z",
+          "critical_updated": "1970-01-01T15:28:38.093000Z",
+          "primary_attack_id": null,
+          "secondary_attack_id": null,
+          "specificity": null,
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 1,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 250,
+              "first_seen": "1970-01-01T09:04:35.714000Z",
+              "last_seen": "1970-01-01T09:06:29.336385Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "DEFAULT"
+          ],
+          "indicator_fields": null,
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "34c4753d-20f5-5245-a9eb-cebfb5bc2211",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "shared_account_uuids": [
+            "ab87dc2e-13b3-50b7-a741-6d9b1e3dffef"
+          ],
+          "run_account_uuids": [
+            "ab87dc2e-13b3-50b7-a741-6d9b1e3dffef"
+          ],
+          "name": "text-741b6974",
+          "category": "Attack:Installation",
+          "query_signature": "text-b6af3285",
+          "description": "text-52f7ec9c",
+          "severity": "moderate",
+          "confidence": "moderate",
+          "auto_resolution_minutes": 10080,
+          "enabled": true,
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "created": "1970-01-01T23:22:11.307000Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T16:51:23.325321Z",
+          "critical_updated": "1970-01-01T16:51:23.325321Z",
+          "primary_attack_id": "T1105",
+          "secondary_attack_id": null,
+          "specificity": "procedure",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": "dst.ip != '198.51.100.43'",
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 2,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 784,
+              "first_seen": "1970-01-01T09:03:07.538000Z",
+              "last_seen": "1970-01-01T09:14:56.266941Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "src.ip"
+          ],
+          "indicator_fields": [
+            "dst.ip",
+            "http:host",
+            "http:uri.uri",
+            "http:user_agent",
+            "http:files.sha256"
+          ],
+          "source_excludes": [],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "8717e812-0817-5080-aa59-691e9af18807",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "shared_account_uuids": [
+            "ab87dc2e-13b3-50b7-a741-6d9b1e3dffef"
+          ],
+          "run_account_uuids": [
+            "ab87dc2e-13b3-50b7-a741-6d9b1e3dffef"
+          ],
+          "name": "text-9f48bd19",
+          "category": "Attack:Command and Control",
+          "query_signature": "text-5a4364b7",
+          "description": "text-a595c0e5",
+          "severity": "high",
+          "confidence": "moderate",
+          "auto_resolution_minutes": 30240,
+          "enabled": true,
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "created": "1970-01-01T16:39:07.615412Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T03:57:19.056627Z",
+          "critical_updated": "1970-01-01T22:41:32.766659Z",
+          "primary_attack_id": "T1505.003",
+          "secondary_attack_id": null,
+          "specificity": "tool_implementation",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 1,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 4,
+              "first_seen": "1970-01-01T17:16:11.802838Z",
+              "last_seen": "1970-01-01T09:08:38.148881Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "dst.ip"
+          ],
+          "indicator_fields": [
+            "src.ip"
+          ],
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [
+            "text-9761fb88"
+          ],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "22d97e2e-9428-573a-9c49-d95d44060a3f",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "shared_account_uuids": [
+            "ab87dc2e-13b3-50b7-a741-6d9b1e3dffef"
+          ],
+          "run_account_uuids": [
+            "ab87dc2e-13b3-50b7-a741-6d9b1e3dffef"
+          ],
+          "name": "text-ef5d58e0",
+          "category": "PUA:Unauthorized Resource Use",
+          "query_signature": "text-3ba68407",
+          "description": "text-04985f76",
+          "severity": "moderate",
+          "confidence": "moderate",
+          "auto_resolution_minutes": 10080,
+          "enabled": true,
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "created": "1970-01-01T20:12:13.486000Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T03:45:18.625158Z",
+          "critical_updated": "1970-01-01T22:11:35.814157Z",
+          "primary_attack_id": "T1095",
+          "secondary_attack_id": null,
+          "specificity": "tool_implementation",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 1,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 75,
+              "first_seen": "1970-01-01T09:36:19.449000Z",
+              "last_seen": "1970-01-01T10:28:22.880965Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "src.ip"
+          ],
+          "indicator_fields": [
+            "dst.ip"
+          ],
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [
+            "text-15f1dffa"
+          ],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "72162e85-bf83-52df-8766-7e0cb7e6c81b",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "shared_account_uuids": null,
+          "run_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ],
+          "name": "text-12632dc4",
+          "category": "Attack:Command and Control",
+          "query_signature": "text-3ea25d5b",
+          "description": "text-e6943a8c",
+          "severity": "high",
+          "confidence": "moderate",
+          "auto_resolution_minutes": 10080,
+          "enabled": true,
+          "created_user_uuid": "7e4d4f53-469c-5104-9ae3-dac111cef3fc",
+          "created": "1970-01-01T15:19:40.254000Z",
+          "updated_user_uuid": "48acc68a-60ce-52d6-999a-593b9f482380",
+          "updated": "1970-01-01T21:18:17.546569Z",
+          "critical_updated": "1970-01-01T15:19:40.254000Z",
+          "primary_attack_id": null,
+          "secondary_attack_id": null,
+          "specificity": null,
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 1,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 236,
+              "first_seen": "1970-01-01T09:03:30.175000Z",
+              "last_seen": "1970-01-01T09:08:38.148881Z",
+              "auto_resolution_minutes": null,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "DEFAULT"
+          ],
+          "indicator_fields": null,
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [],
+          "mitre_classification": "enterprise"
+        },
+        {
+          "uuid": "1239fa49-2d0f-510b-9eb0-62c3d5177736",
+          "account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "shared_account_uuids": [
+            "ab87dc2e-13b3-50b7-a741-6d9b1e3dffef"
+          ],
+          "run_account_uuids": [
+            "ab87dc2e-13b3-50b7-a741-6d9b1e3dffef"
+          ],
+          "name": "text-7beafb53",
+          "category": "Attack:Installation",
+          "query_signature": "text-8ab347e6",
+          "description": "text-8e39eae8",
+          "severity": "moderate",
+          "confidence": "high",
+          "auto_resolution_minutes": 20160,
+          "enabled": true,
+          "created_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "created": "1970-01-01T13:00:29.165000Z",
+          "updated_user_uuid": "5d1a9286-3b4b-51dc-8ed6-5c01ad70e3cb",
+          "updated": "1970-01-01T03:51:04.849779Z",
+          "critical_updated": "1970-01-01T23:53:48.612200Z",
+          "primary_attack_id": "T1105",
+          "secondary_attack_id": null,
+          "specificity": "procedure",
+          "rule_accounts": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "query_filter": null,
+              "muted": false,
+              "muted_comment": null,
+              "muted_user_uuid": null,
+              "muted_timestamp": null,
+              "detection_count": 11,
+              "detection_muted_count": 0,
+              "detection_resolved_count": 93,
+              "first_seen": "1970-01-01T09:35:58.269000Z",
+              "last_seen": "1970-01-01T09:14:56.266941Z",
+              "auto_resolution_minutes": 0,
+              "tags": []
+            }
+          ],
+          "device_ip_fields": [
+            "src.ip"
+          ],
+          "indicator_fields": [
+            "dst.ip",
+            "http:host",
+            "http:uri.uri",
+            "http:user_agent",
+            "http:files.sha256"
+          ],
+          "source_excludes": [
+            "Zscaler"
+          ],
+          "tags": [
+            "text-183ef600"
+          ],
+          "mitre_classification": "enterprise"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "find_ai_service_hits",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "device_ip": "id-326664c76433",
+          "include": "rules",
+          "sort_by": "first_seen",
+          "sort_order": "asc",
+          "limit": "1000"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "read_only": true,
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "device_ip": "id-326664c76433"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "hit_count": 0,
+          "hits": [],
+          "truncated": false,
+          "domains_seen": [],
+          "username": "",
+          "hostname": "",
+          "device_ip": "id-326664c76433",
+          "source": "live",
+          "scanned": 1000,
+          "page_full": true
+        },
+        "error": null
+      }
+    }
+  }
+}

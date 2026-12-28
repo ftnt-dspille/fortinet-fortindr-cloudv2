@@ -1,0 +1,128 @@
+{
+  "name": "get_sensor_history ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1/history",
+    "queryParameters": {
+      "limit": {
+        "equalTo": "3"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "result_count": 3,
+      "total_count": 5,
+      "histories": [
+        {
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "sensor_id": "id-83d6d285f428",
+          "action": "provision",
+          "comment": "text-73eb557a",
+          "user_uuid": "0389b0ca-3997-54bf-880b-486c8d47e7f2",
+          "user_account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "timestamp": "1970-01-01T14:35:26.840000Z"
+        },
+        {
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "sensor_id": "id-253f52665a71",
+          "action": "provision",
+          "comment": "text-73eb557a",
+          "user_uuid": "0389b0ca-3997-54bf-880b-486c8d47e7f2",
+          "user_account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "timestamp": "1970-01-01T16:11:25.057000Z"
+        },
+        {
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "sensor_id": "id-953831338979",
+          "action": "provision",
+          "comment": "text-73eb557a",
+          "user_uuid": "0389b0ca-3997-54bf-880b-486c8d47e7f2",
+          "user_account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+          "timestamp": "1970-01-01T15:38:37.521000Z"
+        }
+      ],
+      "sort_by": "timestamp",
+      "sort_order": "desc",
+      "offset": 0,
+      "limit": 3
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_sensor_history",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "limit": "3"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "limit": 3
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "result_count": 3,
+          "total_count": 5,
+          "histories": [
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "sensor_id": "id-83d6d285f428",
+              "action": "provision",
+              "comment": "text-73eb557a",
+              "user_uuid": "0389b0ca-3997-54bf-880b-486c8d47e7f2",
+              "user_account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+              "timestamp": "1970-01-01T14:35:26.840000Z"
+            },
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "sensor_id": "id-253f52665a71",
+              "action": "provision",
+              "comment": "text-73eb557a",
+              "user_uuid": "0389b0ca-3997-54bf-880b-486c8d47e7f2",
+              "user_account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+              "timestamp": "1970-01-01T16:11:25.057000Z"
+            },
+            {
+              "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+              "sensor_id": "id-953831338979",
+              "action": "provision",
+              "comment": "text-73eb557a",
+              "user_uuid": "0389b0ca-3997-54bf-880b-486c8d47e7f2",
+              "user_account_uuid": "6935716d-6012-5149-8f10-69c9abfb72bb",
+              "timestamp": "1970-01-01T15:38:37.521000Z"
+            }
+          ],
+          "sort_by": "timestamp",
+          "sort_order": "desc",
+          "offset": 0,
+          "limit": 3
+        },
+        "error": null
+      }
+    }
+  }
+}
