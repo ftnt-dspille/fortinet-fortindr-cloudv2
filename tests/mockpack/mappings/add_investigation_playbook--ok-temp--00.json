@@ -1,0 +1,401 @@
+{
+  "name": "add_investigation_playbook ok-temp step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1/investigations/1847ba99-eaff-5ec6-9678-e3fa8413e069/playbooks"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "investigation_playbook": {
+        "uuid": "2cd5277a-f7fc-5eff-9df5-958658dfe382",
+        "start_date": "1970-01-01T00:00:00.000000Z",
+        "end_date": null,
+        "name": "text-f1f2bd6f",
+        "description": "text-51b4eea0",
+        "tags": [
+          "text-b4b375c0",
+          "text-4bcfc2e2"
+        ],
+        "categories": [],
+        "variables": [],
+        "queries": [
+          {
+            "uuid": "80824145-76dd-50e0-9b8d-501c2cf0c3f9",
+            "name": "text-88432122",
+            "status": "queued",
+            "result_count": null,
+            "has_aggregation_data": false,
+            "aggregation_count": null,
+            "natural_language_query_interpretation": null,
+            "warnings": null,
+            "relative_date_range": null,
+            "associations": {
+              "rule_uuids": []
+            },
+            "tags": [],
+            "event_tags": null,
+            "saved": false,
+            "created": "1970-01-01T23:17:50.889445Z",
+            "created_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+            "updated": "1970-01-01T23:17:50.889445Z",
+            "updated_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+            "facet_dimension_specification": null,
+            "query_language": "iql",
+            "exclude_filters": [],
+            "include_filters": [],
+            "sort_by": null,
+            "sort_order": null,
+            "end_date": null,
+            "start_date": "1970-01-01T00:00:00.000000Z",
+            "query": "text-f072e72d",
+            "limit": null
+          },
+          {
+            "uuid": "daea18de-9cd7-57d2-86ec-8579bd771ea4",
+            "name": "text-58c80a1d",
+            "status": "queued",
+            "result_count": null,
+            "has_aggregation_data": false,
+            "aggregation_count": null,
+            "natural_language_query_interpretation": null,
+            "warnings": null,
+            "relative_date_range": null,
+            "associations": {
+              "rule_uuids": []
+            },
+            "tags": [],
+            "event_tags": null,
+            "saved": false,
+            "created": "1970-01-01T23:17:51.756023Z",
+            "created_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+            "updated": "1970-01-01T23:17:51.756023Z",
+            "updated_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+            "facet_dimension_specification": null,
+            "query_language": "iql",
+            "exclude_filters": [],
+            "include_filters": [],
+            "sort_by": null,
+            "sort_order": null,
+            "end_date": null,
+            "start_date": "1970-01-01T00:00:00.000000Z",
+            "query": "text-30fe4b3b",
+            "limit": null
+          },
+          {
+            "uuid": "b981f776-62b1-59ba-ade6-4f29ee383970",
+            "name": "text-e0d6eac3",
+            "status": "queued",
+            "result_count": null,
+            "has_aggregation_data": false,
+            "aggregation_count": null,
+            "natural_language_query_interpretation": null,
+            "warnings": null,
+            "relative_date_range": null,
+            "associations": {
+              "rule_uuids": []
+            },
+            "tags": [],
+            "event_tags": null,
+            "saved": false,
+            "created": "1970-01-01T23:17:52.861405Z",
+            "created_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+            "updated": "1970-01-01T23:17:52.861405Z",
+            "updated_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+            "facet_dimension_specification": null,
+            "query_language": "iql",
+            "exclude_filters": [],
+            "include_filters": [],
+            "sort_by": null,
+            "sort_order": null,
+            "end_date": null,
+            "start_date": "1970-01-01T00:00:00.000000Z",
+            "query": "text-decaf68b",
+            "limit": null
+          },
+          {
+            "uuid": "cc4c917a-79c9-578d-aece-5d55b8ecc3b8",
+            "name": "text-a6ee77f0",
+            "status": "queued",
+            "result_count": null,
+            "has_aggregation_data": false,
+            "aggregation_count": null,
+            "natural_language_query_interpretation": null,
+            "warnings": null,
+            "relative_date_range": null,
+            "associations": {
+              "rule_uuids": []
+            },
+            "tags": [],
+            "event_tags": null,
+            "saved": false,
+            "created": "1970-01-01T23:17:53.786540Z",
+            "created_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+            "updated": "1970-01-01T23:17:53.786540Z",
+            "updated_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+            "facet_dimension_specification": null,
+            "query_language": "iql",
+            "exclude_filters": [],
+            "include_filters": [],
+            "sort_by": null,
+            "sort_order": null,
+            "end_date": null,
+            "start_date": "1970-01-01T00:00:00.000000Z",
+            "query": "text-4f978001",
+            "limit": null
+          },
+          {
+            "uuid": "e0acb6e7-9144-5ffe-8f3e-15be0fed2762",
+            "name": "text-a7b1de82",
+            "status": "queued",
+            "result_count": null,
+            "has_aggregation_data": false,
+            "aggregation_count": null,
+            "natural_language_query_interpretation": null,
+            "warnings": null,
+            "relative_date_range": null,
+            "associations": {
+              "rule_uuids": []
+            },
+            "tags": [],
+            "event_tags": null,
+            "saved": false,
+            "created": "1970-01-01T23:17:54.621855Z",
+            "created_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+            "updated": "1970-01-01T23:17:54.621855Z",
+            "updated_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+            "facet_dimension_specification": null,
+            "query_language": "iql",
+            "exclude_filters": [],
+            "include_filters": [],
+            "sort_by": null,
+            "sort_order": null,
+            "end_date": null,
+            "start_date": "1970-01-01T00:00:00.000000Z",
+            "query": "text-4923dcd3",
+            "limit": null
+          }
+        ],
+        "associations": null,
+        "created": "1970-01-01T23:17:54.627865Z",
+        "created_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+        "updated_user_uuid": null
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "add_investigation_playbook",
+      "case": "ok-temp",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"playbook_uuid\":\"9dc32ef7-ddb3-554a-929f-e54a2d259921\",\"start_date\":\"1970-01-01T00:00:00Z\"}"
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "investigation_uuid": "1847ba99-eaff-5ec6-9678-e3fa8413e069",
+          "playbook_uuid": "9dc32ef7-ddb3-554a-929f-e54a2d259921",
+          "start_date": "1970-01-01T00:00:00Z"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "investigation_playbook": {
+            "uuid": "2cd5277a-f7fc-5eff-9df5-958658dfe382",
+            "start_date": "1970-01-01T00:00:00.000000Z",
+            "end_date": null,
+            "name": "text-f1f2bd6f",
+            "description": "text-51b4eea0",
+            "tags": [
+              "text-b4b375c0",
+              "text-4bcfc2e2"
+            ],
+            "categories": [],
+            "variables": [],
+            "queries": [
+              {
+                "uuid": "80824145-76dd-50e0-9b8d-501c2cf0c3f9",
+                "name": "text-88432122",
+                "status": "queued",
+                "result_count": null,
+                "has_aggregation_data": false,
+                "aggregation_count": null,
+                "natural_language_query_interpretation": null,
+                "warnings": null,
+                "relative_date_range": null,
+                "associations": {
+                  "rule_uuids": []
+                },
+                "tags": [],
+                "event_tags": null,
+                "saved": false,
+                "created": "1970-01-01T23:17:50.889445Z",
+                "created_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+                "updated": "1970-01-01T23:17:50.889445Z",
+                "updated_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+                "facet_dimension_specification": null,
+                "query_language": "iql",
+                "exclude_filters": [],
+                "include_filters": [],
+                "sort_by": null,
+                "sort_order": null,
+                "end_date": null,
+                "start_date": "1970-01-01T00:00:00.000000Z",
+                "query": "text-f072e72d",
+                "limit": null
+              },
+              {
+                "uuid": "daea18de-9cd7-57d2-86ec-8579bd771ea4",
+                "name": "text-58c80a1d",
+                "status": "queued",
+                "result_count": null,
+                "has_aggregation_data": false,
+                "aggregation_count": null,
+                "natural_language_query_interpretation": null,
+                "warnings": null,
+                "relative_date_range": null,
+                "associations": {
+                  "rule_uuids": []
+                },
+                "tags": [],
+                "event_tags": null,
+                "saved": false,
+                "created": "1970-01-01T23:17:51.756023Z",
+                "created_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+                "updated": "1970-01-01T23:17:51.756023Z",
+                "updated_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+                "facet_dimension_specification": null,
+                "query_language": "iql",
+                "exclude_filters": [],
+                "include_filters": [],
+                "sort_by": null,
+                "sort_order": null,
+                "end_date": null,
+                "start_date": "1970-01-01T00:00:00.000000Z",
+                "query": "text-30fe4b3b",
+                "limit": null
+              },
+              {
+                "uuid": "b981f776-62b1-59ba-ade6-4f29ee383970",
+                "name": "text-e0d6eac3",
+                "status": "queued",
+                "result_count": null,
+                "has_aggregation_data": false,
+                "aggregation_count": null,
+                "natural_language_query_interpretation": null,
+                "warnings": null,
+                "relative_date_range": null,
+                "associations": {
+                  "rule_uuids": []
+                },
+                "tags": [],
+                "event_tags": null,
+                "saved": false,
+                "created": "1970-01-01T23:17:52.861405Z",
+                "created_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+                "updated": "1970-01-01T23:17:52.861405Z",
+                "updated_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+                "facet_dimension_specification": null,
+                "query_language": "iql",
+                "exclude_filters": [],
+                "include_filters": [],
+                "sort_by": null,
+                "sort_order": null,
+                "end_date": null,
+                "start_date": "1970-01-01T00:00:00.000000Z",
+                "query": "text-decaf68b",
+                "limit": null
+              },
+              {
+                "uuid": "cc4c917a-79c9-578d-aece-5d55b8ecc3b8",
+                "name": "text-a6ee77f0",
+                "status": "queued",
+                "result_count": null,
+                "has_aggregation_data": false,
+                "aggregation_count": null,
+                "natural_language_query_interpretation": null,
+                "warnings": null,
+                "relative_date_range": null,
+                "associations": {
+                  "rule_uuids": []
+                },
+                "tags": [],
+                "event_tags": null,
+                "saved": false,
+                "created": "1970-01-01T23:17:53.786540Z",
+                "created_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+                "updated": "1970-01-01T23:17:53.786540Z",
+                "updated_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+                "facet_dimension_specification": null,
+                "query_language": "iql",
+                "exclude_filters": [],
+                "include_filters": [],
+                "sort_by": null,
+                "sort_order": null,
+                "end_date": null,
+                "start_date": "1970-01-01T00:00:00.000000Z",
+                "query": "text-4f978001",
+                "limit": null
+              },
+              {
+                "uuid": "e0acb6e7-9144-5ffe-8f3e-15be0fed2762",
+                "name": "text-a7b1de82",
+                "status": "queued",
+                "result_count": null,
+                "has_aggregation_data": false,
+                "aggregation_count": null,
+                "natural_language_query_interpretation": null,
+                "warnings": null,
+                "relative_date_range": null,
+                "associations": {
+                  "rule_uuids": []
+                },
+                "tags": [],
+                "event_tags": null,
+                "saved": false,
+                "created": "1970-01-01T23:17:54.621855Z",
+                "created_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+                "updated": "1970-01-01T23:17:54.621855Z",
+                "updated_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+                "facet_dimension_specification": null,
+                "query_language": "iql",
+                "exclude_filters": [],
+                "include_filters": [],
+                "sort_by": null,
+                "sort_order": null,
+                "end_date": null,
+                "start_date": "1970-01-01T00:00:00.000000Z",
+                "query": "text-4923dcd3",
+                "limit": null
+              }
+            ],
+            "associations": null,
+            "created": "1970-01-01T23:17:54.627865Z",
+            "created_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+            "updated_user_uuid": null
+          }
+        },
+        "error": null
+      }
+    }
+  }
+}

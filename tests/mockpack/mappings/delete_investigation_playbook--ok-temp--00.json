@@ -1,0 +1,57 @@
+{
+  "name": "delete_investigation_playbook ok-temp step 0",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPath": "/v1/investigations/1847ba99-eaff-5ec6-9678-e3fa8413e069/playbooks/9dc32ef7-ddb3-554a-929f-e54a2d259921"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "client.not_found",
+        "message": "Investigation Playbook with UUID '9dc32ef7-ddb3-554a-929f-e54a2d259921' was not found."
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "delete_investigation_playbook",
+      "case": "ok-temp",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "investigation_uuid": "1847ba99-eaff-5ec6-9678-e3fa8413e069",
+          "playbook_uuid": "9dc32ef7-ddb3-554a-929f-e54a2d259921"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "message": "Not Found"
+        },
+        "error": null
+      }
+    }
+  }
+}

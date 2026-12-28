@@ -1,0 +1,56 @@
+{
+  "name": "get_excluded_device err-404 step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/v1/excluded_devices/id-b58a2f7722c6"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "client.not_found",
+        "message": "Device with UUID 'id-b58a2f7722c6' was not found."
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_excluded_device",
+      "case": "err-404",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "excluded_device_uuid": "id-b58a2f7722c6"
+        },
+        "variant": "404",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "message": "Not Found"
+        },
+        "error": null
+      }
+    }
+  }
+}

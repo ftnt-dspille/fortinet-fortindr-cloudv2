@@ -30,8 +30,8 @@
       "kind": "success",
       "params": {
         "interval": "day",
-        "start_date": "2026-12-20T00:00:00Z",
-        "end_date": "2026-12-27T00:00:00Z"
+        "start_date": "2025-01-20T00:00:00Z",
+        "end_date": "2025-01-27T00:00:00Z"
       }
     },
     {
@@ -41,8 +41,8 @@
       "params": {
         "interval": "day",
         "limit": 3,
-        "start_date": "2026-12-20T00:00:00Z",
-        "end_date": "2026-12-27T00:00:00Z"
+        "start_date": "2025-01-20T00:00:00Z",
+        "end_date": "2025-01-27T00:00:00Z"
       }
     },
     {
@@ -51,8 +51,8 @@
       "kind": "success",
       "params": {
         "interval": "day",
-        "start_date": "2026-12-20T00:00:00Z",
-        "end_date": "2026-12-27T00:00:00Z"
+        "start_date": "2025-01-20T00:00:00Z",
+        "end_date": "2025-01-27T00:00:00Z"
       }
     },
     {
@@ -422,6 +422,252 @@
       "config": {
         "api_key": "mockpack-wrong-key"
       }
+    },
+    {
+      "operation": "create_muted_device",
+      "case": "ok-temp",
+      "kind": "success",
+      "params": {
+        "account_uuid": "$env:FORTINDR_ACCOUNT_UUID",
+        "cidr": "192.0.2.200/32",
+        "description": "mockpack throwaway muted device"
+      },
+      "capture": {
+        "MP_MD": "muted_device.uuid"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "muted_devices"
+      ]
+    },
+    {
+      "operation": "get_muted_device",
+      "case": "ok-temp",
+      "kind": "success",
+      "params": {
+        "muted_device_uuid": "$env:MP_MD"
+      }
+    },
+    {
+      "operation": "update_muted_device",
+      "case": "ok-temp",
+      "kind": "success",
+      "params": {
+        "muted_device_uuid": "$env:MP_MD",
+        "account_uuid": "$env:FORTINDR_ACCOUNT_UUID",
+        "cidr": "192.0.2.201/32",
+        "description": "mockpack throwaway muted device, changed"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_MD"
+      ]
+    },
+    {
+      "operation": "delete_muted_device",
+      "case": "ok-temp",
+      "kind": "success",
+      "params": {
+        "muted_device_uuid": "$env:MP_MD"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_MD"
+      ]
+    },
+    {
+      "operation": "get_muted_device",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "muted_device_uuid": "00000000-0000-4000-8000-000000000000"
+      }
+    },
+    {
+      "operation": "create_excluded_device",
+      "case": "ok-temp",
+      "kind": "success",
+      "params": {
+        "account_uuid": "$env:FORTINDR_ACCOUNT_UUID",
+        "cidr": "192.0.2.202/32",
+        "description": "mockpack throwaway excluded device"
+      },
+      "capture": {
+        "MP_ED": "excluded_device.uuid"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "excluded_devices"
+      ]
+    },
+    {
+      "operation": "get_excluded_device",
+      "case": "ok-temp",
+      "kind": "success",
+      "params": {
+        "excluded_device_uuid": "$env:MP_ED"
+      }
+    },
+    {
+      "operation": "update_excluded_device",
+      "case": "ok-temp",
+      "kind": "success",
+      "params": {
+        "excluded_device_uuid": "$env:MP_ED",
+        "account_uuid": "$env:FORTINDR_ACCOUNT_UUID",
+        "cidr": "192.0.2.203/32",
+        "description": "mockpack throwaway excluded device, changed"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_ED"
+      ]
+    },
+    {
+      "operation": "delete_excluded_device",
+      "case": "ok-temp",
+      "kind": "success",
+      "params": {
+        "excluded_device_uuid": "$env:MP_ED"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_ED"
+      ]
+    },
+    {
+      "operation": "get_excluded_device",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "excluded_device_uuid": "00000000-0000-4000-8000-000000000000"
+      }
+    },
+    {
+      "operation": "create_investigation",
+      "case": "ok-temp",
+      "kind": "success",
+      "params": {
+        "account_uuid": "$env:FORTINDR_ACCOUNT_UUID",
+        "name": "mockpack-tmp-investigation",
+        "description": "mockpack throwaway investigation",
+        "query_account_uuids": [
+          "$env:FORTINDR_ACCOUNT_UUID"
+        ]
+      },
+      "capture": {
+        "MP_INVT": "investigation.uuid"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "investigations"
+      ]
+    },
+    {
+      "operation": "update_investigation",
+      "case": "ok-temp",
+      "kind": "success",
+      "params": {
+        "investigation_uuid": "$env:MP_INVT",
+        "name": "mockpack-tmp-investigation changed",
+        "description": "mockpack throwaway, changed"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_INVT"
+      ]
+    },
+    {
+      "operation": "add_investigation_note",
+      "case": "ok-temp",
+      "kind": "success",
+      "params": {
+        "investigation_uuid": "$env:MP_INVT",
+        "note": "mockpack throwaway note"
+      },
+      "capture": {
+        "MP_NOTE": "note.uuid"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_INVT"
+      ]
+    },
+    {
+      "operation": "delete_investigation_note",
+      "case": "ok-temp",
+      "kind": "success",
+      "params": {
+        "investigation_uuid": "$env:MP_INVT",
+        "note_uuid": "$env:MP_NOTE"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_INVT"
+      ]
+    },
+    {
+      "operation": "add_investigation_playbook",
+      "case": "ok-temp",
+      "kind": "success",
+      "params": {
+        "investigation_uuid": "$env:MP_INVT",
+        "playbook_uuid": "$env:MP_PB",
+        "start_date": "2025-01-01T00:00:00Z"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_INVT"
+      ]
+    },
+    {
+      "operation": "delete_investigation_playbook",
+      "case": "ok-temp",
+      "kind": "success",
+      "params": {
+        "investigation_uuid": "$env:MP_INVT",
+        "playbook_uuid": "$env:MP_PB"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_INVT"
+      ]
+    },
+    {
+      "operation": "update_investigation_status",
+      "case": "ok-temp",
+      "kind": "success",
+      "params": {
+        "investigation_uuid": "$env:MP_INVT",
+        "status": "open"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_INVT"
+      ]
+    },
+    {
+      "operation": "delete_investigation",
+      "case": "ok-temp",
+      "kind": "success",
+      "params": {
+        "investigation_uuid": "$env:MP_INVT"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_INVT"
+      ]
+    },
+    {
+      "operation": "get_investigation",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "investigation_uuid": "00000000-0000-4000-8000-000000000000"
+      }
     }
   ],
   "fields": {
@@ -588,6 +834,9 @@
     "created_email": "user",
     "created_uuid": "id",
     "task_uuid": "id",
-    "task_type": "keep"
+    "task_type": "keep",
+    "muted_device_uuid": "id",
+    "excluded_device_uuid": "id",
+    "note_uuid": "id"
   }
 }

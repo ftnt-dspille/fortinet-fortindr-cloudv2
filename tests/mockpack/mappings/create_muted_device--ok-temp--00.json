@@ -1,0 +1,73 @@
+{
+  "name": "create_muted_device ok-temp step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1/muted_devices"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "muted_device": {
+        "uuid": "08aa373e-dc1e-5b2f-adb5-46053d84d446",
+        "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+        "cidr": "198.51.100.184/32",
+        "description": "text-3288d954",
+        "created_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+        "created": "1970-01-01T23:17:37.152108Z",
+        "updated_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+        "updated": "1970-01-01T23:17:37.152108Z"
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_muted_device",
+      "case": "ok-temp",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"account_uuid\":\"2a7eb9ae-a83d-52cd-8882-301adc73bd6f\",\"cidr\":\"198.51.100.184/32\",\"description\":\"text-3288d954\"}"
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "cidr": "198.51.100.184/32",
+          "description": "text-3288d954"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "muted_device": {
+            "uuid": "08aa373e-dc1e-5b2f-adb5-46053d84d446",
+            "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+            "cidr": "198.51.100.184/32",
+            "description": "text-3288d954",
+            "created_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+            "created": "1970-01-01T23:17:37.152108Z",
+            "updated_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+            "updated": "1970-01-01T23:17:37.152108Z"
+          }
+        },
+        "error": null
+      }
+    }
+  }
+}

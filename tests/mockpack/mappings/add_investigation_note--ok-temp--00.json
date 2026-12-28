@@ -1,0 +1,68 @@
+{
+  "name": "add_investigation_note ok-temp step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1/investigations/1847ba99-eaff-5ec6-9678-e3fa8413e069/notes"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "note": {
+        "uuid": "3abd70ef-5652-5fc6-829d-d5f961593c0e",
+        "description": "text-005cfa55",
+        "created": "1970-01-01T23:17:49.291648Z",
+        "created_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+        "updated": "1970-01-01T23:17:49.291648Z",
+        "updated_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c"
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "add_investigation_note",
+      "case": "ok-temp",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"description\":\"text-005cfa55\"}"
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "investigation_uuid": "1847ba99-eaff-5ec6-9678-e3fa8413e069",
+          "note": "text-005cfa55"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "note": {
+            "uuid": "3abd70ef-5652-5fc6-829d-d5f961593c0e",
+            "description": "text-005cfa55",
+            "created": "1970-01-01T23:17:49.291648Z",
+            "created_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+            "updated": "1970-01-01T23:17:49.291648Z",
+            "updated_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c"
+          }
+        },
+        "error": null
+      }
+    }
+  }
+}

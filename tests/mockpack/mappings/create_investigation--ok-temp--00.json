@@ -1,0 +1,100 @@
+{
+  "name": "create_investigation ok-temp step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1/investigations"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "investigation": {
+        "uuid": "1847ba99-eaff-5ec6-9678-e3fa8413e069",
+        "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+        "query_account_uuids": [
+          "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+        ],
+        "name": "text-a7eb8978",
+        "description": "text-9431e28b",
+        "status": "open",
+        "type": "standard",
+        "total_query_count": 0,
+        "queued_query_count": 0,
+        "running_query_count": 0,
+        "complete_query_count": 0,
+        "error_query_count": 0,
+        "created": "1970-01-01T23:17:48.558153Z",
+        "created_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+        "updated": "1970-01-01T23:17:48.558153Z",
+        "updated_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+        "elements": [],
+        "private": false
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_investigation",
+      "case": "ok-temp",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"account_uuid\":\"2a7eb9ae-a83d-52cd-8882-301adc73bd6f\",\"name\":\"text-a7eb8978\",\"description\":\"text-9431e28b\",\"query_account_uuids\":[\"2a7eb9ae-a83d-52cd-8882-301adc73bd6f\"]}"
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "name": "text-a7eb8978",
+          "description": "text-9431e28b",
+          "query_account_uuids": [
+            "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+          ]
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "investigation": {
+            "uuid": "1847ba99-eaff-5ec6-9678-e3fa8413e069",
+            "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+            "query_account_uuids": [
+              "2a7eb9ae-a83d-52cd-8882-301adc73bd6f"
+            ],
+            "name": "text-a7eb8978",
+            "description": "text-9431e28b",
+            "status": "open",
+            "type": "standard",
+            "total_query_count": 0,
+            "queued_query_count": 0,
+            "running_query_count": 0,
+            "complete_query_count": 0,
+            "error_query_count": 0,
+            "created": "1970-01-01T23:17:48.558153Z",
+            "created_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+            "updated": "1970-01-01T23:17:48.558153Z",
+            "updated_user_uuid": "4a5956e0-b070-5aa9-bff6-1cc87b41f19c",
+            "elements": [],
+            "private": false
+          }
+        },
+        "error": null
+      }
+    }
+  }
+}

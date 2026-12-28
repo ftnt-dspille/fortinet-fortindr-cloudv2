@@ -1,0 +1,46 @@
+{
+  "name": "update_investigation_status ok-temp step 0",
+  "priority": 5,
+  "request": {
+    "method": "PUT",
+    "urlPath": "/v1/investigations/2fa8ea69-7979-5701-8679-8a8c7946a02c/status"
+  },
+  "response": {
+    "status": 204
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "update_investigation_status",
+      "case": "ok-temp",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"status\":\"closed\"}"
+      },
+      "case_meta": {
+        "config": {
+          "cloud_region": "US Region",
+          "api_key": "REDACTED",
+          "account_uuid": "2a7eb9ae-a83d-52cd-8882-301adc73bd6f",
+          "verify_ssl": true
+        },
+        "params": {
+          "investigation_uuid": "2fa8ea69-7979-5701-8679-8a8c7946a02c",
+          "status": "closed"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {},
+        "error": null
+      }
+    }
+  }
+}
