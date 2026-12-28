@@ -117,7 +117,7 @@ def test_every_info_operation_is_registered():
 def _capture(monkeypatch):
     sent = {}
     monkeypatch.setattr(ops.FortiNDR, "__init__", lambda self, config: None)
-    def fake(self, url, method="GET", data=None, params=None):
+    def fake(self, url, method="GET", data=None, params=None, safe=None):
         sent.update(url=url, method=method, data=data, params=params)
         return {"ok": True}
     monkeypatch.setattr(ops.FortiNDR, "make_rest_call", fake)

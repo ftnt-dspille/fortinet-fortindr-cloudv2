@@ -5,7 +5,7 @@ Copyright (c) 2026 Fortinet Inc
 Copyright end
 """
 
-import requests, json, os, re
+import requests, json, os, re, time
 from urllib.parse import urlsplit
 from django.conf import settings
 from connectors.core.connector import ConnectorError, get_logger
@@ -20,13 +20,45 @@ except:
 logger = get_logger('fortinet-fortindr-cloudv2')
 
 
+RETRY_ATTEMPTS = 3
+RETRY_LONGEST_WAIT = 60
+
+
+def _retry_wait(response, attempt):
+    """Seconds to wait before the next try: Retry-After when the server names a number, else 2, then 4."""
+    try:
+        return max(float(response.headers.get('Retry-After')), 1)
+    except (TypeError, ValueError):
+        return 2 ** attempt
+
+
+def send_with_retry(send, safe):
+    """``send()``, up to 3 times in all while the server is busy or briefly down.
+
+    A 429 means the server did nothing, so any call is sent again. After 502, 503 or 504 the call may have been
+    carried out, so only a ``safe`` one (it reads, or repeating it changes nothing) is sent again. A server that
+    asks for a wait of more than a minute gets no second try: the playbook step should not hang.
+    """
+    for attempt in range(1, RETRY_ATTEMPTS + 1):
+        response = send()
+        status = response.status_code
+        if status != 429 and not (safe and status in (502, 503, 504)):
+            break
+        wait = _retry_wait(response, attempt)
+        if attempt == RETRY_ATTEMPTS or wait > RETRY_LONGEST_WAIT:
+            break
+        logger.info('HTTP %s; trying again in %s s (%s of %s)', status, wait, attempt + 1, RETRY_ATTEMPTS)
+        time.sleep(wait)
+    return response
+
+
 class FortiNDR(object):
     def __init__(self, config, *args, **kwargs):
         self.api_key = config.get('api_key')
         self.verify_ssl = config.get('verify_ssl')
 
-    def make_rest_call(self, url, method='GET', data=None, params=None):
-        response = self._request(url, method, data, params)
+    def make_rest_call(self, url, method='GET', data=None, params=None, safe=None):
+        response = self._request(url, method, data, params, safe)
         if response.status_code == 404:
             return {"message": "Not Found"}
         if 'json' in str(response.headers):
@@ -42,17 +74,19 @@ class FortiNDR(object):
         name = re.search(r'filename="?([^";]+)', disposition)
         return response.content, os.path.basename(name.group(1).strip()) if name else ''
 
-    def _request(self, url, method='GET', data=None, params=None):
-        """The response of a call that worked or was answered with 404; anything else is a ConnectorError."""
+    def _request(self, url, method='GET', data=None, params=None, safe=None):
+        """The response of a call that worked or was answered with 404; anything else is a ConnectorError.
+        ``safe``: it may be repeated after a 502 to 504 (a GET, unless said otherwise)."""
         try:
             headers = {
                 'Authorization': 'IBToken ' + self.api_key,
                 'Content-Type': 'application/json'
             }
             logger.debug("Endpoint {0}".format(url))
-            response = requests.request(method, url, data=data, params=params,
-                                        headers=headers,
-                                        verify=self.verify_ssl)
+            response = send_with_retry(lambda: requests.request(method, url, data=data, params=params,
+                                                                headers=headers,
+                                                                verify=self.verify_ssl),
+                                       safe=method == 'GET' if safe is None else safe)
             logger.debug("response status {0}, {1} bytes".format(response.status_code, len(response.content or b'')))
             if response.ok or response.status_code in (204, 404):
                 return response
@@ -707,7 +741,7 @@ def retrieve_annotation_for_entities(config, params):
     cloud_region = annotation_bulk_cloud_region(config)
     endpoint = cloud_region + 'annotation_by_entity'
     data = build_payload(params)
-    response = ndr.make_rest_call(endpoint, method="POST", data=json.dumps(data), params={})
+    response = ndr.make_rest_call(endpoint, method="POST", data=json.dumps(data), params={}, safe=True)
     return response
 
 
@@ -771,11 +805,11 @@ def _with_lists(body, *names):
     return body
 
 
-def _ndr_call(config, endpoint, method='GET', query=None, body=None):
+def _ndr_call(config, endpoint, method='GET', query=None, body=None, safe=None):
     ndr = FortiNDR(config)
     data = json.dumps(build_payload(body)) if body is not None else None
     params = build_payload(query) if query else None
-    return ndr.make_rest_call(endpoint, method=method, params=params, data=data)
+    return ndr.make_rest_call(endpoint, method=method, params=params, data=data, safe=safe)
 
 
 def mute_detection(config, params):
@@ -849,7 +883,7 @@ def get_rules_by_uuid(config, params):
     endpoint = detection_cloud_region(config) + 'rules/bulk/get/uuid'
     query = build_payload({'rule_account_uuid': params.get('rule_account_uuid')})
     return ndr.make_rest_call(endpoint, method='POST', params=query or None,
-                              data=json.dumps(_string_list(params.get('rule_uuids'))))
+                              data=json.dumps(_string_list(params.get('rule_uuids'))), safe=True)
 
 def mute_rule_for_account(config, params):
     # PUT /v1/rules/{rule}/account/{account}/mute takes no request body (documented).
@@ -1047,7 +1081,7 @@ def bulk_get_ip_tracking(config, params):
     endpoint = entity_tracking_cloud_region(config) + 'tracking/bulk/get/ip'
     entity_extra = params.get('additional_fields') or {}
     body = {'entities': [dict({'ip': ip}, **entity_extra) for ip in _string_list(params.get('ip_addresses'))]}
-    return _ndr_call(config, endpoint, 'POST', None, body)
+    return _ndr_call(config, endpoint, 'POST', None, body, safe=True)
 
 def get_annotated_entities(config, params):
     endpoint = entity_v2_cloud_region(config) + 'annotated_entities'
@@ -1125,7 +1159,7 @@ def bulk_read_investigations(config, params):
     query = {k: params.get(k) for k in ['include']}
     body = {'uuids': _string_list(params.get('investigation_uuids'))}
     body.update(params.get('additional_fields') or {})
-    return _ndr_call(config, endpoint, 'POST', query, body)
+    return _ndr_call(config, endpoint, 'POST', query, body, safe=True)
 
 
 def create_investigation_query(config, params):
